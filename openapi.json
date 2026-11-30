@@ -3467,7 +3467,8 @@
           "Evals"
         ],
         "summary": "List evals",
-        "description": "List evaluations for a project.\n",
+        "description": "List evaluations for a project.\n\nDeprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026.\n[Migrate to Promptfoo](https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo).\n",
+        "deprecated": true,
         "parameters": [
           {
             "name": "after",
@@ -3551,7 +3552,8 @@
           "Evals"
         ],
         "summary": "Create eval",
-        "description": "Create the structure of an evaluation that can be used to test a model's performance.\nAn evaluation is a set of testing criteria and the config for a data source, which dictates the schema of the data used in the evaluation. After creating an evaluation, you can run it on different models and model parameters. We support several types of graders and datasources.\nFor more information, see the [Evals guide](https://developers.openai.com/api/docs/guides/evals).\n",
+        "description": "Create the structure of an evaluation that can be used to test a model's performance.\nAn evaluation is a set of testing criteria and the config for a data source, which dictates the schema of the data used in the evaluation. After creating an evaluation, you can run it on different models and model parameters. We support several types of graders and datasources.\nFor more information, see the [Evals guide](https://developers.openai.com/api/docs/guides/evals).\n\nDeprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026.\n[Migrate to Promptfoo](https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo).\n",
+        "deprecated": true,
         "requestBody": {
           "required": true,
           "content": {
@@ -3608,7 +3610,8 @@
           "Evals"
         ],
         "summary": "Get an eval",
-        "description": "Get an evaluation by ID.\n",
+        "description": "Get an evaluation by ID.\n\nDeprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026.\n[Migrate to Promptfoo](https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo).\n",
+        "deprecated": true,
         "parameters": [
           {
             "name": "eval_id",
@@ -3664,7 +3667,8 @@
           "Evals"
         ],
         "summary": "Update an eval",
-        "description": "Update certain properties of an evaluation.\n",
+        "description": "Update certain properties of an evaluation.\n\nDeprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026.\n[Migrate to Promptfoo](https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo).\n",
+        "deprecated": true,
         "parameters": [
           {
             "name": "eval_id",
@@ -3750,7 +3754,8 @@
           "Evals"
         ],
         "summary": "Delete an eval",
-        "description": "Delete an evaluation.\n",
+        "description": "Delete an evaluation.\n\nDeprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026.\n[Migrate to Promptfoo](https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo).\n",
+        "deprecated": true,
         "parameters": [
           {
             "name": "eval_id",
@@ -3836,7 +3841,8 @@
           "Evals"
         ],
         "summary": "Get eval runs",
-        "description": "Get a list of runs for an evaluation.\n",
+        "description": "Get a list of runs for an evaluation.\n\nDeprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026.\n[Migrate to Promptfoo](https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo).\n",
+        "deprecated": true,
         "parameters": [
           {
             "name": "eval_id",
@@ -3951,7 +3957,8 @@
           "Evals"
         ],
         "summary": "Create eval run",
-        "description": "Kicks off a new run for a given evaluation, specifying the data source, and what model configuration to use to test. The datasource will be validated against the schema specified in the config of the evaluation.\n",
+        "description": "Kicks off a new run for a given evaluation, specifying the data source, and what model configuration to use to test. The datasource will be validated against the schema specified in the config of the evaluation.\n\nDeprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026.\n[Migrate to Promptfoo](https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo).\n",
+        "deprecated": true,
         "parameters": [
           {
             "in": "path",
@@ -4038,7 +4045,8 @@
           "Evals"
         ],
         "summary": "Get an eval run",
-        "description": "Get an evaluation run by ID.\n",
+        "description": "Get an evaluation run by ID.\n\nDeprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026.\n[Migrate to Promptfoo](https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo).\n",
+        "deprecated": true,
         "parameters": [
           {
             "name": "eval_id",
@@ -4113,7 +4121,8 @@
           "Evals"
         ],
         "summary": "Delete eval run",
-        "description": "Delete an eval run.\n",
+        "description": "Delete an eval run.\n\nDeprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026.\n[Migrate to Promptfoo](https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo).\n",
+        "deprecated": true,
         "parameters": [
           {
             "name": "eval_id",
@@ -4204,7 +4213,8 @@
           "Evals"
         ],
         "summary": "Cancel eval run",
-        "description": "Cancel an ongoing evaluation run.\n",
+        "description": "Cancel an ongoing evaluation run.\n\nDeprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026.\n[Migrate to Promptfoo](https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo).\n",
+        "deprecated": true,
         "parameters": [
           {
             "name": "eval_id",
@@ -4261,7 +4271,8 @@
           "Evals"
         ],
         "summary": "Get eval run output items",
-        "description": "Get a list of output items for an evaluation run.\n",
+        "description": "Get a list of output items for an evaluation run.\n\nDeprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026.\n[Migrate to Promptfoo](https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo).\n",
+        "deprecated": true,
         "parameters": [
           {
             "name": "eval_id",
@@ -4384,7 +4395,8 @@
           "Evals"
         ],
         "summary": "Get an output item of an eval run",
-        "description": "Get an evaluation run output item by ID.\n",
+        "description": "Get an evaluation run output item by ID.\n\nDeprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026.\n[Migrate to Promptfoo](https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo).\n",
+        "deprecated": true,
         "parameters": [
           {
             "name": "eval_id",
@@ -58694,7 +58706,7 @@
         "anyOf": [
           {
             "type": "object",
-            "description": "Reference to a prompt template and its variables.\n[Learn more](https://developers.openai.com/api/docs/guides/text?api-mode=responses#version-prompts-in-code).\n",
+            "description": "Reference to a prompt template and its variables.\n\nThis field is deprecated in favor of\n[prompts in application code](https://developers.openai.com/api/docs/guides/prompting/migrate-from-prompt-object).\nOpenAI scheduled the shutdown of saved prompts for November 30, 2026.\n",
             "required": [
               "id"
             ],
@@ -59551,6 +59563,7 @@
             "$ref": "#/components/schemas/Metadata"
           },
           "prompt": {
+            "deprecated": true,
             "$ref": "#/components/schemas/Prompt"
           },
           "input": {
@@ -62859,6 +62872,7 @@
             "$ref": "#/components/schemas/Metadata"
           },
           "prompt": {
+            "deprecated": true,
             "$ref": "#/components/schemas/Prompt"
           },
           "input": {
@@ -65714,6 +65728,7 @@
             "description": "Expiration timestamp for the session, in seconds since epoch."
           },
           "prompt": {
+            "deprecated": true,
             "anyOf": [
               {
                 "$ref": "#/components/schemas/Prompt"
@@ -65912,6 +65927,7 @@
             "$ref": "#/components/schemas/RealtimeTruncation"
           },
           "prompt": {
+            "deprecated": true,
             "$ref": "#/components/schemas/Prompt"
           }
         },
@@ -66166,6 +66182,7 @@
             "$ref": "#/components/schemas/RealtimeTruncation"
           },
           "prompt": {
+            "deprecated": true,
             "$ref": "#/components/schemas/Prompt"
           }
         },
@@ -66633,6 +66650,7 @@
             "$ref": "#/components/schemas/RealtimeTruncation"
           },
           "prompt": {
+            "deprecated": true,
             "$ref": "#/components/schemas/Prompt"
           }
         },
@@ -70173,6 +70191,7 @@
             "$ref": "#/components/schemas/ToolChoiceParam"
           },
           "prompt": {
+            "deprecated": true,
             "$ref": "#/components/schemas/Prompt"
           }
         }
@@ -128581,6 +128600,7 @@
             "$ref": "#/components/schemas/BetaToolChoiceParam"
           },
           "prompt": {
+            "deprecated": true,
             "$ref": "#/components/schemas/BetaPrompt"
           }
         }
@@ -128589,7 +128609,7 @@
         "anyOf": [
           {
             "type": "object",
-            "description": "Reference to a prompt template and its variables.\n[Learn more](https://developers.openai.com/api/docs/guides/text?api-mode=responses#version-prompts-in-code).\n",
+            "description": "Reference to a prompt template and its variables.\n\nThis field is deprecated in favor of\n[prompts in application code](https://developers.openai.com/api/docs/guides/prompting/migrate-from-prompt-object).\nOpenAI scheduled the shutdown of saved prompts for November 30, 2026.\n",
             "required": [
               "id"
             ],

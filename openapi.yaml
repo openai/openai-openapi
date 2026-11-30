@@ -5374,6 +5374,10 @@ paths:
       summary: List evals
       description: |
         List evaluations for a project.
+
+        Deprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026.
+        [Migrate to Promptfoo](https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo).
+      deprecated: true
       parameters:
         - name: after
           in: query
@@ -5522,17 +5526,14 @@ paths:
       tags:
         - Evals
       summary: Create eval
-      description: >
-        Create the structure of an evaluation that can be used to test a model's
-        performance.
+      description: |
+        Create the structure of an evaluation that can be used to test a model's performance.
+        An evaluation is a set of testing criteria and the config for a data source, which dictates the schema of the data used in the evaluation. After creating an evaluation, you can run it on different models and model parameters. We support several types of graders and datasources.
+        For more information, see the [Evals guide](https://developers.openai.com/api/docs/guides/evals).
 
-        An evaluation is a set of testing criteria and the config for a data
-        source, which dictates the schema of the data used in the evaluation.
-        After creating an evaluation, you can run it on different models and
-        model parameters. We support several types of graders and datasources.
-
-        For more information, see the [Evals
-        guide](https://developers.openai.com/api/docs/guides/evals).
+        Deprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026.
+        [Migrate to Promptfoo](https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo).
+      deprecated: true
       requestBody:
         required: true
         content:
@@ -5726,6 +5727,10 @@ paths:
       summary: Get an eval
       description: |
         Get an evaluation by ID.
+
+        Deprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026.
+        [Migrate to Promptfoo](https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo).
+      deprecated: true
       parameters:
         - name: eval_id
           in: path
@@ -5829,6 +5834,10 @@ paths:
       summary: Update an eval
       description: |
         Update certain properties of an evaluation.
+
+        Deprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026.
+        [Migrate to Promptfoo](https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo).
+      deprecated: true
       parameters:
         - name: eval_id
           in: path
@@ -5954,6 +5963,10 @@ paths:
       summary: Delete an eval
       description: |
         Delete an evaluation.
+
+        Deprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026.
+        [Migrate to Promptfoo](https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo).
+      deprecated: true
       parameters:
         - name: eval_id
           in: path
@@ -6031,6 +6044,10 @@ paths:
       summary: Get eval runs
       description: |
         Get a list of runs for an evaluation.
+
+        Deprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026.
+        [Migrate to Promptfoo](https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo).
+      deprecated: true
       parameters:
         - name: eval_id
           in: path
@@ -6210,10 +6227,12 @@ paths:
       tags:
         - Evals
       summary: Create eval run
-      description: >
-        Kicks off a new run for a given evaluation, specifying the data source,
-        and what model configuration to use to test. The datasource will be
-        validated against the schema specified in the config of the evaluation.
+      description: |
+        Kicks off a new run for a given evaluation, specifying the data source, and what model configuration to use to test. The datasource will be validated against the schema specified in the config of the evaluation.
+
+        Deprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026.
+        [Migrate to Promptfoo](https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo).
+      deprecated: true
       parameters:
         - in: path
           name: eval_id
@@ -6421,6 +6440,10 @@ paths:
       summary: Get an eval run
       description: |
         Get an evaluation run by ID.
+
+        Deprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026.
+        [Migrate to Promptfoo](https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo).
+      deprecated: true
       parameters:
         - name: eval_id
           in: path
@@ -6634,6 +6657,10 @@ paths:
       summary: Delete eval run
       description: |
         Delete an eval run.
+
+        Deprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026.
+        [Migrate to Promptfoo](https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo).
+      deprecated: true
       parameters:
         - name: eval_id
           in: path
@@ -6722,6 +6749,10 @@ paths:
       summary: Cancel eval run
       description: |
         Cancel an ongoing evaluation run.
+
+        Deprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026.
+        [Migrate to Promptfoo](https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo).
+      deprecated: true
       parameters:
         - name: eval_id
           in: path
@@ -6925,6 +6956,10 @@ paths:
       summary: Get eval run output items
       description: |
         Get a list of output items for an evaluation run.
+
+        Deprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026.
+        [Migrate to Promptfoo](https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo).
+      deprecated: true
       parameters:
         - name: eval_id
           in: path
@@ -7103,6 +7138,10 @@ paths:
       summary: Get an output item of an eval run
       description: |
         Get an evaluation run output item by ID.
+
+        Deprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026.
+        [Migrate to Promptfoo](https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo).
+      deprecated: true
       parameters:
         - name: eval_id
           in: path
@@ -60935,7 +60974,10 @@ components:
         - type: object
           description: |
             Reference to a prompt template and its variables.
-            [Learn more](https://developers.openai.com/api/docs/guides/text?api-mode=responses#version-prompts-in-code).
+
+            This field is deprecated in favor of
+            [prompts in application code](https://developers.openai.com/api/docs/guides/prompting/migrate-from-prompt-object).
+            OpenAI scheduled the shutdown of saved prompts for November 30, 2026.
           required:
             - id
           properties:
@@ -62106,6 +62148,7 @@ components:
         metadata:
           $ref: "#/components/schemas/Metadata"
         prompt:
+          deprecated: true
           $ref: "#/components/schemas/Prompt"
         input:
           type: array
@@ -65994,6 +66037,7 @@ components:
         metadata:
           $ref: "#/components/schemas/Metadata"
         prompt:
+          deprecated: true
           $ref: "#/components/schemas/Prompt"
         input:
           type: array
@@ -69115,6 +69159,7 @@ components:
           format: unixtime
           description: Expiration timestamp for the session, in seconds since epoch.
         prompt:
+          deprecated: true
           anyOf:
             - $ref: "#/components/schemas/Prompt"
             - type: "null"
@@ -69381,6 +69426,7 @@ components:
         truncation:
           $ref: "#/components/schemas/RealtimeTruncation"
         prompt:
+          deprecated: true
           $ref: "#/components/schemas/Prompt"
       required:
         - client_secret
@@ -69700,6 +69746,7 @@ components:
         truncation:
           $ref: "#/components/schemas/RealtimeTruncation"
         prompt:
+          deprecated: true
           $ref: "#/components/schemas/Prompt"
       required:
         - type
@@ -70258,6 +70305,7 @@ components:
         truncation:
           $ref: "#/components/schemas/RealtimeTruncation"
         prompt:
+          deprecated: true
           $ref: "#/components/schemas/Prompt"
       required:
         - type
@@ -74325,6 +74373,7 @@ components:
         tool_choice:
           $ref: "#/components/schemas/ToolChoiceParam"
         prompt:
+          deprecated: true
           $ref: "#/components/schemas/Prompt"
     ResponseQueuedEvent:
       type: object
@@ -119026,13 +119075,17 @@ components:
         tool_choice:
           $ref: "#/components/schemas/BetaToolChoiceParam"
         prompt:
+          deprecated: true
           $ref: "#/components/schemas/BetaPrompt"
     BetaPrompt:
       anyOf:
         - type: object
           description: |
             Reference to a prompt template and its variables.
-            [Learn more](https://developers.openai.com/api/docs/guides/text?api-mode=responses#version-prompts-in-code).
+
+            This field is deprecated in favor of
+            [prompts in application code](https://developers.openai.com/api/docs/guides/prompting/migrate-from-prompt-object).
+            OpenAI scheduled the shutdown of saved prompts for November 30, 2026.
           required:
             - id
           properties:
