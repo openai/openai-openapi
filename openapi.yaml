@@ -92841,6 +92841,7 @@ components:
       required:
         - id
         - object
+        - safety_identifier
         - output
         - created_at
         - usage
@@ -117938,6 +117939,7 @@ components:
       required:
         - id
         - object
+        - safety_identifier
         - output
         - created_at
         - usage

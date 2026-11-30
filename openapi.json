@@ -93781,6 +93781,7 @@
         "required": [
           "id",
           "object",
+          "safety_identifier",
           "output",
           "created_at",
           "usage"
@@ -127091,6 +127092,7 @@
         "required": [
           "id",
           "object",
+          "safety_identifier",
           "output",
           "created_at",
           "usage"
