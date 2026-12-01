@@ -66737,14 +66737,10 @@
                     "$ref": "#/components/schemas/AudioTranscription"
                   },
                   "noise_reduction": {
-                    "not": {
-                      "type": [
-                        "array",
-                        "string",
-                        "number",
-                        "boolean"
-                      ]
-                    },
+                    "type": [
+                      "object",
+                      "null"
+                    ],
                     "default": null,
                     "description": "When you supply a `noise_reduction` object, you must set `type` to `near_field` or `far_field`.\nSet `noise_reduction` to `null` to turn off input audio noise reduction.\nNoise reduction filters audio added to the input audio buffer before it is sent to VAD and the model.\nFiltering the audio can improve VAD and turn detection accuracy (reducing false positives) and model performance by improving perception of the input audio.\n",
                     "properties": {
@@ -67462,14 +67458,10 @@
                     "$ref": "#/components/schemas/AudioTranscription"
                   },
                   "noise_reduction": {
-                    "not": {
-                      "type": [
-                        "array",
-                        "string",
-                        "number",
-                        "boolean"
-                      ]
-                    },
+                    "type": [
+                      "object",
+                      "null"
+                    ],
                     "default": null,
                     "description": "Configuration for input audio noise reduction. This can be set to `null` to turn off.\nNoise reduction filters audio added to the input audio buffer before it is sent to VAD and the model.\nFiltering the audio can improve VAD and turn detection accuracy (reducing false positives) and model performance by improving perception of the input audio.\n",
                     "properties": {
