@@ -99811,7 +99811,7 @@
         "properties": {
           "async": {
             "type": "boolean",
-            "description": "Whether context is compacted in the background. Defaults to false."
+            "description": "Always false. Context compaction is blocking."
           }
         },
         "required": [
@@ -101277,7 +101277,7 @@
               "boolean",
               "null"
             ],
-            "description": "Whether to compact context in the background. Omission or null defaults to false. Set to true to enable background compaction. Background compaction may increase token usage."
+            "description": "Accepted for compatibility and ignored. Context compaction is always blocking."
           }
         },
         "additionalProperties": false,
@@ -101933,7 +101933,7 @@
                 "type": "null"
               }
             ],
-            "description": "Context compaction settings. Omit to keep the current settings. A supplied object replaces the settings; null or an empty object uses blocking compaction."
+            "description": "Context compaction settings."
           },
           "tools": {
             "type": [
@@ -107350,7 +107350,7 @@
                 "type": "null"
               }
             ],
-            "description": "Context compaction settings. Omission or null uses blocking compaction."
+            "description": "Context compaction settings."
           }
         },
         "required": [
@@ -107435,7 +107435,7 @@
                 "type": "null"
               }
             ],
-            "description": "Context compaction settings. Omit to keep the current settings. A supplied object replaces the settings; null or an empty object uses blocking compaction."
+            "description": "Context compaction settings."
           },
           "metadata": {
             "type": [
