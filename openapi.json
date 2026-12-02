@@ -8410,7 +8410,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/UsageResponse"
+                  "$ref": "#/components/schemas/PublicOrganizationCostsResource"
                 }
               }
             }
@@ -8441,12 +8441,22 @@
         },
         "x-oaiMeta": {
           "group": "usage-costs",
-          "examples": {
-            "request": {
-              "curl": "curl \"https://api.openai.com/v1/organization/costs?start_time=1730419200&limit=1\" \\\n-H \"Authorization: Bearer $OPENAI_ADMIN_KEY\" \\\n-H \"Content-Type: application/json\"\n"
+          "examples": [
+            {
+              "title": "Total costs",
+              "request": {
+                "curl": "curl \"https://api.openai.com/v1/organization/costs?start_time=1730419200&limit=1\" \\\n-H \"Authorization: Bearer $OPENAI_ADMIN_KEY\" \\\n-H \"Content-Type: application/json\"\n"
+              },
+              "response": "{\n    \"object\": \"page\",\n    \"data\": [\n        {\n            \"object\": \"bucket\",\n            \"start_time\": 1730419200,\n            \"end_time\": 1730505600,\n            \"results\": [\n                {\n                    \"object\": \"organization.costs.result\",\n                    \"amount\": {\n                        \"value\": 0.06,\n                        \"currency\": \"usd\"\n                    },\n                    \"line_item\": null,\n                    \"model\": null,\n                    \"token_type\": null,\n                    \"project_id\": null,\n                    \"api_key_id\": null,\n                    \"quantity\": null,\n                    \"quantity_unit\": null\n                }\n            ]\n        }\n    ],\n    \"has_more\": false,\n    \"next_page\": null\n}\n"
             },
-            "response": "{\n    \"object\": \"page\",\n    \"data\": [\n        {\n            \"object\": \"bucket\",\n            \"start_time\": 1730419200,\n            \"end_time\": 1730505600,\n            \"results\": [\n                {\n                    \"object\": \"organization.costs.result\",\n                    \"amount\": {\n                        \"value\": 0.06,\n                        \"currency\": \"usd\"\n                    },\n                    \"line_item\": null,\n                    \"project_id\": null,\n                    \"api_key_id\": null,\n                    \"quantity\": null,\n                    \"quantity_unit\": null\n                }\n            ]\n        }\n    ],\n    \"has_more\": false,\n    \"next_page\": null\n}\n"
-          }
+            {
+              "title": "Costs by line item",
+              "request": {
+                "curl": "curl \"https://api.openai.com/v1/organization/costs?start_time=1730419200&limit=1&group_by=line_item\" \\\n  -H \"Authorization: Bearer $OPENAI_ADMIN_KEY\" \\\n  -H \"Content-Type: application/json\"\n"
+              },
+              "response": "{\n    \"object\": \"page\",\n    \"data\": [\n        {\n            \"object\": \"bucket\",\n            \"start_time\": 1730419200,\n            \"end_time\": 1730505600,\n            \"results\": [\n                {\n                    \"object\": \"organization.costs.result\",\n                    \"amount\": {\n                        \"value\": 0.06,\n                        \"currency\": \"usd\"\n                    },\n                    \"line_item\": \"gpt-6.2-astra, input_tokens\",\n                    \"model\": \"gpt-6.2-astra\",\n                    \"token_type\": \"input\",\n                    \"project_id\": null,\n                    \"api_key_id\": null,\n                    \"quantity\": 10000,\n                    \"quantity_unit\": \"tokens\"\n                }\n            ]\n        }\n    ],\n    \"has_more\": false,\n    \"next_page\": null\n}\n"
+            }
+          ]
         }
       }
     },
@@ -89763,6 +89773,225 @@
         "discriminator": {
           "propertyName": "type"
         }
+      },
+      "OrganizationCostAmountModel": {
+        "properties": {
+          "value": {
+            "type": "number"
+          },
+          "currency": {
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "required": [
+          "value",
+          "currency"
+        ]
+      },
+      "OrganizationCostQuantityUnit": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "string",
+            "enum": [
+              "tokens",
+              "1000_tokens",
+              "duration_seconds",
+              "duration_minutes",
+              "duration_hours",
+              "gibibyte_hours",
+              "images",
+              "characters"
+            ]
+          }
+        ]
+      },
+      "PublicOrganizationCostResultModel": {
+        "properties": {
+          "api_source": {
+            "anyOf": [
+              {
+                "type": "string",
+                "description": "API source (agents_api or unlabeled) when grouped by api_source; otherwise null. Unlabeled includes records without published source attribution."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "object": {
+            "type": "string",
+            "enum": [
+              "organization.costs.result"
+            ],
+            "default": "organization.costs.result",
+            "x-stainless-const": true
+          },
+          "amount": {
+            "$ref": "#/components/schemas/OrganizationCostAmountModel"
+          },
+          "line_item": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "model": {
+            "anyOf": [
+              {
+                "type": "string",
+                "description": "The model associated with the billed product, including purchased capacity. This may differ from the model ID used in a request, including fine-tuned model IDs. Null when line_item is null or a model association is unavailable or not applicable."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "token_type": {
+            "anyOf": [
+              {
+                "type": "string",
+                "description": "The billed token category: `input`, `output`, `input_cached`, `input_cache_write_30m`, `input_cache_write_12h`, or `total`. For inference charges, `input` excludes separately billed cache reads and writes. For Scale Tier purchases, these categories describe purchased capacity. Null when line_item is null or when the category is unknown or inapplicable. Additional values may be introduced in the future."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "project_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "user_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "api_key_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "quantity": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "quantity_unit": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/OrganizationCostQuantityUnit"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "object",
+          "amount",
+          "line_item",
+          "project_id"
+        ]
+      },
+      "PublicOrganizationCostBucketModel": {
+        "properties": {
+          "object": {
+            "type": "string",
+            "enum": [
+              "bucket"
+            ],
+            "default": "bucket",
+            "x-stainless-const": true
+          },
+          "start_time": {
+            "type": "integer"
+          },
+          "end_time": {
+            "type": "integer"
+          },
+          "results": {
+            "items": {
+              "$ref": "#/components/schemas/PublicOrganizationCostResultModel"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object",
+        "required": [
+          "object",
+          "start_time",
+          "end_time",
+          "results"
+        ]
+      },
+      "PublicOrganizationCostsResource": {
+        "properties": {
+          "object": {
+            "type": "string",
+            "enum": [
+              "page"
+            ],
+            "default": "page",
+            "x-stainless-const": true
+          },
+          "data": {
+            "items": {
+              "$ref": "#/components/schemas/PublicOrganizationCostBucketModel"
+            },
+            "type": "array"
+          },
+          "has_more": {
+            "type": "boolean"
+          },
+          "next_page": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "object",
+          "data",
+          "has_more",
+          "next_page"
+        ]
       },
       "PublicProjectResidency": {
         "type": "string",
