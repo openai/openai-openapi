@@ -6980,15 +6980,25 @@
         },
         "x-oaiMeta": {
           "group": "models",
-          "examples": {
-            "request": {
-              "curl": "curl https://api.openai.com/v1/models/gpt-6.2-astra \\\n  -H \"Authorization: Bearer $OPENAI_API_KEY\"\n",
-              "python": "from openai import OpenAI\nclient = OpenAI()\n\nclient.models.retrieve(\"gpt-6.2-astra\")\n",
-              "javascript": "import OpenAI from \"openai\";\n\nconst openai = new OpenAI();\n\nasync function main() {\n  const model = await openai.models.retrieve(\"gpt-6.2-astra\");\n\n  console.log(model);\n}\n\nmain();",
-              "csharp": "using System;\nusing System.ClientModel;\n\nusing OpenAI.Models;\n\n  OpenAIModelClient client = new(\n    apiKey: Environment.GetEnvironmentVariable(\"OPENAI_API_KEY\")\n);\n\nClientResult<OpenAIModel> model = client.GetModel(\"babbage-002\");\nConsole.WriteLine(model.Value.Id);\n"
+          "examples": [
+            {
+              "title": "Retrieve a model",
+              "request": {
+                "curl": "curl https://api.openai.com/v1/models/gpt-6.2-astra \\\n  -H \"Authorization: Bearer $OPENAI_API_KEY\"\n",
+                "python": "from openai import OpenAI\nclient = OpenAI()\n\nclient.models.retrieve(\"gpt-6.2-astra\")\n",
+                "javascript": "import OpenAI from \"openai\";\n\nconst openai = new OpenAI();\n\nasync function main() {\n  const model = await openai.models.retrieve(\"gpt-6.2-astra\");\n\n  console.log(model);\n}\n\nmain();",
+                "csharp": "using System;\nusing System.ClientModel;\n\nusing OpenAI.Models;\n\n  OpenAIModelClient client = new(\n    apiKey: Environment.GetEnvironmentVariable(\"OPENAI_API_KEY\")\n);\n\nClientResult<OpenAIModel> model = client.GetModel(\"gpt-6.2-astra\");\nConsole.WriteLine(model.Value.Id);\n"
+              },
+              "response": "{\n  \"id\": \"gpt-6.2-astra\",\n  \"object\": \"model\",\n  \"created\": 1686935002,\n  \"owned_by\": \"openai\",\n  \"shutdown_date\": null\n}\n"
             },
-            "response": "{\n  \"id\": \"gpt-6.2-astra\",\n  \"object\": \"model\",\n  \"created\": 1686935002,\n  \"owned_by\": \"openai\",\n  \"shutdown_date\": \"2026-10-23\"\n}\n"
-          }
+            {
+              "title": "Before shutdown (historical example)",
+              "request": {
+                "curl": "curl https://api.openai.com/v1/models/gpt-4o-2024-05-13 \\\n  -H \"Authorization: Bearer $OPENAI_API_KEY\"\n"
+              },
+              "response": "{\n  \"id\": \"gpt-4o-2024-05-13\",\n  \"object\": \"model\",\n  \"created\": 1686935002,\n  \"owned_by\": \"openai\",\n  \"shutdown_date\": \"2026-10-23\"\n}\n"
+            }
+          ]
         }
       },
       "delete": {
@@ -56497,7 +56507,7 @@
         ],
         "x-oaiMeta": {
           "name": "The model object",
-          "example": "{\n  \"id\": \"gpt-6.2-astra\",\n  \"object\": \"model\",\n  \"created\": 1686935002,\n  \"owned_by\": \"openai\",\n  \"shutdown_date\": \"2026-10-23\"\n}\n"
+          "example": "{\n  \"id\": \"gpt-4o-2024-05-13\",\n  \"object\": \"model\",\n  \"created\": 1686935002,\n  \"owned_by\": \"openai\",\n  \"shutdown_date\": \"2026-10-23\"\n}\n"
         }
       },
       "ModelIds": {

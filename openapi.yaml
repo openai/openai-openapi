@@ -10668,47 +10668,66 @@ paths:
       x-oaiMeta:
         group: models
         examples:
-          request:
-            curl: |
-              curl https://api.openai.com/v1/models/gpt-6.2-astra \
-                -H "Authorization: Bearer $OPENAI_API_KEY"
-            python: |
-              from openai import OpenAI
-              client = OpenAI()
+          - title: Retrieve a model
+            request:
+              curl: |
+                curl https://api.openai.com/v1/models/gpt-6.2-astra \
+                  -H "Authorization: Bearer $OPENAI_API_KEY"
+              python: |
+                from openai import OpenAI
+                client = OpenAI()
 
-              client.models.retrieve("gpt-6.2-astra")
-            javascript: |-
-              import OpenAI from "openai";
+                client.models.retrieve("gpt-6.2-astra")
+              javascript: |-
+                import OpenAI from "openai";
 
-              const openai = new OpenAI();
+                const openai = new OpenAI();
 
-              async function main() {
-                const model = await openai.models.retrieve("gpt-6.2-astra");
+                async function main() {
+                  const model = await openai.models.retrieve("gpt-6.2-astra");
 
-                console.log(model);
+                  console.log(model);
+                }
+
+                main();
+              csharp: >
+                using System;
+
+                using System.ClientModel;
+
+
+                using OpenAI.Models;
+
+                  OpenAIModelClient client = new(
+                    apiKey: Environment.GetEnvironmentVariable("OPENAI_API_KEY")
+                );
+
+
+                ClientResult<OpenAIModel> model =
+                client.GetModel("gpt-6.2-astra");
+
+                Console.WriteLine(model.Value.Id);
+            response: |
+              {
+                "id": "gpt-6.2-astra",
+                "object": "model",
+                "created": 1686935002,
+                "owned_by": "openai",
+                "shutdown_date": null
               }
-
-              main();
-            csharp: |
-              using System;
-              using System.ClientModel;
-
-              using OpenAI.Models;
-
-                OpenAIModelClient client = new(
-                  apiKey: Environment.GetEnvironmentVariable("OPENAI_API_KEY")
-              );
-
-              ClientResult<OpenAIModel> model = client.GetModel("babbage-002");
-              Console.WriteLine(model.Value.Id);
-          response: |
-            {
-              "id": "gpt-6.2-astra",
-              "object": "model",
-              "created": 1686935002,
-              "owned_by": "openai",
-              "shutdown_date": "2026-10-23"
-            }
+          - title: Before shutdown (historical example)
+            request:
+              curl: |
+                curl https://api.openai.com/v1/models/gpt-4o-2024-05-13 \
+                  -H "Authorization: Bearer $OPENAI_API_KEY"
+            response: |
+              {
+                "id": "gpt-4o-2024-05-13",
+                "object": "model",
+                "created": 1686935002,
+                "owned_by": "openai",
+                "shutdown_date": "2026-10-23"
+              }
     delete:
       operationId: deleteModel
       tags:
@@ -59144,7 +59163,7 @@ components:
         name: The model object
         example: |
           {
-            "id": "gpt-6.2-astra",
+            "id": "gpt-4o-2024-05-13",
             "object": "model",
             "created": 1686935002,
             "owned_by": "openai",
