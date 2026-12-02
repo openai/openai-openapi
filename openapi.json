@@ -10893,7 +10893,7 @@
           }
         ],
         "summary": "Update project API key",
-        "description": "Updates the scopes and/or expiration of an existing API key in the project, including a\nservice-account-owned key. Requires permission to write project API keys.\n\nProvide at least one of `scopes` or `expires_in_seconds`. Omitted fields stay\nunchanged; neither field accepts `null`. Both changes are saved together.\n\n`scopes` replaces the key's scope restrictions using the same scope identifiers\nas the dashboard. An empty array means All permissions, subject to the owner's\neffective access; it does not mean no access. Use `[\"api.all.read\"]` for read-only\naccess or specific scopes such as `[\"api.files.read\"]` for restricted access.\nThis does not change user or service-account roles or grant admin permissions.\nScope changes follow the same authentication-cache propagation as dashboard edits.\n\nProvide `expires_in_seconds` to set the expiration relative to this request.\nThe value must satisfy the organization's and project's expiry policies.\nExpired keys cannot be updated. Retrying resets the expiration relative to\nthe new request. The response contains only the redacted key, not its secret.\n",
+        "description": "Updates the scopes, expiration, or monthly hard spend limit of an existing\nproject API key, including keys owned by service accounts. Requires\npermission to write project API keys.\n\nProvide at least one of `scopes`, `expires_in_seconds`, or `spend_limit`.\nOmitted fields stay unchanged. Set `spend_limit` to `null` to remove the limit.\n\n`scopes` replaces the key's scope restrictions using the same scope identifiers\nas the dashboard. An empty array means All permissions, subject to the owner's\neffective access; it does not mean no access. Use `[\"api.all.read\"]` for read-only\naccess or specific scopes such as `[\"api.files.read\"]` for restricted access.\nThis does not change user or service-account roles or grant admin permissions.\nScope changes follow the same authentication-cache propagation as dashboard edits.\n\nProvide `expires_in_seconds` to set the expiration relative to this request.\nThe value must satisfy the organization's and project's expiry policies.\nExpired keys cannot be updated. Retrying resets the expiration relative to\nthe new request. The response contains only the redacted key, not its secret.\n",
         "operationId": "update-project-api-key",
         "tags": [
           "Projects"
@@ -58113,6 +58113,9 @@
         "type": "object",
         "description": "Represents an individual API key in a project.",
         "properties": {
+          "spend_limit": {
+            "$ref": "#/components/schemas/spend_limit"
+          },
           "object": {
             "type": "string",
             "const": "organization.project.api_key",
@@ -58909,6 +58912,9 @@
       "ProjectServiceAccountApiKey": {
         "type": "object",
         "properties": {
+          "spend_limit": {
+            "$ref": "#/components/schemas/spend_limit"
+          },
           "object": {
             "type": "string",
             "const": "organization.project.service_account.api_key",
@@ -58951,6 +58957,9 @@
       "ProjectServiceAccountCreateRequest": {
         "type": "object",
         "properties": {
+          "spend_limit": {
+            "$ref": "#/components/schemas/properties-spend_limit"
+          },
           "name": {
             "type": "string",
             "description": "The name of the service account being created."
@@ -90013,6 +90022,108 @@
           "AE_STORAGE_PROCESSING"
         ]
       },
+      "ApiKeySpendLimitEnforcementStatus": {
+        "type": "string",
+        "enum": [
+          "inactive",
+          "enforcing"
+        ]
+      },
+      "ApiKeySpendLimitEnforcementBody": {
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/ApiKeySpendLimitEnforcementStatus",
+            "description": "The status is `enforcing` while the spend limit is blocking requests made with this API key, and `inactive` otherwise."
+          }
+        },
+        "type": "object",
+        "required": [
+          "status"
+        ]
+      },
+      "ApiKeySpendLimitBody": {
+        "properties": {
+          "threshold_amount": {
+            "type": "integer",
+            "description": "The monthly hard spend limit amount, in USD cents."
+          },
+          "currency": {
+            "type": "string",
+            "enum": [
+              "USD"
+            ],
+            "description": "The currency for the threshold amount. Currently, only `USD` is supported.",
+            "default": "USD",
+            "x-stainless-const": true
+          },
+          "interval": {
+            "type": "string",
+            "enum": [
+              "month"
+            ],
+            "description": "The time interval for evaluating spend against the threshold. Currently, only `month` is supported.",
+            "default": "month",
+            "x-stainless-const": true
+          },
+          "enforcement": {
+            "$ref": "#/components/schemas/ApiKeySpendLimitEnforcementBody",
+            "description": "The current enforcement state of the hard spend limit."
+          }
+        },
+        "type": "object",
+        "required": [
+          "threshold_amount",
+          "currency",
+          "interval",
+          "enforcement"
+        ],
+        "description": "Represents a hard spend limit configured for a project API key."
+      },
+      "spend_limit": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/ApiKeySpendLimitBody",
+            "description": "The hard spend limit for this API key, or null if no limit is configured."
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "UpdateProjectKeySpendLimitParams": {
+        "properties": {
+          "threshold_amount": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "The monthly hard spend limit amount, in USD cents."
+          },
+          "currency": {
+            "type": "string",
+            "enum": [
+              "USD"
+            ],
+            "description": "The currency for the threshold amount. Currently, only `USD` is supported.",
+            "default": "USD",
+            "x-stainless-const": true
+          },
+          "interval": {
+            "type": "string",
+            "enum": [
+              "month"
+            ],
+            "description": "The time interval for evaluating spend against the threshold. Currently, only `month` is supported.",
+            "default": "month",
+            "x-stainless-const": true
+          }
+        },
+        "type": "object",
+        "required": [
+          "threshold_amount",
+          "currency",
+          "interval"
+        ],
+        "description": "The monthly hard spend limit for this API key. Set to `null` to remove the limit."
+      },
       "UpdateProjectApiKeyBody": {
         "anyOf": [
           {
@@ -90024,9 +90135,25 @@
             "required": [
               "expires_in_seconds"
             ]
+          },
+          {
+            "required": [
+              "spend_limit"
+            ]
           }
         ],
         "properties": {
+          "spend_limit": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/UpdateProjectKeySpendLimitParams",
+                "description": "The monthly hard spend limit for this API key. Set to `null` to remove the limit."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "expires_in_seconds": {
             "type": "integer",
             "maximum": 31536000,
@@ -90043,6 +90170,51 @@
         },
         "type": "object",
         "required": []
+      },
+      "CreateSpendLimitParams": {
+        "properties": {
+          "threshold_amount": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "The monthly hard spend limit amount, in USD cents."
+          },
+          "currency": {
+            "type": "string",
+            "enum": [
+              "USD"
+            ],
+            "description": "The currency for the threshold amount. Currently, only `USD` is supported.",
+            "default": "USD",
+            "x-stainless-const": true
+          },
+          "interval": {
+            "type": "string",
+            "enum": [
+              "month"
+            ],
+            "description": "The time interval for evaluating spend against the threshold. Currently, only `month` is supported.",
+            "default": "month",
+            "x-stainless-const": true
+          }
+        },
+        "type": "object",
+        "required": [
+          "threshold_amount",
+          "currency",
+          "interval"
+        ],
+        "description": "The monthly hard spend limit to set on the API key."
+      },
+      "properties-spend_limit": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/CreateSpendLimitParams",
+            "description": "The monthly hard spend limit for the initial API key. You cannot set a spend limit when `create_service_account_only` is `true`."
+          },
+          {
+            "type": "null"
+          }
+        ]
       },
       "SpecificProgrammaticToolCallingParam": {
         "properties": {
@@ -93492,6 +93664,17 @@
                 "type": "null"
               }
             ]
+          },
+          "spend_limit": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CreateSpendLimitParams",
+                "description": "The monthly hard spend limit for the new API key."
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "type": "object",
@@ -93500,6 +93683,17 @@
       },
       "ServiceAccountApiKeyBody": {
         "properties": {
+          "spend_limit": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ApiKeySpendLimitBody",
+                "description": "The hard spend limit for this API key, or null if no limit is configured."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "object": {
             "type": "string",
             "enum": [
