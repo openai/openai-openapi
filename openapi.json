@@ -8369,7 +8369,7 @@
           {
             "name": "group_by",
             "in": "query",
-            "description": "Group the costs by the specified fields. Supported fields include `project_id`, `user_id`, `line_item`, `api_key_id`, and `api_source`. Support for combining `user_id` with `project_id` grouping or the `project_ids` filter depends on the organization and requested time range. Unsupported combinations return HTTP 400. When grouped by `api_source`, results use `agents_api` for attributed Agents API activity and `unlabeled` for all other activity. Without source grouping, `api_source` is null.",
+            "description": "Group the costs by the specified fields. Supported fields include `project_id`, `user_id`, `line_item`, `api_key_id`, `api_source`, and `completion_window`. Support for combining `user_id` with `project_id` grouping or the `project_ids` filter depends on the organization and requested time range. Unsupported combinations return HTTP 400. When grouped by `api_source`, results use `agents_api` for attributed Agents API activity and `unlabeled` for all other activity. Without source grouping, `api_source` is null. When grouped by `completion_window`, results use `2h`, `8h`, or `unlabeled` when no known or applicable window is available. Without window grouping, `completion_window` is null. Unlabeled does not imply Standard traffic. The field may be omitted when completion-window reporting is unavailable. Batch's 24h window and legacy Flex scheduling are not included. Existing line item names and exact-name filters are unchanged. Keep the same grouping and filters when following `next_page`.",
             "required": false,
             "schema": {
               "type": "array",
@@ -8380,7 +8380,8 @@
                   "user_id",
                   "line_item",
                   "api_key_id",
-                  "api_source"
+                  "api_source",
+                  "completion_window"
                 ]
               }
             }
@@ -15581,7 +15582,7 @@
           {
             "name": "group_by",
             "in": "query",
-            "description": "Group the usage data by the specified fields. Support fields include `project_id`, `user_id`, `api_key_id`, `model`, `batch`, `service_tier`, `api_source` or any combination of them. When grouped by `api_source`, results use `agents_api` for attributed Agents API activity and `unlabeled` for all other activity. Without source grouping, `api_source` is null.",
+            "description": "Group the usage data by the specified fields. Support fields include `project_id`, `user_id`, `api_key_id`, `model`, `batch`, `service_tier`, `api_source`, `completion_window` or any combination of them. When grouped by `api_source`, results use `agents_api` for attributed Agents API activity and `unlabeled` for all other activity. Without source grouping, `api_source` is null. When grouped by `completion_window`, results use `2h`, `8h`, or `unlabeled` when no known or applicable window is available. Without window grouping, `completion_window` is null. Unlabeled does not imply Standard traffic. The field may be omitted when completion-window reporting is unavailable. Completion window is separate from `service_tier`; Batch's 24h window and legacy Flex scheduling are not included. Keep the same grouping and filters when following `next_page`.",
             "required": false,
             "schema": {
               "type": "array",
@@ -15594,7 +15595,8 @@
                   "model",
                   "batch",
                   "service_tier",
-                  "api_source"
+                  "api_source",
+                  "completion_window"
                 ]
               }
             }
@@ -77073,6 +77075,9 @@
         "type": "object",
         "description": "The aggregated completions usage details of the specific time bucket.",
         "properties": {
+          "completion_window": {
+            "$ref": "#/components/schemas/completion_window"
+          },
           "api_source": {
             "description": "When grouped by `api_source`, `agents_api` identifies attributed Agents API activity and `unlabeled` includes all records without published source attribution, including historical and unknown origins. Unlabeled does not imply direct API usage. Without source grouping, this field is null.",
             "anyOf": [
@@ -77242,7 +77247,7 @@
         ],
         "x-oaiMeta": {
           "name": "Completions usage object",
-          "example": "{\n    \"object\": \"organization.usage.completions.result\",\n    \"input_tokens\": 5000,\n    \"input_cached_tokens\": 1800,\n    \"input_cache_write_tokens\": 200,\n    \"input_cache_write_30m_tokens\": 150,\n    \"input_cache_write_12h_tokens\": 50,\n    \"input_uncached_tokens\": 3000,\n    \"output_tokens\": 1000,\n    \"input_text_tokens\": 2500,\n    \"output_text_tokens\": 800,\n    \"input_cached_text_tokens\": 1500,\n    \"input_audio_tokens\": 300,\n    \"input_cached_audio_tokens\": 100,\n    \"output_audio_tokens\": 100,\n    \"input_image_tokens\": 200,\n    \"input_cached_image_tokens\": 200,\n    \"output_image_tokens\": 100,\n    \"num_model_requests\": 5,\n    \"project_id\": \"proj_abc\",\n    \"user_id\": \"user-abc\",\n    \"api_key_id\": \"key_abc\",\n    \"model\": \"gpt-6.2-astra\",\n    \"batch\": false,\n    \"service_tier\": \"default\"\n}\n"
+          "example": "{\n    \"object\": \"organization.usage.completions.result\",\n    \"input_tokens\": 5000,\n    \"input_cached_tokens\": 1800,\n    \"input_cache_write_tokens\": 200,\n    \"input_cache_write_30m_tokens\": 150,\n    \"input_cache_write_12h_tokens\": 50,\n    \"input_uncached_tokens\": 3000,\n    \"output_tokens\": 1000,\n    \"input_text_tokens\": 2500,\n    \"output_text_tokens\": 800,\n    \"input_cached_text_tokens\": 1500,\n    \"input_audio_tokens\": 300,\n    \"input_cached_audio_tokens\": 100,\n    \"output_audio_tokens\": 100,\n    \"input_image_tokens\": 200,\n    \"input_cached_image_tokens\": 200,\n    \"output_image_tokens\": 100,\n    \"num_model_requests\": 5,\n    \"project_id\": \"proj_abc\",\n    \"user_id\": \"user-abc\",\n    \"api_key_id\": \"key_abc\",\n    \"model\": \"gpt-6.2-astra\",\n    \"batch\": false,\n    \"service_tier\": \"default\",\n    \"completion_window\": null\n}\n"
         }
       },
       "UsageEmbeddingsResult": {
@@ -89829,6 +89834,14 @@
           "propertyName": "type"
         }
       },
+      "ReportedCompletionWindow": {
+        "type": "string",
+        "enum": [
+          "2h",
+          "8h",
+          "unlabeled"
+        ]
+      },
       "OrganizationCostAmountModel": {
         "properties": {
           "value": {
@@ -89865,12 +89878,24 @@
         ]
       },
       "PublicOrganizationCostResultModel": {
+        "type": "object",
         "properties": {
+          "completion_window": {
+            "anyOf": [
+              {
+                "description": "The background completion window for this result. When group_by includes completion_window, the value is 2h, 8h, or unlabeled if the window is unknown or does not apply. Otherwise, the value is null.",
+                "$ref": "#/components/schemas/ReportedCompletionWindow"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "api_source": {
             "anyOf": [
               {
-                "type": "string",
-                "description": "API source (agents_api or unlabeled) when grouped by api_source; otherwise null. Unlabeled includes records without published source attribution."
+                "description": "API source (agents_api or unlabeled) when grouped by api_source; otherwise null. Unlabeled includes records without published source attribution.",
+                "type": "string"
               },
               {
                 "type": "null"
@@ -89878,12 +89903,12 @@
             ]
           },
           "object": {
+            "default": "organization.costs.result",
+            "x-stainless-const": true,
             "type": "string",
             "enum": [
               "organization.costs.result"
-            ],
-            "default": "organization.costs.result",
-            "x-stainless-const": true
+            ]
           },
           "amount": {
             "$ref": "#/components/schemas/OrganizationCostAmountModel"
@@ -89901,8 +89926,8 @@
           "model": {
             "anyOf": [
               {
-                "type": "string",
-                "description": "The model associated with the billed product, including purchased capacity. This may differ from the model ID used in a request, including fine-tuned model IDs. Null when line_item is null or a model association is unavailable or not applicable."
+                "description": "The model associated with the billed product, including purchased capacity. This may differ from the model ID used in a request, including fine-tuned model IDs. Null when line_item is null or a model association is unavailable or not applicable.",
+                "type": "string"
               },
               {
                 "type": "null"
@@ -89912,8 +89937,8 @@
           "token_type": {
             "anyOf": [
               {
-                "type": "string",
-                "description": "The billed token category: `input`, `output`, `input_cached`, `input_cache_write_30m`, `input_cache_write_12h`, or `total`. For inference charges, `input` excludes separately billed cache reads and writes. For Scale Tier purchases, these categories describe purchased capacity. Null when line_item is null or when the category is unknown or inapplicable. Additional values may be introduced in the future."
+                "description": "The billed token category: `input`, `output`, `input_cached`, `input_cache_write_30m`, `input_cache_write_12h`, or `total`. For inference charges, `input` excludes separately billed cache reads and writes. For Scale Tier purchases, these categories describe purchased capacity. Null when line_item is null or when the category is unknown or inapplicable. Additional values may be introduced in the future.",
+                "type": "string"
               },
               {
                 "type": "null"
@@ -89971,7 +89996,6 @@
             ]
           }
         },
-        "type": "object",
         "required": [
           "object",
           "amount",
@@ -90283,6 +90307,17 @@
           {
             "$ref": "#/components/schemas/CreateSpendLimitParams",
             "description": "The monthly hard spend limit for the initial API key. You cannot set a spend limit when `create_service_account_only` is `true`."
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "completion_window": {
+        "anyOf": [
+          {
+            "description": "The background completion window for this result. When group_by includes completion_window, the value is 2h, 8h, or unlabeled if the window is unknown or does not apply. Otherwise, the value is null.",
+            "$ref": "#/components/schemas/ReportedCompletionWindow"
           },
           {
             "type": "null"
