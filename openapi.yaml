@@ -23413,10 +23413,8 @@ paths:
                 properties:
                   object:
                     type: string
-                    enum:
-                      - response.deleted
+                    const: response.deleted
                     default: response.deleted
-                    x-stainless-const: true
                   deleted:
                     type: boolean
                   id:
@@ -41324,10 +41322,8 @@ paths:
                 properties:
                   object:
                     type: string
-                    enum:
-                      - response.deleted
+                    const: response.deleted
                     default: response.deleted
-                    x-stainless-const: true
                   deleted:
                     type: boolean
                   id:

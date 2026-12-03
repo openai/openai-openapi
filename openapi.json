@@ -19610,11 +19610,8 @@
                   "properties": {
                     "object": {
                       "type": "string",
-                      "enum": [
-                        "response.deleted"
-                      ],
-                      "default": "response.deleted",
-                      "x-stainless-const": true
+                      "const": "response.deleted",
+                      "default": "response.deleted"
                     },
                     "deleted": {
                       "type": "boolean"
@@ -36894,11 +36891,8 @@
                   "properties": {
                     "object": {
                       "type": "string",
-                      "enum": [
-                        "response.deleted"
-                      ],
-                      "default": "response.deleted",
-                      "x-stainless-const": true
+                      "const": "response.deleted",
+                      "default": "response.deleted"
                     },
                     "deleted": {
                       "type": "boolean"
