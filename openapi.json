@@ -30672,6 +30672,1725 @@
         }
       }
     },
+    "/agents/history_stores": {
+      "post": {
+        "operationId": "createHistoryStore",
+        "summary": "Create a history store",
+        "description": "Create a history store.",
+        "tags": [
+          "Agents"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StoreParams"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Success.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HistoryStoreResource"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request was invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse-2"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication or project context was missing.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse-2"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The requested session or event was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse-2"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The request conflicted with the current session state.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse-2"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "The request exceeded this endpoint's rate limit.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse-2"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "An internal error occurred.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse-2"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The service is temporarily unavailable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse-2"
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "operationId": "listHistoryStores",
+        "summary": "List history stores",
+        "description": "List history stores.",
+        "tags": [
+          "Agents"
+        ],
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "format": "int64",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 0,
+              "maxLength": 1048576
+            },
+            "description": "Pass the next cursor from the previous page, even if that page was empty."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HistoryStoreList",
+                  "description": "A page of history stores."
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request was invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse-2"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication or project context was missing.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse-2"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The requested session or event was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse-2"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The request conflicted with the current session state.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse-2"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "The request exceeded this endpoint's rate limit.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse-2"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "An internal error occurred.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse-2"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The service is temporarily unavailable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse-2"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/agents/history_stores/{store_id}": {
+      "get": {
+        "operationId": "retrieveHistoryStore",
+        "summary": "Retrieve a history store",
+        "description": "Retrieve a history store.",
+        "tags": [
+          "Agents"
+        ],
+        "parameters": [
+          {
+            "name": "store_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 0,
+              "maxLength": 1048576
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HistoryStoreResource"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request was invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse-2"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication or project context was missing.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse-2"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The requested session or event was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse-2"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The request conflicted with the current session state.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse-2"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "The request exceeded this endpoint's rate limit.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse-2"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "An internal error occurred.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse-2"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The service is temporarily unavailable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse-2"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "updateHistoryStore",
+        "summary": "Update a history store",
+        "description": "Update a history store name or metadata.",
+        "tags": [
+          "Agents"
+        ],
+        "parameters": [
+          {
+            "name": "store_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 0,
+              "maxLength": 1048576
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StoreParams"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Success.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HistoryStoreResource"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request was invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse-2"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication or project context was missing.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse-2"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The requested session or event was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse-2"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The request conflicted with the current session state.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse-2"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "The request exceeded this endpoint's rate limit.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse-2"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "An internal error occurred.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse-2"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The service is temporarily unavailable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse-2"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "operationId": "deleteHistoryStore",
+        "summary": "Delete a history store",
+        "description": "Delete a history store without deleting its source sessions.",
+        "tags": [
+          "Agents"
+        ],
+        "parameters": [
+          {
+            "name": "store_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 0,
+              "maxLength": 1048576
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeletedHistoryStoreResource"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request was invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse-2"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication or project context was missing.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse-2"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The requested session or event was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse-2"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The request conflicted with the current session state.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse-2"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "The request exceeded this endpoint's rate limit.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse-2"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "An internal error occurred.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse-2"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The service is temporarily unavailable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse-2"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/agents/history_stores/{store_id}/sessions": {
+      "get": {
+        "operationId": "listHistoryStoreSessions",
+        "summary": "List history store sessions",
+        "description": "List sessions enrolled in a history store.",
+        "tags": [
+          "Agents"
+        ],
+        "parameters": [
+          {
+            "name": "store_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 0,
+              "maxLength": 1048576
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "format": "int64",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 0,
+              "maxLength": 1048576
+            },
+            "description": "Pass the next cursor from the previous page, even if that page was empty."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HistoryStoreSessionList",
+                  "description": "A page of member sessions."
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request was invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse-2"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication or project context was missing.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse-2"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The requested session or event was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse-2"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The request conflicted with the current session state.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse-2"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "The request exceeded this endpoint's rate limit.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse-2"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "An internal error occurred.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse-2"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The service is temporarily unavailable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse-2"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/agents/memory_stores": {
+      "post": {
+        "operationId": "createMemoryStore",
+        "summary": "Create a memory store",
+        "description": "Create a memory store.",
+        "tags": [
+          "Agents"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StoreParams"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Success.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MemoryStoreResource"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request was invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse-2"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication or project context was missing.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse-2"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The requested session or event was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse-2"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The request conflicted with the current session state.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse-2"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "The request exceeded this endpoint's rate limit.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse-2"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "An internal error occurred.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse-2"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The service is temporarily unavailable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse-2"
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "operationId": "listMemoryStores",
+        "summary": "List memory stores",
+        "description": "List memory stores.",
+        "tags": [
+          "Agents"
+        ],
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "format": "int64",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 0,
+              "maxLength": 1048576
+            },
+            "description": "Pass the next cursor from the previous page, even if that page was empty."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MemoryStoreList",
+                  "description": "A page of memory stores."
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request was invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse-2"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication or project context was missing.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse-2"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The requested session or event was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse-2"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The request conflicted with the current session state.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse-2"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "The request exceeded this endpoint's rate limit.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse-2"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "An internal error occurred.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse-2"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The service is temporarily unavailable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse-2"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/agents/memory_stores/{store_id}": {
+      "get": {
+        "operationId": "retrieveMemoryStore",
+        "summary": "Retrieve a memory store",
+        "description": "Retrieve a memory store.",
+        "tags": [
+          "Agents"
+        ],
+        "parameters": [
+          {
+            "name": "store_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 0,
+              "maxLength": 1048576
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MemoryStoreResource"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request was invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse-2"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication or project context was missing.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse-2"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The requested session or event was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse-2"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The request conflicted with the current session state.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse-2"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "The request exceeded this endpoint's rate limit.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse-2"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "An internal error occurred.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse-2"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The service is temporarily unavailable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse-2"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "updateMemoryStore",
+        "summary": "Update a memory store",
+        "description": "Update a memory store.",
+        "tags": [
+          "Agents"
+        ],
+        "parameters": [
+          {
+            "name": "store_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 0,
+              "maxLength": 1048576
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StoreParams"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Success.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MemoryStoreResource"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request was invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse-2"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication or project context was missing.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse-2"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The requested session or event was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse-2"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The request conflicted with the current session state.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse-2"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "The request exceeded this endpoint's rate limit.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse-2"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "An internal error occurred.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse-2"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The service is temporarily unavailable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse-2"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/agents/memory_stores/{store_id}/notes": {
+      "post": {
+        "operationId": "createMemoryNote",
+        "summary": "Create a memory note",
+        "description": "Create a memory note.",
+        "tags": [
+          "Agents"
+        ],
+        "parameters": [
+          {
+            "name": "store_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 0,
+              "maxLength": 1048576
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateNoteParams"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Success.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MemoryNoteResource"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request was invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse-2"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication or project context was missing.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse-2"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The requested session or event was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse-2"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The request conflicted with the current session state.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse-2"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "The request exceeded this endpoint's rate limit.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse-2"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "An internal error occurred.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse-2"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The service is temporarily unavailable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse-2"
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "operationId": "listMemoryNotes",
+        "summary": "List memory notes",
+        "description": "List memory notes.",
+        "tags": [
+          "Agents"
+        ],
+        "parameters": [
+          {
+            "name": "store_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 0,
+              "maxLength": 1048576
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "format": "int64",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            }
+          },
+          {
+            "name": "after",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 0,
+              "maxLength": 1048576
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MemoryNoteList",
+                  "description": "A page of memory note metadata."
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request was invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse-2"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication or project context was missing.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse-2"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The requested session or event was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse-2"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The request conflicted with the current session state.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse-2"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "The request exceeded this endpoint's rate limit.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse-2"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "An internal error occurred.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse-2"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The service is temporarily unavailable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse-2"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/agents/memory_stores/{store_id}/notes/{note_id}": {
+      "get": {
+        "operationId": "retrieveMemoryNote",
+        "summary": "Retrieve a memory note",
+        "description": "Retrieve a memory note.",
+        "tags": [
+          "Agents"
+        ],
+        "parameters": [
+          {
+            "name": "store_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 0,
+              "maxLength": 1048576
+            }
+          },
+          {
+            "name": "note_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 0,
+              "maxLength": 1048576
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MemoryNoteResource"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request was invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse-2"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication or project context was missing.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse-2"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The requested session or event was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse-2"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The request conflicted with the current session state.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse-2"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "The request exceeded this endpoint's rate limit.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse-2"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "An internal error occurred.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse-2"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The service is temporarily unavailable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse-2"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "updateMemoryNote",
+        "summary": "Update a memory note",
+        "description": "Update a memory note.",
+        "tags": [
+          "Agents"
+        ],
+        "parameters": [
+          {
+            "name": "store_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 0,
+              "maxLength": 1048576
+            }
+          },
+          {
+            "name": "note_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 0,
+              "maxLength": 1048576
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateNoteParams"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Success.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MemoryNoteResource"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request was invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse-2"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication or project context was missing.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse-2"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The requested session or event was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse-2"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The request conflicted with the current session state.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse-2"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "The request exceeded this endpoint's rate limit.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse-2"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "An internal error occurred.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse-2"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The service is temporarily unavailable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse-2"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "operationId": "deleteMemoryNote",
+        "summary": "Delete a memory note",
+        "description": "Delete a memory note.",
+        "tags": [
+          "Agents"
+        ],
+        "parameters": [
+          {
+            "name": "store_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 0,
+              "maxLength": 1048576
+            }
+          },
+          {
+            "name": "note_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 0,
+              "maxLength": 1048576
+            }
+          },
+          {
+            "name": "expected_revision",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64",
+              "minimum": 0
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeletedMemoryResource"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request was invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse-2"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication or project context was missing.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse-2"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The requested session or event was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse-2"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The request conflicted with the current session state.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse-2"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "The request exceeded this endpoint's rate limit.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse-2"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "An internal error occurred.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse-2"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The service is temporarily unavailable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse-2"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/agents/sessions/{session_id}/subagents": {
       "get": {
         "operationId": "listAgentSessionSubagents",
@@ -100917,6 +102636,79 @@
         "additionalProperties": false,
         "description": "Lets the agent manage its own scheduled wakeups."
       },
+      "AgentToolResourceMemory": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "memory"
+            ],
+            "default": "memory",
+            "x-stainless-const": true,
+            "description": "The type of the object. Always `memory`."
+          },
+          "store_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 0,
+            "description": "Share an existing store in this project, or omit to create a store for the session."
+          },
+          "memory_store_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 0,
+            "description": "Deprecated response alias for `store_id`.",
+            "deprecated": true
+          },
+          "instructions": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 0,
+            "description": "Additional instructions for this memory store."
+          }
+        },
+        "required": [
+          "type",
+          "store_id",
+          "instructions"
+        ],
+        "additionalProperties": false,
+        "description": "Enables notes in a project-owned memory store."
+      },
+      "AgentToolResourceHistory": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "history"
+            ],
+            "default": "history",
+            "x-stainless-const": true,
+            "description": "The type of the object. Always `history`."
+          },
+          "store_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 0
+          }
+        },
+        "required": [
+          "type",
+          "store_id"
+        ],
+        "additionalProperties": false,
+        "description": "Search, list, and read indexed session history."
+      },
       "AgentToolResource": {
         "oneOf": [
           {
@@ -100936,6 +102728,12 @@
           },
           {
             "$ref": "#/components/schemas/AgentToolResourceAutomations"
+          },
+          {
+            "$ref": "#/components/schemas/AgentToolResourceMemory"
+          },
+          {
+            "$ref": "#/components/schemas/AgentToolResourceHistory"
           }
         ],
         "discriminator": {
@@ -100946,7 +102744,9 @@
             "mcp": "#/components/schemas/AgentToolResourceMcp",
             "web_search": "#/components/schemas/AgentToolResourceWebSearch",
             "computer_use": "#/components/schemas/AgentToolResourceComputerUse",
-            "automations": "#/components/schemas/AgentToolResourceAutomations"
+            "automations": "#/components/schemas/AgentToolResourceAutomations",
+            "memory": "#/components/schemas/AgentToolResourceMemory",
+            "history": "#/components/schemas/AgentToolResourceHistory"
           }
         },
         "x-oai-discriminator-values": [
@@ -100955,7 +102755,9 @@
           "mcp",
           "web_search",
           "computer_use",
-          "automations"
+          "automations",
+          "memory",
+          "history"
         ],
         "description": "A tool available to the agent."
       },
@@ -102988,6 +104790,71 @@
         "additionalProperties": false,
         "description": "Lets the agent manage its own scheduled wakeups."
       },
+      "AgentToolConfigParamMemory": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "memory"
+            ],
+            "default": "memory",
+            "x-stainless-const": true,
+            "description": "The type of the object. Always `memory`."
+          },
+          "store_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 0,
+            "maxLength": 1048576,
+            "description": "Share an existing store in this project, or omit to create a store for the session."
+          },
+          "instructions": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 0,
+            "maxLength": 1048576,
+            "description": "Additional instructions for this memory store."
+          }
+        },
+        "required": [
+          "type"
+        ],
+        "additionalProperties": false,
+        "description": "Enables notes in a project-owned memory store."
+      },
+      "AgentToolConfigParamHistory": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "history"
+            ],
+            "default": "history",
+            "x-stainless-const": true,
+            "description": "The type of the object. Always `history`."
+          },
+          "store_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 0,
+            "maxLength": 1048576,
+            "description": "Reuse a project-owned history store, or omit to create one."
+          }
+        },
+        "required": [
+          "type"
+        ],
+        "additionalProperties": false,
+        "description": "Search, list, and read indexed session history."
+      },
       "AgentToolConfigParam": {
         "oneOf": [
           {
@@ -103010,6 +104877,12 @@
           },
           {
             "$ref": "#/components/schemas/AgentToolConfigParamAutomations"
+          },
+          {
+            "$ref": "#/components/schemas/AgentToolConfigParamMemory"
+          },
+          {
+            "$ref": "#/components/schemas/AgentToolConfigParamHistory"
           }
         ],
         "discriminator": {
@@ -103021,7 +104894,9 @@
             "mcp": "#/components/schemas/AgentToolConfigParamMcp",
             "web_search": "#/components/schemas/AgentToolConfigParamWebSearch",
             "computer_use": "#/components/schemas/AgentToolConfigParamComputerUse",
-            "automations": "#/components/schemas/AgentToolConfigParamAutomations"
+            "automations": "#/components/schemas/AgentToolConfigParamAutomations",
+            "memory": "#/components/schemas/AgentToolConfigParamMemory",
+            "history": "#/components/schemas/AgentToolConfigParamHistory"
           }
         },
         "x-oai-discriminator-values": [
@@ -103031,7 +104906,9 @@
           "mcp",
           "web_search",
           "computer_use",
-          "automations"
+          "automations",
+          "memory",
+          "history"
         ],
         "description": "A tool available to the agent."
       },
@@ -105127,6 +107004,899 @@
         "additionalProperties": false,
         "description": "A paginated list of live execution environment files."
       },
+      "HistoryStoreResource": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 0
+          },
+          "created_at": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 0
+          },
+          "metadata": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "additionalProperties": {
+              "type": "string",
+              "minLength": 0
+            },
+            "propertyNames": {
+              "type": "string",
+              "minLength": 0
+            },
+            "minProperties": 0
+          }
+        },
+        "required": [
+          "id",
+          "created_at",
+          "name",
+          "metadata"
+        ],
+        "additionalProperties": false
+      },
+      "HistoryStoreList": {
+        "type": "object",
+        "properties": {
+          "object": {
+            "type": "string",
+            "enum": [
+              "page"
+            ],
+            "default": "page",
+            "x-stainless-const": true
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HistoryStoreResource"
+            },
+            "minItems": 0,
+            "maxItems": 2000
+          },
+          "next": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 0,
+            "description": "Pass this cursor as page to continue scanning. Null means the scan is complete."
+          },
+          "has_more": {
+            "type": "boolean",
+            "description": "More candidates remain to check. A page can contain fewer than limit results or be empty."
+          }
+        },
+        "required": [
+          "object",
+          "data",
+          "next",
+          "has_more"
+        ],
+        "additionalProperties": false
+      },
+      "StoreParams": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 1048576
+          },
+          "metadata": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string",
+              "minLength": 0,
+              "maxLength": 1048576
+            },
+            "propertyNames": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            "minProperties": 0,
+            "maxProperties": 1024
+          }
+        },
+        "additionalProperties": false
+      },
+      "DeletedHistoryStoreResource": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 0
+          },
+          "deleted": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "deleted"
+        ],
+        "additionalProperties": false
+      },
+      "CyberAccessProgramResource": {
+        "type": "string",
+        "enum": [
+          "standard",
+          "daybreak_blue",
+          "daybreak_red"
+        ],
+        "description": "Cyber access program selected for a session."
+      },
+      "AccessProgramsResource": {
+        "type": "object",
+        "properties": {
+          "cyber": {
+            "$ref": "#/components/schemas/CyberAccessProgramResource",
+            "description": "The cyber access program explicitly selected for this session."
+          }
+        },
+        "required": [
+          "cyber"
+        ],
+        "additionalProperties": false
+      },
+      "PromptCacheTtlResource": {
+        "type": "string",
+        "enum": [
+          "30m",
+          "12h"
+        ]
+      },
+      "PromptCacheOptionsResource": {
+        "type": "object",
+        "properties": {
+          "ttl": {
+            "$ref": "#/components/schemas/PromptCacheTtlResource"
+          }
+        },
+        "required": [
+          "ttl"
+        ],
+        "additionalProperties": false
+      },
+      "SessionReviewResource": {
+        "type": "string",
+        "enum": [
+          "none",
+          "auto_review"
+        ],
+        "description": "The configured action review mode."
+      },
+      "SessionBudgetControlResource": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64",
+            "minimum": 1,
+            "maximum": 4503599627370495,
+            "description": "The configured positive limit in USD cents, or null when unlimited."
+          },
+          "consumed": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0,
+            "description": "Best-effort recorded spend for the session, including its subagents, floored to whole USD cents. Null when unavailable."
+          }
+        },
+        "required": [
+          "limit",
+          "consumed"
+        ],
+        "additionalProperties": false,
+        "description": "Session-wide spending limit and best-effort consumption, including unlimited sessions."
+      },
+      "SessionStatusResource": {
+        "type": "string",
+        "enum": [
+          "idle",
+          "in_progress",
+          "requires_action",
+          "failed",
+          "budget_reached"
+        ],
+        "x-enumDescriptions": [
+          "The session has no turn in progress and is ready for input. A hosted environment may still be provisioning.",
+          "The session is processing a turn.",
+          "The session is waiting for one or more required actions.",
+          "The session failed.",
+          "The session is paused because its spending limit was reached."
+        ],
+        "description": "The current status of a session."
+      },
+      "McpApprovalRequestResourceMcpToolCall": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "mcp_tool_call"
+            ],
+            "default": "mcp_tool_call",
+            "x-stainless-const": true,
+            "description": "The type of the object. Always `mcp_tool_call`."
+          },
+          "server_label": {
+            "type": "string",
+            "minLength": 0
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 0,
+            "description": "The tool name, or null when CCA does not provide it."
+          },
+          "arguments": {
+            "anyOf": [
+              {},
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The tool arguments as JSON, or null when CCA does not provide them."
+          },
+          "message": {
+            "type": "string",
+            "minLength": 0
+          }
+        },
+        "required": [
+          "type",
+          "server_label",
+          "name",
+          "arguments",
+          "message"
+        ],
+        "additionalProperties": false
+      },
+      "McpApprovalRequestResource": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/McpApprovalRequestResourceMcpToolCall"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "type",
+          "mapping": {
+            "mcp_tool_call": "#/components/schemas/McpApprovalRequestResourceMcpToolCall"
+          }
+        },
+        "x-oai-discriminator-values": [
+          "mcp_tool_call"
+        ],
+        "description": "Information for presenting an MCP approval."
+      },
+      "SessionRequiredActionResourceMcpApprovalRequest": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "mcp_approval_request"
+            ],
+            "default": "mcp_approval_request",
+            "x-stainless-const": true,
+            "description": "The type of the object. Always `mcp_approval_request`."
+          },
+          "turn_id": {
+            "type": "string",
+            "minLength": 0,
+            "description": "The turn that requested approval."
+          },
+          "request_id": {
+            "type": "string",
+            "minLength": 0,
+            "description": "The opaque approval ID to echo when responding."
+          },
+          "request": {
+            "$ref": "#/components/schemas/McpApprovalRequestResource"
+          }
+        },
+        "required": [
+          "type",
+          "turn_id",
+          "request_id",
+          "request"
+        ],
+        "additionalProperties": false,
+        "description": "Respond to an MCP tool-call approval request."
+      },
+      "BrowserAuthenticationFieldResource": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 0,
+            "description": "The field ID to submit as field_id in a fields entry."
+          },
+          "label": {
+            "type": "string",
+            "minLength": 0,
+            "description": "The label to display beside the control."
+          },
+          "type": {
+            "type": "string",
+            "minLength": 0,
+            "description": "The rendering type, such as email, password, or text."
+          },
+          "required": {
+            "type": "boolean",
+            "description": "Whether this control requires a nonempty value."
+          }
+        },
+        "required": [
+          "id",
+          "label",
+          "type",
+          "required"
+        ],
+        "additionalProperties": false,
+        "description": "A control in a registered browser-login form."
+      },
+      "BrowserAuthenticationOptionResource": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 0,
+            "description": "The option ID to submit as selected_option."
+          },
+          "label": {
+            "type": "string",
+            "minLength": 0,
+            "description": "The method label to display."
+          },
+          "field_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 0
+            },
+            "minItems": 0,
+            "maxItems": 2000,
+            "description": "IDs from the registered fields that this method accepts."
+          }
+        },
+        "required": [
+          "id",
+          "label",
+          "field_ids"
+        ],
+        "additionalProperties": false,
+        "description": "A sign-in method and the fields that belong to it."
+      },
+      "ComputerUseApprovalRequestKindResourceBrowserAuthentication": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "browser_authentication"
+            ],
+            "default": "browser_authentication",
+            "x-stainless-const": true,
+            "description": "The type of the object. Always `browser_authentication`."
+          },
+          "reason": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 0,
+            "description": "Why the agent needs the user to sign in."
+          },
+          "credential_origin": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 0,
+            "description": "The registered form or frame origin where values will be entered."
+          },
+          "fields": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BrowserAuthenticationFieldResource"
+            },
+            "minItems": 0,
+            "maxItems": 2000,
+            "description": "Controls to render. All submitted values are sensitive."
+          },
+          "options": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BrowserAuthenticationOptionResource"
+            },
+            "minItems": 0,
+            "maxItems": 2000,
+            "description": "Sign-in methods. Empty for a plain form."
+          }
+        },
+        "required": [
+          "type",
+          "reason",
+          "credential_origin",
+          "fields",
+          "options"
+        ],
+        "additionalProperties": false,
+        "description": "A registered form awaiting the application's response."
+      },
+      "ComputerUseApprovalRequestKindResourceBrowserOriginAccess": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "browser_origin_access"
+            ],
+            "default": "browser_origin_access",
+            "x-stainless-const": true,
+            "description": "The type of the object. Always `browser_origin_access`."
+          },
+          "reason": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 0,
+            "description": "The browser's explanation for this request, or null when unavailable."
+          },
+          "origin": {
+            "type": "string",
+            "minLength": 0,
+            "description": "The origin the browser needs permission to access."
+          }
+        },
+        "required": [
+          "type",
+          "reason",
+          "origin"
+        ],
+        "additionalProperties": false,
+        "description": "A browser origin awaiting the application's approval decision."
+      },
+      "ComputerUseApprovalRequestKindResource": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/ComputerUseApprovalRequestKindResourceBrowserAuthentication"
+          },
+          {
+            "$ref": "#/components/schemas/ComputerUseApprovalRequestKindResourceBrowserOriginAccess"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "type",
+          "mapping": {
+            "browser_authentication": "#/components/schemas/ComputerUseApprovalRequestKindResourceBrowserAuthentication",
+            "browser_origin_access": "#/components/schemas/ComputerUseApprovalRequestKindResourceBrowserOriginAccess"
+          }
+        },
+        "x-oai-discriminator-values": [
+          "browser_authentication",
+          "browser_origin_access"
+        ]
+      },
+      "SessionRequiredActionResourceComputerUseApprovalRequest": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "computer_use_approval_request"
+            ],
+            "default": "computer_use_approval_request",
+            "x-stainless-const": true,
+            "description": "The type of the object. Always `computer_use_approval_request`."
+          },
+          "turn_id": {
+            "type": "string",
+            "minLength": 0,
+            "description": "The turn that requested approval."
+          },
+          "request_id": {
+            "type": "string",
+            "minLength": 0,
+            "description": "The registered request ID to echo when responding."
+          },
+          "request": {
+            "$ref": "#/components/schemas/ComputerUseApprovalRequestKindResource",
+            "description": "The information needed to render the request."
+          }
+        },
+        "required": [
+          "type",
+          "turn_id",
+          "request_id",
+          "request"
+        ],
+        "additionalProperties": false,
+        "description": "Respond to a computer-use request."
+      },
+      "SessionRequiredActionResourceFunctionCall": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "function_call"
+            ],
+            "default": "function_call",
+            "x-stainless-const": true,
+            "description": "The type of the object. Always `function_call`."
+          },
+          "turn_id": {
+            "type": "string",
+            "minLength": 0,
+            "description": "The ID of the turn that requested the function call."
+          },
+          "call_id": {
+            "type": "string",
+            "minLength": 0,
+            "description": "The ID to include when submitting the function result."
+          },
+          "name": {
+            "type": "string",
+            "minLength": 0,
+            "description": "The function name."
+          },
+          "arguments": {
+            "description": "The arguments supplied by the model."
+          }
+        },
+        "required": [
+          "type",
+          "turn_id",
+          "call_id",
+          "name",
+          "arguments"
+        ],
+        "additionalProperties": false,
+        "description": "Run a function tool and submit its result."
+      },
+      "SessionRequiredActionResourceEnvironmentConnection": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "environment_connection"
+            ],
+            "default": "environment_connection",
+            "x-stainless-const": true,
+            "description": "The type of the object. Always `environment_connection`."
+          },
+          "environment_id": {
+            "type": "string",
+            "minLength": 0,
+            "description": "The ID of the environment to reconnect."
+          }
+        },
+        "required": [
+          "type",
+          "environment_id"
+        ],
+        "additionalProperties": false,
+        "description": "Reconnect a session environment."
+      },
+      "SessionRequiredActionResource": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/SessionRequiredActionResourceMcpApprovalRequest"
+          },
+          {
+            "$ref": "#/components/schemas/SessionRequiredActionResourceComputerUseApprovalRequest"
+          },
+          {
+            "$ref": "#/components/schemas/SessionRequiredActionResourceFunctionCall"
+          },
+          {
+            "$ref": "#/components/schemas/SessionRequiredActionResourceEnvironmentConnection"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "type",
+          "mapping": {
+            "mcp_approval_request": "#/components/schemas/SessionRequiredActionResourceMcpApprovalRequest",
+            "computer_use_approval_request": "#/components/schemas/SessionRequiredActionResourceComputerUseApprovalRequest",
+            "function_call": "#/components/schemas/SessionRequiredActionResourceFunctionCall",
+            "environment_connection": "#/components/schemas/SessionRequiredActionResourceEnvironmentConnection"
+          }
+        },
+        "x-oai-discriminator-values": [
+          "mcp_approval_request",
+          "computer_use_approval_request",
+          "function_call",
+          "environment_connection"
+        ],
+        "description": "An action that must be completed before a session can continue."
+      },
+      "SessionAgentResource": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 0,
+            "description": "The ID of the agent."
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 0,
+            "description": "The reusable agent's name when the session was created, or null if no name was saved. Later changes to the agent's name do not affect this value."
+          },
+          "model": {
+            "type": "string",
+            "minLength": 0,
+            "description": "The model used by the agent."
+          },
+          "reasoning": {
+            "$ref": "#/components/schemas/ReasoningResource",
+            "description": "The agent's reasoning configuration."
+          },
+          "text": {
+            "$ref": "#/components/schemas/TextResource",
+            "description": "Configuration for text generated by the agent."
+          },
+          "service_tier": {
+            "$ref": "#/components/schemas/ServiceTierResource",
+            "description": "The effective service-tier policy for model requests. Defaults to `auto`."
+          },
+          "instructions": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 0,
+            "description": "Custom instructions appended to the agent's default base instructions."
+          },
+          "tools": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AgentToolResource"
+            },
+            "minItems": 0,
+            "maxItems": 2000,
+            "description": "Tools available to the agent."
+          },
+          "multi_agent": {
+            "$ref": "#/components/schemas/MultiAgentConfigResource",
+            "description": "Configuration for creating and coordinating subagents."
+          },
+          "compaction": {
+            "$ref": "#/components/schemas/CompactionResource",
+            "description": "The effective context compaction settings."
+          },
+          "experimental": {
+            "$ref": "#/components/schemas/ExperimentalConfigResource",
+            "description": "The effective experimental settings for the agent."
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "model",
+          "reasoning",
+          "text",
+          "service_tier",
+          "instructions",
+          "tools",
+          "multi_agent"
+        ],
+        "additionalProperties": false,
+        "description": "The effective agent configuration for a session."
+      },
+      "EnvironmentResourceNone": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "none"
+            ],
+            "default": "none",
+            "x-stainless-const": true,
+            "description": "The type of the object. Always `none`."
+          }
+        },
+        "required": [
+          "type"
+        ],
+        "additionalProperties": false,
+        "description": "The session talks to CCA without selecting or provisioning an execution environment."
+      },
+      "EnvironmentResourceOpenaiHosted": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "openai_hosted"
+            ],
+            "default": "openai_hosted",
+            "x-stainless-const": true,
+            "description": "The type of the object. Always `openai_hosted`."
+          },
+          "id": {
+            "type": "string",
+            "minLength": 0,
+            "description": "The public ID of the environment."
+          },
+          "container_size": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ContainerSizeResource"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The effective CPU and memory tier, or null when unknown or outside the public tiers."
+          },
+          "packages": {
+            "$ref": "#/components/schemas/EnvironmentPackagesResource",
+            "description": "Packages installed in the environment."
+          },
+          "network": {
+            "$ref": "#/components/schemas/NetworkPolicyResource",
+            "description": "The effective network access policy for the environment."
+          },
+          "desktop": {
+            "$ref": "#/components/schemas/DesktopResource",
+            "description": "The effective desktop configuration."
+          },
+          "capability_directories": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 0
+            },
+            "minItems": 0,
+            "maxItems": 2000,
+            "description": "Directories that contain capabilities exposed to the agent."
+          },
+          "skills": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HostedSkillResource"
+            },
+            "minItems": 0,
+            "maxItems": 2000,
+            "description": "Skills installed in the environment, excluding their archive contents."
+          },
+          "plugins": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HostedPluginResource"
+            },
+            "minItems": 0,
+            "maxItems": 2000,
+            "description": "Plugins installed in the environment, excluding their archive contents."
+          },
+          "files": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HostedEnvironmentFileResource"
+            },
+            "minItems": 0,
+            "maxItems": 50,
+            "description": "Files available in the environment, excluding their contents."
+          }
+        },
+        "required": [
+          "type",
+          "id",
+          "packages",
+          "network",
+          "desktop",
+          "capability_directories",
+          "skills",
+          "plugins",
+          "files"
+        ],
+        "additionalProperties": false,
+        "description": "An environment hosted by OpenAI."
+      },
+      "EnvironmentResourceSelfHosted": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "self_hosted"
+            ],
+            "default": "self_hosted",
+            "x-stainless-const": true,
+            "description": "The type of the object. Always `self_hosted`."
+          },
+          "remote_url": {
+            "type": "string",
+            "minLength": 0,
+            "description": "Pass this URL unchanged to `codex exec-server --remote` when connecting this environment."
+          },
+          "id": {
+            "type": "string",
+            "minLength": 0,
+            "description": "The public ID of the environment."
+          },
+          "workspace_directory": {
+            "type": "string",
+            "minLength": 0,
+            "description": "The absolute project directory inside the environment. Defaults to `/workspace`."
+          },
+          "capability_directories": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 0
+            },
+            "minItems": 0,
+            "maxItems": 2000,
+            "description": "Directories that contain capabilities exposed to the agent."
+          }
+        },
+        "required": [
+          "type",
+          "remote_url",
+          "id",
+          "workspace_directory",
+          "capability_directories"
+        ],
+        "additionalProperties": false,
+        "description": "An environment hosted by the application."
+      },
+      "EnvironmentResource": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/EnvironmentResourceNone"
+          },
+          {
+            "$ref": "#/components/schemas/EnvironmentResourceOpenaiHosted"
+          },
+          {
+            "$ref": "#/components/schemas/EnvironmentResourceSelfHosted"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "type",
+          "mapping": {
+            "none": "#/components/schemas/EnvironmentResourceNone",
+            "openai_hosted": "#/components/schemas/EnvironmentResourceOpenaiHosted",
+            "self_hosted": "#/components/schemas/EnvironmentResourceSelfHosted"
+          }
+        },
+        "x-oai-discriminator-values": [
+          "none",
+          "openai_hosted",
+          "self_hosted"
+        ],
+        "description": "The execution environment for a session."
+      },
       "InputTokensDetailsResource-2": {
         "type": "object",
         "properties": {
@@ -105193,6 +107963,442 @@
         ],
         "additionalProperties": false,
         "description": "Recorded token usage for a session or turn. Usage is best effort and may change."
+      },
+      "SessionResource": {
+        "type": "object",
+        "properties": {
+          "access_programs": {
+            "$ref": "#/components/schemas/AccessProgramsResource",
+            "description": "Access programs explicitly selected for this session. Omitted when the session uses the model default."
+          },
+          "prompt_cache_options": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PromptCacheOptionsResource"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Default prompt cache lifetime for turns in this session, when configured."
+          },
+          "review": {
+            "$ref": "#/components/schemas/SessionReviewResource",
+            "description": "Review applied to eligible actions in this session. Omitted when review is none and automatic review is not enabled. Omission means none."
+          },
+          "spend_control": {
+            "$ref": "#/components/schemas/SessionBudgetControlResource",
+            "description": "Spending limit and best-effort consumption, in USD cents. The limit is null for an unlimited session. Consumption is null when unavailable."
+          },
+          "metadata": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string",
+              "minLength": 0
+            },
+            "propertyNames": {
+              "type": "string",
+              "minLength": 0
+            },
+            "minProperties": 0,
+            "description": "Custom string key-value pairs attached to the session."
+          },
+          "id": {
+            "type": "string",
+            "minLength": 0,
+            "description": "The ID of the session."
+          },
+          "object": {
+            "type": "string",
+            "enum": [
+              "agent.session"
+            ],
+            "default": "agent.session",
+            "x-stainless-const": true,
+            "description": "The object type. Always `agent.session`."
+          },
+          "created_at": {
+            "type": "integer",
+            "format": "int64",
+            "description": "The Unix timestamp, in seconds, when the session was created."
+          },
+          "last_active_at": {
+            "type": "integer",
+            "format": "int64",
+            "description": "The Unix timestamp, in seconds, when the session was last active."
+          },
+          "status": {
+            "$ref": "#/components/schemas/SessionStatusResource",
+            "description": "The current status of the session."
+          },
+          "required_actions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SessionRequiredActionResource"
+            },
+            "minItems": 0,
+            "maxItems": 2000,
+            "description": "Actions that must be completed before the session can continue."
+          },
+          "error": {
+            "description": "The error that caused the session to fail, if any.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 0
+          },
+          "agent": {
+            "$ref": "#/components/schemas/SessionAgentResource",
+            "description": "The agent running in the session."
+          },
+          "environment": {
+            "$ref": "#/components/schemas/EnvironmentResource",
+            "description": "The execution environment for the session."
+          },
+          "vault_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 0
+            },
+            "minItems": 0,
+            "maxItems": 2000,
+            "description": "The IDs of vaults made available to the session."
+          },
+          "usage": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TokenUsageResource"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Best-effort token usage for the session, including its subagents, or null if unknown. Recorded usage may change."
+          }
+        },
+        "required": [
+          "spend_control",
+          "metadata",
+          "id",
+          "object",
+          "created_at",
+          "last_active_at",
+          "status",
+          "required_actions",
+          "error",
+          "agent",
+          "environment",
+          "vault_ids",
+          "usage"
+        ],
+        "additionalProperties": false,
+        "description": "A Managed Agents session."
+      },
+      "HistoryStoreSessionList": {
+        "type": "object",
+        "properties": {
+          "object": {
+            "type": "string",
+            "enum": [
+              "page"
+            ],
+            "default": "page",
+            "x-stainless-const": true
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SessionResource"
+            },
+            "minItems": 0,
+            "maxItems": 2000
+          },
+          "next": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 0,
+            "description": "Pass this cursor as page to continue scanning. Null means the scan is complete."
+          },
+          "has_more": {
+            "type": "boolean",
+            "description": "More candidates remain to check. A page can contain fewer than limit results or be empty."
+          }
+        },
+        "required": [
+          "object",
+          "data",
+          "next",
+          "has_more"
+        ],
+        "additionalProperties": false
+      },
+      "MemoryStoreResource": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 0
+          },
+          "created_at": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 0
+          },
+          "metadata": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "additionalProperties": {
+              "type": "string",
+              "minLength": 0
+            },
+            "propertyNames": {
+              "type": "string",
+              "minLength": 0
+            },
+            "minProperties": 0
+          }
+        },
+        "required": [
+          "id",
+          "created_at",
+          "name",
+          "metadata"
+        ],
+        "additionalProperties": false
+      },
+      "MemoryStoreList": {
+        "type": "object",
+        "properties": {
+          "object": {
+            "type": "string",
+            "enum": [
+              "page"
+            ],
+            "default": "page",
+            "x-stainless-const": true
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MemoryStoreResource"
+            },
+            "minItems": 0,
+            "maxItems": 2000
+          },
+          "next": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 0,
+            "description": "Pass this cursor as page to continue scanning. Null means the scan is complete."
+          },
+          "has_more": {
+            "type": "boolean",
+            "description": "More candidates remain to check. A page can contain fewer than limit results or be empty."
+          }
+        },
+        "required": [
+          "object",
+          "data",
+          "next",
+          "has_more"
+        ],
+        "additionalProperties": false
+      },
+      "MemoryNoteMetadataResource": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 0
+          },
+          "path": {
+            "type": "string",
+            "minLength": 0
+          },
+          "revision": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          },
+          "created_at": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "updated_at": {
+            "type": "integer",
+            "format": "int64"
+          }
+        },
+        "required": [
+          "id",
+          "path",
+          "revision",
+          "created_at",
+          "updated_at"
+        ],
+        "additionalProperties": false
+      },
+      "MemoryNoteList": {
+        "type": "object",
+        "properties": {
+          "object": {
+            "type": "string",
+            "enum": [
+              "list"
+            ],
+            "default": "list",
+            "x-stainless-const": true,
+            "description": "The object type, which is always `list`."
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MemoryNoteMetadataResource"
+            },
+            "minItems": 0,
+            "maxItems": 2000,
+            "description": "The resources returned in this page, in the requested sort order."
+          },
+          "first_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 0,
+            "description": "The ID of the first resource in `data`, or `null` if the page is empty."
+          },
+          "last_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 0,
+            "description": "The ID of the last resource in `data`, or `null` if the page is empty. Pass this as `after` with the same order and filters."
+          },
+          "has_more": {
+            "type": "boolean",
+            "description": "Whether there are more resources to retrieve after this page."
+          }
+        },
+        "required": [
+          "object",
+          "data",
+          "first_id",
+          "last_id",
+          "has_more"
+        ],
+        "additionalProperties": false,
+        "description": "A page of Agents API resources, with IDs for retrieving additional pages."
+      },
+      "CreateNoteParams": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 1048576
+          },
+          "content": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 1048576
+          }
+        },
+        "required": [
+          "path",
+          "content"
+        ],
+        "additionalProperties": false
+      },
+      "MemoryNoteResource": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 0
+          },
+          "path": {
+            "type": "string",
+            "minLength": 0
+          },
+          "content": {
+            "type": "string",
+            "minLength": 0
+          },
+          "revision": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          },
+          "created_at": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "updated_at": {
+            "type": "integer",
+            "format": "int64"
+          }
+        },
+        "required": [
+          "id",
+          "path",
+          "content",
+          "revision",
+          "created_at",
+          "updated_at"
+        ],
+        "additionalProperties": false
+      },
+      "UpdateNoteParams": {
+        "type": "object",
+        "properties": {
+          "content": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 1048576
+          },
+          "expected_revision": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "content",
+          "expected_revision"
+        ],
+        "additionalProperties": false
+      },
+      "DeletedMemoryResource": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 0
+          },
+          "deleted": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "deleted"
+        ],
+        "additionalProperties": false
       },
       "SubagentObjectResource": {
         "type": "string",
@@ -106006,70 +109212,6 @@
         ],
         "additionalProperties": false,
         "description": "One execution of the platform-provided computer-use capability."
-      },
-      "BrowserAuthenticationFieldResource": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string",
-            "minLength": 0,
-            "description": "The field ID to submit as field_id in a fields entry."
-          },
-          "label": {
-            "type": "string",
-            "minLength": 0,
-            "description": "The label to display beside the control."
-          },
-          "type": {
-            "type": "string",
-            "minLength": 0,
-            "description": "The rendering type, such as email, password, or text."
-          },
-          "required": {
-            "type": "boolean",
-            "description": "Whether this control requires a nonempty value."
-          }
-        },
-        "required": [
-          "id",
-          "label",
-          "type",
-          "required"
-        ],
-        "additionalProperties": false,
-        "description": "A control in a registered browser-login form."
-      },
-      "BrowserAuthenticationOptionResource": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string",
-            "minLength": 0,
-            "description": "The option ID to submit as selected_option."
-          },
-          "label": {
-            "type": "string",
-            "minLength": 0,
-            "description": "The method label to display."
-          },
-          "field_ids": {
-            "type": "array",
-            "items": {
-              "type": "string",
-              "minLength": 0
-            },
-            "minItems": 0,
-            "maxItems": 2000,
-            "description": "IDs from the registered fields that this method accepts."
-          }
-        },
-        "required": [
-          "id",
-          "label",
-          "field_ids"
-        ],
-        "additionalProperties": false,
-        "description": "A sign-in method and the fields that belong to it."
       },
       "BrowserAuthenticationHistoryRequestKindResourceBrowserAuthentication": {
         "type": "object",
@@ -107064,25 +110206,6 @@
         "additionalProperties": false,
         "description": "A page of messages, reasoning, and tool calls from a session's item history."
       },
-      "PromptCacheTtlResource": {
-        "type": "string",
-        "enum": [
-          "30m",
-          "12h"
-        ]
-      },
-      "PromptCacheOptionsResource": {
-        "type": "object",
-        "properties": {
-          "ttl": {
-            "$ref": "#/components/schemas/PromptCacheTtlResource"
-          }
-        },
-        "required": [
-          "ttl"
-        ],
-        "additionalProperties": false
-      },
       "TurnObjectResource": {
         "type": "string",
         "enum": [
@@ -107729,6 +110852,79 @@
         "additionalProperties": false,
         "description": "Lets the agent manage its own scheduled wakeups."
       },
+      "PersistedAgentToolResourceMemory": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "memory"
+            ],
+            "default": "memory",
+            "x-stainless-const": true,
+            "description": "The type of the object. Always `memory`."
+          },
+          "store_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 0,
+            "description": "Share an existing store in this project, or omit to create a store for the session."
+          },
+          "memory_store_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 0,
+            "description": "Deprecated response alias for `store_id`.",
+            "deprecated": true
+          },
+          "instructions": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 0,
+            "description": "Additional instructions for this memory store."
+          }
+        },
+        "required": [
+          "type",
+          "store_id",
+          "instructions"
+        ],
+        "additionalProperties": false,
+        "description": "Enables notes in a project-owned memory store."
+      },
+      "PersistedAgentToolResourceHistory": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "history"
+            ],
+            "default": "history",
+            "x-stainless-const": true,
+            "description": "The type of the object. Always `history`."
+          },
+          "store_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 0
+          }
+        },
+        "required": [
+          "type",
+          "store_id"
+        ],
+        "additionalProperties": false,
+        "description": "Search, list, and read indexed session history."
+      },
       "PersistedAgentToolResource": {
         "oneOf": [
           {
@@ -107751,6 +110947,12 @@
           },
           {
             "$ref": "#/components/schemas/PersistedAgentToolResourceAutomations"
+          },
+          {
+            "$ref": "#/components/schemas/PersistedAgentToolResourceMemory"
+          },
+          {
+            "$ref": "#/components/schemas/PersistedAgentToolResourceHistory"
           }
         ],
         "discriminator": {
@@ -107762,7 +110964,9 @@
             "mcp": "#/components/schemas/PersistedAgentToolResourceMcp",
             "web_search": "#/components/schemas/PersistedAgentToolResourceWebSearch",
             "computer_use": "#/components/schemas/PersistedAgentToolResourceComputerUse",
-            "automations": "#/components/schemas/PersistedAgentToolResourceAutomations"
+            "automations": "#/components/schemas/PersistedAgentToolResourceAutomations",
+            "memory": "#/components/schemas/PersistedAgentToolResourceMemory",
+            "history": "#/components/schemas/PersistedAgentToolResourceHistory"
           }
         },
         "x-oai-discriminator-values": [
@@ -107772,7 +110976,9 @@
           "mcp",
           "web_search",
           "computer_use",
-          "automations"
+          "automations",
+          "memory",
+          "history"
         ],
         "description": "A credential-free tool available to a reusable agent."
       },
@@ -108374,6 +111580,71 @@
         "additionalProperties": false,
         "description": "Lets the agent manage its own scheduled wakeups."
       },
+      "PersistedAgentToolConfigParamMemory": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "memory"
+            ],
+            "default": "memory",
+            "x-stainless-const": true,
+            "description": "The type of the object. Always `memory`."
+          },
+          "store_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 0,
+            "maxLength": 1048576,
+            "description": "Share an existing store in this project, or omit to create a store for the session."
+          },
+          "instructions": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 0,
+            "maxLength": 1048576,
+            "description": "Additional instructions for this memory store."
+          }
+        },
+        "required": [
+          "type"
+        ],
+        "additionalProperties": false,
+        "description": "Enables notes in a project-owned memory store."
+      },
+      "PersistedAgentToolConfigParamHistory": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "history"
+            ],
+            "default": "history",
+            "x-stainless-const": true,
+            "description": "The type of the object. Always `history`."
+          },
+          "store_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 0,
+            "maxLength": 1048576,
+            "description": "Reuse a project-owned history store, or omit to create one."
+          }
+        },
+        "required": [
+          "type"
+        ],
+        "additionalProperties": false,
+        "description": "Search, list, and read indexed session history."
+      },
       "PersistedAgentToolConfigParam": {
         "oneOf": [
           {
@@ -108396,6 +111667,12 @@
           },
           {
             "$ref": "#/components/schemas/PersistedAgentToolConfigParamAutomations"
+          },
+          {
+            "$ref": "#/components/schemas/PersistedAgentToolConfigParamMemory"
+          },
+          {
+            "$ref": "#/components/schemas/PersistedAgentToolConfigParamHistory"
           }
         ],
         "discriminator": {
@@ -108407,7 +111684,9 @@
             "mcp": "#/components/schemas/PersistedAgentToolConfigParamMcp",
             "web_search": "#/components/schemas/PersistedAgentToolConfigParamWebSearch",
             "computer_use": "#/components/schemas/PersistedAgentToolConfigParamComputerUse",
-            "automations": "#/components/schemas/PersistedAgentToolConfigParamAutomations"
+            "automations": "#/components/schemas/PersistedAgentToolConfigParamAutomations",
+            "memory": "#/components/schemas/PersistedAgentToolConfigParamMemory",
+            "history": "#/components/schemas/PersistedAgentToolConfigParamHistory"
           }
         },
         "x-oai-discriminator-values": [
@@ -108417,7 +111696,9 @@
           "mcp",
           "web_search",
           "computer_use",
-          "automations"
+          "automations",
+          "memory",
+          "history"
         ],
         "description": "A tool that can be stored on a reusable agent without session credentials."
       },
@@ -109143,823 +112424,6 @@
         ],
         "additionalProperties": false,
         "description": "A deleted reusable environment template."
-      },
-      "CyberAccessProgramResource": {
-        "type": "string",
-        "enum": [
-          "standard",
-          "daybreak_blue",
-          "daybreak_red"
-        ],
-        "description": "Cyber access program selected for a session."
-      },
-      "AccessProgramsResource": {
-        "type": "object",
-        "properties": {
-          "cyber": {
-            "$ref": "#/components/schemas/CyberAccessProgramResource",
-            "description": "The cyber access program explicitly selected for this session."
-          }
-        },
-        "required": [
-          "cyber"
-        ],
-        "additionalProperties": false
-      },
-      "SessionReviewResource": {
-        "type": "string",
-        "enum": [
-          "none",
-          "auto_review"
-        ],
-        "description": "The configured action review mode."
-      },
-      "SessionBudgetControlResource": {
-        "type": "object",
-        "properties": {
-          "limit": {
-            "type": [
-              "integer",
-              "null"
-            ],
-            "format": "int64",
-            "minimum": 1,
-            "maximum": 4503599627370495,
-            "description": "The configured positive limit in USD cents, or null when unlimited."
-          },
-          "consumed": {
-            "type": [
-              "integer",
-              "null"
-            ],
-            "minimum": 0,
-            "description": "Best-effort recorded spend for the session, including its subagents, floored to whole USD cents. Null when unavailable."
-          }
-        },
-        "required": [
-          "limit",
-          "consumed"
-        ],
-        "additionalProperties": false,
-        "description": "Session-wide spending limit and best-effort consumption, including unlimited sessions."
-      },
-      "SessionStatusResource": {
-        "type": "string",
-        "enum": [
-          "idle",
-          "in_progress",
-          "requires_action",
-          "failed",
-          "budget_reached"
-        ],
-        "x-enumDescriptions": [
-          "The session has no turn in progress and is ready for input. A hosted environment may still be provisioning.",
-          "The session is processing a turn.",
-          "The session is waiting for one or more required actions.",
-          "The session failed.",
-          "The session is paused because its spending limit was reached."
-        ],
-        "description": "The current status of a session."
-      },
-      "McpApprovalRequestResourceMcpToolCall": {
-        "type": "object",
-        "properties": {
-          "type": {
-            "type": "string",
-            "enum": [
-              "mcp_tool_call"
-            ],
-            "default": "mcp_tool_call",
-            "x-stainless-const": true,
-            "description": "The type of the object. Always `mcp_tool_call`."
-          },
-          "server_label": {
-            "type": "string",
-            "minLength": 0
-          },
-          "name": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "minLength": 0,
-            "description": "The tool name, or null when CCA does not provide it."
-          },
-          "arguments": {
-            "anyOf": [
-              {},
-              {
-                "type": "null"
-              }
-            ],
-            "description": "The tool arguments as JSON, or null when CCA does not provide them."
-          },
-          "message": {
-            "type": "string",
-            "minLength": 0
-          }
-        },
-        "required": [
-          "type",
-          "server_label",
-          "name",
-          "arguments",
-          "message"
-        ],
-        "additionalProperties": false
-      },
-      "McpApprovalRequestResource": {
-        "oneOf": [
-          {
-            "$ref": "#/components/schemas/McpApprovalRequestResourceMcpToolCall"
-          }
-        ],
-        "discriminator": {
-          "propertyName": "type",
-          "mapping": {
-            "mcp_tool_call": "#/components/schemas/McpApprovalRequestResourceMcpToolCall"
-          }
-        },
-        "x-oai-discriminator-values": [
-          "mcp_tool_call"
-        ],
-        "description": "Information for presenting an MCP approval."
-      },
-      "SessionRequiredActionResourceMcpApprovalRequest": {
-        "type": "object",
-        "properties": {
-          "type": {
-            "type": "string",
-            "enum": [
-              "mcp_approval_request"
-            ],
-            "default": "mcp_approval_request",
-            "x-stainless-const": true,
-            "description": "The type of the object. Always `mcp_approval_request`."
-          },
-          "turn_id": {
-            "type": "string",
-            "minLength": 0,
-            "description": "The turn that requested approval."
-          },
-          "request_id": {
-            "type": "string",
-            "minLength": 0,
-            "description": "The opaque approval ID to echo when responding."
-          },
-          "request": {
-            "$ref": "#/components/schemas/McpApprovalRequestResource"
-          }
-        },
-        "required": [
-          "type",
-          "turn_id",
-          "request_id",
-          "request"
-        ],
-        "additionalProperties": false,
-        "description": "Respond to an MCP tool-call approval request."
-      },
-      "ComputerUseApprovalRequestKindResourceBrowserAuthentication": {
-        "type": "object",
-        "properties": {
-          "type": {
-            "type": "string",
-            "enum": [
-              "browser_authentication"
-            ],
-            "default": "browser_authentication",
-            "x-stainless-const": true,
-            "description": "The type of the object. Always `browser_authentication`."
-          },
-          "reason": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "minLength": 0,
-            "description": "Why the agent needs the user to sign in."
-          },
-          "credential_origin": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "minLength": 0,
-            "description": "The registered form or frame origin where values will be entered."
-          },
-          "fields": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/BrowserAuthenticationFieldResource"
-            },
-            "minItems": 0,
-            "maxItems": 2000,
-            "description": "Controls to render. All submitted values are sensitive."
-          },
-          "options": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/BrowserAuthenticationOptionResource"
-            },
-            "minItems": 0,
-            "maxItems": 2000,
-            "description": "Sign-in methods. Empty for a plain form."
-          }
-        },
-        "required": [
-          "type",
-          "reason",
-          "credential_origin",
-          "fields",
-          "options"
-        ],
-        "additionalProperties": false,
-        "description": "A registered form awaiting the application's response."
-      },
-      "ComputerUseApprovalRequestKindResourceBrowserOriginAccess": {
-        "type": "object",
-        "properties": {
-          "type": {
-            "type": "string",
-            "enum": [
-              "browser_origin_access"
-            ],
-            "default": "browser_origin_access",
-            "x-stainless-const": true,
-            "description": "The type of the object. Always `browser_origin_access`."
-          },
-          "reason": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "minLength": 0,
-            "description": "The browser's explanation for this request, or null when unavailable."
-          },
-          "origin": {
-            "type": "string",
-            "minLength": 0,
-            "description": "The origin the browser needs permission to access."
-          }
-        },
-        "required": [
-          "type",
-          "reason",
-          "origin"
-        ],
-        "additionalProperties": false,
-        "description": "A browser origin awaiting the application's approval decision."
-      },
-      "ComputerUseApprovalRequestKindResource": {
-        "oneOf": [
-          {
-            "$ref": "#/components/schemas/ComputerUseApprovalRequestKindResourceBrowserAuthentication"
-          },
-          {
-            "$ref": "#/components/schemas/ComputerUseApprovalRequestKindResourceBrowserOriginAccess"
-          }
-        ],
-        "discriminator": {
-          "propertyName": "type",
-          "mapping": {
-            "browser_authentication": "#/components/schemas/ComputerUseApprovalRequestKindResourceBrowserAuthentication",
-            "browser_origin_access": "#/components/schemas/ComputerUseApprovalRequestKindResourceBrowserOriginAccess"
-          }
-        },
-        "x-oai-discriminator-values": [
-          "browser_authentication",
-          "browser_origin_access"
-        ]
-      },
-      "SessionRequiredActionResourceComputerUseApprovalRequest": {
-        "type": "object",
-        "properties": {
-          "type": {
-            "type": "string",
-            "enum": [
-              "computer_use_approval_request"
-            ],
-            "default": "computer_use_approval_request",
-            "x-stainless-const": true,
-            "description": "The type of the object. Always `computer_use_approval_request`."
-          },
-          "turn_id": {
-            "type": "string",
-            "minLength": 0,
-            "description": "The turn that requested approval."
-          },
-          "request_id": {
-            "type": "string",
-            "minLength": 0,
-            "description": "The registered request ID to echo when responding."
-          },
-          "request": {
-            "$ref": "#/components/schemas/ComputerUseApprovalRequestKindResource",
-            "description": "The information needed to render the request."
-          }
-        },
-        "required": [
-          "type",
-          "turn_id",
-          "request_id",
-          "request"
-        ],
-        "additionalProperties": false,
-        "description": "Respond to a computer-use request."
-      },
-      "SessionRequiredActionResourceFunctionCall": {
-        "type": "object",
-        "properties": {
-          "type": {
-            "type": "string",
-            "enum": [
-              "function_call"
-            ],
-            "default": "function_call",
-            "x-stainless-const": true,
-            "description": "The type of the object. Always `function_call`."
-          },
-          "turn_id": {
-            "type": "string",
-            "minLength": 0,
-            "description": "The ID of the turn that requested the function call."
-          },
-          "call_id": {
-            "type": "string",
-            "minLength": 0,
-            "description": "The ID to include when submitting the function result."
-          },
-          "name": {
-            "type": "string",
-            "minLength": 0,
-            "description": "The function name."
-          },
-          "arguments": {
-            "description": "The arguments supplied by the model."
-          }
-        },
-        "required": [
-          "type",
-          "turn_id",
-          "call_id",
-          "name",
-          "arguments"
-        ],
-        "additionalProperties": false,
-        "description": "Run a function tool and submit its result."
-      },
-      "SessionRequiredActionResourceEnvironmentConnection": {
-        "type": "object",
-        "properties": {
-          "type": {
-            "type": "string",
-            "enum": [
-              "environment_connection"
-            ],
-            "default": "environment_connection",
-            "x-stainless-const": true,
-            "description": "The type of the object. Always `environment_connection`."
-          },
-          "environment_id": {
-            "type": "string",
-            "minLength": 0,
-            "description": "The ID of the environment to reconnect."
-          }
-        },
-        "required": [
-          "type",
-          "environment_id"
-        ],
-        "additionalProperties": false,
-        "description": "Reconnect a session environment."
-      },
-      "SessionRequiredActionResource": {
-        "oneOf": [
-          {
-            "$ref": "#/components/schemas/SessionRequiredActionResourceMcpApprovalRequest"
-          },
-          {
-            "$ref": "#/components/schemas/SessionRequiredActionResourceComputerUseApprovalRequest"
-          },
-          {
-            "$ref": "#/components/schemas/SessionRequiredActionResourceFunctionCall"
-          },
-          {
-            "$ref": "#/components/schemas/SessionRequiredActionResourceEnvironmentConnection"
-          }
-        ],
-        "discriminator": {
-          "propertyName": "type",
-          "mapping": {
-            "mcp_approval_request": "#/components/schemas/SessionRequiredActionResourceMcpApprovalRequest",
-            "computer_use_approval_request": "#/components/schemas/SessionRequiredActionResourceComputerUseApprovalRequest",
-            "function_call": "#/components/schemas/SessionRequiredActionResourceFunctionCall",
-            "environment_connection": "#/components/schemas/SessionRequiredActionResourceEnvironmentConnection"
-          }
-        },
-        "x-oai-discriminator-values": [
-          "mcp_approval_request",
-          "computer_use_approval_request",
-          "function_call",
-          "environment_connection"
-        ],
-        "description": "An action that must be completed before a session can continue."
-      },
-      "SessionAgentResource": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string",
-            "minLength": 0,
-            "description": "The ID of the agent."
-          },
-          "name": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "minLength": 0,
-            "description": "The reusable agent's name when the session was created, or null if no name was saved. Later changes to the agent's name do not affect this value."
-          },
-          "model": {
-            "type": "string",
-            "minLength": 0,
-            "description": "The model used by the agent."
-          },
-          "reasoning": {
-            "$ref": "#/components/schemas/ReasoningResource",
-            "description": "The agent's reasoning configuration."
-          },
-          "text": {
-            "$ref": "#/components/schemas/TextResource",
-            "description": "Configuration for text generated by the agent."
-          },
-          "service_tier": {
-            "$ref": "#/components/schemas/ServiceTierResource",
-            "description": "The effective service-tier policy for model requests. Defaults to `auto`."
-          },
-          "instructions": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "minLength": 0,
-            "description": "Custom instructions appended to the agent's default base instructions."
-          },
-          "tools": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/AgentToolResource"
-            },
-            "minItems": 0,
-            "maxItems": 2000,
-            "description": "Tools available to the agent."
-          },
-          "multi_agent": {
-            "$ref": "#/components/schemas/MultiAgentConfigResource",
-            "description": "Configuration for creating and coordinating subagents."
-          },
-          "compaction": {
-            "$ref": "#/components/schemas/CompactionResource",
-            "description": "The effective context compaction settings."
-          },
-          "experimental": {
-            "$ref": "#/components/schemas/ExperimentalConfigResource",
-            "description": "The effective experimental settings for the agent."
-          }
-        },
-        "required": [
-          "id",
-          "name",
-          "model",
-          "reasoning",
-          "text",
-          "service_tier",
-          "instructions",
-          "tools",
-          "multi_agent"
-        ],
-        "additionalProperties": false,
-        "description": "The effective agent configuration for a session."
-      },
-      "EnvironmentResourceNone": {
-        "type": "object",
-        "properties": {
-          "type": {
-            "type": "string",
-            "enum": [
-              "none"
-            ],
-            "default": "none",
-            "x-stainless-const": true,
-            "description": "The type of the object. Always `none`."
-          }
-        },
-        "required": [
-          "type"
-        ],
-        "additionalProperties": false,
-        "description": "The session talks to CCA without selecting or provisioning an execution environment."
-      },
-      "EnvironmentResourceOpenaiHosted": {
-        "type": "object",
-        "properties": {
-          "type": {
-            "type": "string",
-            "enum": [
-              "openai_hosted"
-            ],
-            "default": "openai_hosted",
-            "x-stainless-const": true,
-            "description": "The type of the object. Always `openai_hosted`."
-          },
-          "id": {
-            "type": "string",
-            "minLength": 0,
-            "description": "The public ID of the environment."
-          },
-          "container_size": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/ContainerSizeResource"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "description": "The effective CPU and memory tier, or null when unknown or outside the public tiers."
-          },
-          "packages": {
-            "$ref": "#/components/schemas/EnvironmentPackagesResource",
-            "description": "Packages installed in the environment."
-          },
-          "network": {
-            "$ref": "#/components/schemas/NetworkPolicyResource",
-            "description": "The effective network access policy for the environment."
-          },
-          "desktop": {
-            "$ref": "#/components/schemas/DesktopResource",
-            "description": "The effective desktop configuration."
-          },
-          "capability_directories": {
-            "type": "array",
-            "items": {
-              "type": "string",
-              "minLength": 0
-            },
-            "minItems": 0,
-            "maxItems": 2000,
-            "description": "Directories that contain capabilities exposed to the agent."
-          },
-          "skills": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/HostedSkillResource"
-            },
-            "minItems": 0,
-            "maxItems": 2000,
-            "description": "Skills installed in the environment, excluding their archive contents."
-          },
-          "plugins": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/HostedPluginResource"
-            },
-            "minItems": 0,
-            "maxItems": 2000,
-            "description": "Plugins installed in the environment, excluding their archive contents."
-          },
-          "files": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/HostedEnvironmentFileResource"
-            },
-            "minItems": 0,
-            "maxItems": 50,
-            "description": "Files available in the environment, excluding their contents."
-          }
-        },
-        "required": [
-          "type",
-          "id",
-          "packages",
-          "network",
-          "desktop",
-          "capability_directories",
-          "skills",
-          "plugins",
-          "files"
-        ],
-        "additionalProperties": false,
-        "description": "An environment hosted by OpenAI."
-      },
-      "EnvironmentResourceSelfHosted": {
-        "type": "object",
-        "properties": {
-          "type": {
-            "type": "string",
-            "enum": [
-              "self_hosted"
-            ],
-            "default": "self_hosted",
-            "x-stainless-const": true,
-            "description": "The type of the object. Always `self_hosted`."
-          },
-          "remote_url": {
-            "type": "string",
-            "minLength": 0,
-            "description": "Pass this URL unchanged to `codex exec-server --remote` when connecting this environment."
-          },
-          "id": {
-            "type": "string",
-            "minLength": 0,
-            "description": "The public ID of the environment."
-          },
-          "workspace_directory": {
-            "type": "string",
-            "minLength": 0,
-            "description": "The absolute project directory inside the environment. Defaults to `/workspace`."
-          },
-          "capability_directories": {
-            "type": "array",
-            "items": {
-              "type": "string",
-              "minLength": 0
-            },
-            "minItems": 0,
-            "maxItems": 2000,
-            "description": "Directories that contain capabilities exposed to the agent."
-          }
-        },
-        "required": [
-          "type",
-          "remote_url",
-          "id",
-          "workspace_directory",
-          "capability_directories"
-        ],
-        "additionalProperties": false,
-        "description": "An environment hosted by the application."
-      },
-      "EnvironmentResource": {
-        "oneOf": [
-          {
-            "$ref": "#/components/schemas/EnvironmentResourceNone"
-          },
-          {
-            "$ref": "#/components/schemas/EnvironmentResourceOpenaiHosted"
-          },
-          {
-            "$ref": "#/components/schemas/EnvironmentResourceSelfHosted"
-          }
-        ],
-        "discriminator": {
-          "propertyName": "type",
-          "mapping": {
-            "none": "#/components/schemas/EnvironmentResourceNone",
-            "openai_hosted": "#/components/schemas/EnvironmentResourceOpenaiHosted",
-            "self_hosted": "#/components/schemas/EnvironmentResourceSelfHosted"
-          }
-        },
-        "x-oai-discriminator-values": [
-          "none",
-          "openai_hosted",
-          "self_hosted"
-        ],
-        "description": "The execution environment for a session."
-      },
-      "SessionResource": {
-        "type": "object",
-        "properties": {
-          "access_programs": {
-            "$ref": "#/components/schemas/AccessProgramsResource",
-            "description": "Access programs explicitly selected for this session. Omitted when the session uses the model default."
-          },
-          "prompt_cache_options": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/PromptCacheOptionsResource"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "description": "Default prompt cache lifetime for turns in this session, when configured."
-          },
-          "review": {
-            "$ref": "#/components/schemas/SessionReviewResource",
-            "description": "Review applied to eligible actions in this session. Omitted when review is none and automatic review is not enabled. Omission means none."
-          },
-          "spend_control": {
-            "$ref": "#/components/schemas/SessionBudgetControlResource",
-            "description": "Spending limit and best-effort consumption, in USD cents. The limit is null for an unlimited session. Consumption is null when unavailable."
-          },
-          "metadata": {
-            "type": "object",
-            "additionalProperties": {
-              "type": "string",
-              "minLength": 0
-            },
-            "propertyNames": {
-              "type": "string",
-              "minLength": 0
-            },
-            "minProperties": 0,
-            "description": "Custom string key-value pairs attached to the session."
-          },
-          "id": {
-            "type": "string",
-            "minLength": 0,
-            "description": "The ID of the session."
-          },
-          "object": {
-            "type": "string",
-            "enum": [
-              "agent.session"
-            ],
-            "default": "agent.session",
-            "x-stainless-const": true,
-            "description": "The object type. Always `agent.session`."
-          },
-          "created_at": {
-            "type": "integer",
-            "format": "int64",
-            "description": "The Unix timestamp, in seconds, when the session was created."
-          },
-          "last_active_at": {
-            "type": "integer",
-            "format": "int64",
-            "description": "The Unix timestamp, in seconds, when the session was last active."
-          },
-          "status": {
-            "$ref": "#/components/schemas/SessionStatusResource",
-            "description": "The current status of the session."
-          },
-          "required_actions": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/SessionRequiredActionResource"
-            },
-            "minItems": 0,
-            "maxItems": 2000,
-            "description": "Actions that must be completed before the session can continue."
-          },
-          "error": {
-            "description": "The error that caused the session to fail, if any.",
-            "type": [
-              "string",
-              "null"
-            ],
-            "minLength": 0
-          },
-          "agent": {
-            "$ref": "#/components/schemas/SessionAgentResource",
-            "description": "The agent running in the session."
-          },
-          "environment": {
-            "$ref": "#/components/schemas/EnvironmentResource",
-            "description": "The execution environment for the session."
-          },
-          "vault_ids": {
-            "type": "array",
-            "items": {
-              "type": "string",
-              "minLength": 0
-            },
-            "minItems": 0,
-            "maxItems": 2000,
-            "description": "The IDs of vaults made available to the session."
-          },
-          "usage": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/TokenUsageResource"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "description": "Best-effort token usage for the session, including its subagents, or null if unknown. Recorded usage may change."
-          }
-        },
-        "required": [
-          "spend_control",
-          "metadata",
-          "id",
-          "object",
-          "created_at",
-          "last_active_at",
-          "status",
-          "required_actions",
-          "error",
-          "agent",
-          "environment",
-          "vault_ids",
-          "usage"
-        ],
-        "additionalProperties": false,
-        "description": "A Managed Agents session."
       },
       "SessionListResource": {
         "type": "object",
