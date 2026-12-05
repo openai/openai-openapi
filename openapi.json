@@ -8305,7 +8305,8 @@
             "description": "Start time (Unix seconds) of the query time range, inclusive.",
             "required": true,
             "schema": {
-              "type": "integer"
+              "type": "integer",
+              "example": 1796256000
             }
           },
           {
@@ -8314,7 +8315,8 @@
             "description": "End time (Unix seconds) of the query time range, exclusive.",
             "required": false,
             "schema": {
-              "type": "integer"
+              "type": "integer",
+              "example": 1796342400
             }
           },
           {
@@ -8412,6 +8414,32 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/PublicOrganizationCostsResource"
+                },
+                "example": {
+                  "object": "page",
+                  "data": [
+                    {
+                      "object": "bucket",
+                      "start_time": 1796256000,
+                      "end_time": 1796342400,
+                      "results": [
+                        {
+                          "object": "organization.costs.result",
+                          "amount": {
+                            "value": 0.06,
+                            "currency": "usd"
+                          },
+                          "line_item": null,
+                          "model": null,
+                          "token_type": null,
+                          "completion_window": null,
+                          "project_id": null
+                        }
+                      ]
+                    }
+                  ],
+                  "has_more": false,
+                  "next_page": null
                 }
               }
             }
@@ -8446,16 +8474,16 @@
             {
               "title": "Total costs",
               "request": {
-                "curl": "curl \"https://api.openai.com/v1/organization/costs?start_time=1730419200&limit=1\" \\\n-H \"Authorization: Bearer $OPENAI_ADMIN_KEY\" \\\n-H \"Content-Type: application/json\"\n"
+                "curl": "curl \"https://api.openai.com/v1/organization/costs?start_time=1796256000&end_time=1796342400\" \\\n-H \"Authorization: Bearer $OPENAI_ADMIN_KEY\" \\\n-H \"Content-Type: application/json\"\n"
               },
-              "response": "{\n    \"object\": \"page\",\n    \"data\": [\n        {\n            \"object\": \"bucket\",\n            \"start_time\": 1730419200,\n            \"end_time\": 1730505600,\n            \"results\": [\n                {\n                    \"object\": \"organization.costs.result\",\n                    \"amount\": {\n                        \"value\": 0.06,\n                        \"currency\": \"usd\"\n                    },\n                    \"line_item\": null,\n                    \"model\": null,\n                    \"token_type\": null,\n                    \"project_id\": null,\n                    \"api_key_id\": null,\n                    \"quantity\": null,\n                    \"quantity_unit\": null\n                }\n            ]\n        }\n    ],\n    \"has_more\": false,\n    \"next_page\": null\n}\n"
+              "response": "{\n    \"object\": \"page\",\n    \"data\": [\n        {\n            \"object\": \"bucket\",\n            \"start_time\": 1796256000,\n            \"end_time\": 1796342400,\n            \"results\": [\n                {\n                    \"object\": \"organization.costs.result\",\n                    \"amount\": {\n                        \"value\": 0.06,\n                        \"currency\": \"usd\"\n                    },\n                    \"line_item\": null,\n                    \"model\": null,\n                    \"token_type\": null,\n                    \"completion_window\": null,\n                    \"project_id\": null,\n                    \"api_key_id\": null,\n                    \"quantity\": null,\n                    \"quantity_unit\": null\n                }\n            ]\n        }\n    ],\n    \"has_more\": false,\n    \"next_page\": null\n}\n"
             },
             {
-              "title": "Costs by line item",
+              "title": "Costs by line item and completion window",
               "request": {
-                "curl": "curl \"https://api.openai.com/v1/organization/costs?start_time=1730419200&limit=1&group_by=line_item\" \\\n  -H \"Authorization: Bearer $OPENAI_ADMIN_KEY\" \\\n  -H \"Content-Type: application/json\"\n"
+                "curl": "curl \"https://api.openai.com/v1/organization/costs?start_time=1796256000&end_time=1796342400&group_by=line_item&group_by=completion_window\" \\\n  -H \"Authorization: Bearer $OPENAI_ADMIN_KEY\" \\\n  -H \"Content-Type: application/json\"\n"
               },
-              "response": "{\n    \"object\": \"page\",\n    \"data\": [\n        {\n            \"object\": \"bucket\",\n            \"start_time\": 1730419200,\n            \"end_time\": 1730505600,\n            \"results\": [\n                {\n                    \"object\": \"organization.costs.result\",\n                    \"amount\": {\n                        \"value\": 0.06,\n                        \"currency\": \"usd\"\n                    },\n                    \"line_item\": \"gpt-6.2-astra, input_tokens\",\n                    \"model\": \"gpt-6.2-astra\",\n                    \"token_type\": \"input\",\n                    \"project_id\": null,\n                    \"api_key_id\": null,\n                    \"quantity\": 10000,\n                    \"quantity_unit\": \"tokens\"\n                }\n            ]\n        }\n    ],\n    \"has_more\": false,\n    \"next_page\": null\n}\n"
+              "response": "{\n    \"object\": \"page\",\n    \"data\": [\n        {\n            \"object\": \"bucket\",\n            \"start_time\": 1796256000,\n            \"end_time\": 1796342400,\n            \"results\": [\n                {\n                    \"object\": \"organization.costs.result\",\n                    \"amount\": {\n                        \"value\": 0.06,\n                        \"currency\": \"usd\"\n                    },\n                    \"line_item\": \"gpt-6.2-astra, input_tokens\",\n                    \"model\": \"gpt-6.2-astra\",\n                    \"token_type\": \"input\",\n                    \"completion_window\": \"2h\",\n                    \"project_id\": null,\n                    \"api_key_id\": null,\n                    \"quantity\": 10000,\n                    \"quantity_unit\": \"tokens\"\n                }\n            ]\n        }\n    ],\n    \"has_more\": false,\n    \"next_page\": null\n}\n"
             }
           ]
         }
@@ -15582,7 +15610,7 @@
           {
             "name": "group_by",
             "in": "query",
-            "description": "Group the usage data by the specified fields. Support fields include `project_id`, `user_id`, `api_key_id`, `model`, `batch`, `service_tier`, `api_source`, `completion_window` or any combination of them. When grouped by `api_source`, results use `agents_api` for attributed Agents API activity and `unlabeled` for all other activity. Without source grouping, `api_source` is null. When grouped by `completion_window`, results use `2h`, `8h`, or `unlabeled` when no known or applicable window is available. Without window grouping, `completion_window` is null. Unlabeled does not imply Standard traffic. The field may be omitted when completion-window reporting is unavailable. Completion window is separate from `service_tier`; Batch's 24h window and legacy Flex scheduling are not included. Keep the same grouping and filters when following `next_page`.",
+            "description": "Group the usage data by the specified fields. Supported fields include `project_id`, `user_id`, `api_key_id`, `model`, `batch`, `service_tier`, `api_source`, `completion_window` or any combination of them. When grouped by `api_source`, results use `agents_api` for attributed Agents API activity and `unlabeled` for all other activity. Without source grouping, `api_source` is null. When grouped by `completion_window`, results use `2h`, `8h`, or `unlabeled` when no known or applicable window is available. Without window grouping, `completion_window` is null. Unlabeled does not imply Standard traffic. The field may be omitted when completion-window reporting is unavailable. Completion window is separate from `service_tier`; Batch's 24h window and legacy Flex scheduling are not included. Keep the same grouping and filters when following `next_page`.",
             "required": false,
             "schema": {
               "type": "array",
