@@ -50670,6 +50670,11 @@ components:
             Must match that image's dimensions after orientation and contain
             transparent pixels. Supports GPT Image 2.5. Cannot be combined with
             mask.
+        moderation:
+          $ref: "#/components/schemas/ImageModeration"
+          default: auto
+          description: Controls content filtering for GPT Image edits. Use `auto` for
+            standard filtering or `low` for less restrictive filtering.
         background:
           anyOf:
             - type: string
@@ -89590,6 +89595,11 @@ components:
         Must match that image's dimensions after orientation and contain
         transparent pixels. Supports GPT Image 2.5 and 2.6. Cannot be combined
         with mask.
+    ImageModeration:
+      type: string
+      enum:
+        - auto
+        - low
     ImagesApiOutputFormat:
       type: string
       enum:
