@@ -28522,7 +28522,7 @@
               "javascript": "import OpenAI from 'openai';\n\nconst client = new OpenAI();\n\nconst thread = await client.beta.chat_kit.threads.delete('cthr_123');\n\nconsole.log(thread.id);\n",
               "python": "from openai import OpenAI\n\nclient = OpenAI()\nthread = client.beta.chat_kit.threads.delete(\n    \"cthr_123\",\n)\nprint(thread.id)\n",
               "go": "package main\n\nimport (\n  \"context\"\n  \"fmt\"\n\n  \"github.com/openai/openai-go\"\n)\n\nfunc main() {\n  client := openai.NewClient()\n  thread, err := client.Beta.ChatKit.Threads.Delete(context.TODO(), \"cthr_123\")\n  if err != nil {\n    panic(err.Error())\n  }\n  fmt.Printf(\"%+v\\n\", thread.ID)\n}\n",
-              "ruby": "require \"openai\"\n\nopenai = OpenAI::Client.new\n\nthread = openai.beta.chat_kit.threads.delete(\"cthr_123\")\n\nputs(thread)\n",
+              "ruby": "require \"openai\"\n\nopenai = OpenAI::Client.new\n\nthread = openai.beta.chatkit.threads.delete(\"cthr_123\")\n\nputs(thread)\n",
               "java": "package com.openai.example;\n\nimport com.openai.client.OpenAIClient;\nimport com.openai.client.okhttp.OpenAIOkHttpClient;\nimport com.openai.models.beta.chat_kit.threads.ThreadDeleteParams;\nimport com.openai.models.beta.chat_kit.threads.ThreadDeleteResponse;\n\npublic final class Main {\n    private Main() {}\n\n    public static void main(String[] args) {\n        OpenAIClient client = OpenAIOkHttpClient.fromEnv();\n\n        ThreadDeleteResponse thread = client.beta().chat_kit().threads().delete(\"cthr_123\");\n    }\n}\n"
             }
           },
