@@ -24871,7 +24871,7 @@
               "request": {
                 "curl": "curl -X POST https://api.openai.com/v1/organization/external_storage \\\n  -H \"Authorization: Bearer $OPENAI_ADMIN_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\n    \"project_id\": \"proj_abc123\",\n    \"provider\": {\n      \"type\": \"custom_endpoint\",\n      \"endpoint_url\": \"https://storage.example.com\",\n      \"geography\": \"US\"\n    }\n  }'\n"
               },
-              "response": "{\n  \"object\": \"organization.external_storage\",\n  \"id\": \"extstorage_example\",\n  \"project_id\": \"proj_abc123\",\n  \"provider\": {\n    \"type\": \"custom_endpoint\",\n    \"endpoint_url\": \"https://storage.example.com\",\n    \"signing_secret\": \"whsec_ZXhhbXBsZS1vbmx5LW5vdC1hLXNpZ25pbmcta2V5ISE=\",\n    \"signing_secret_hint\": \"whsec_...ISE=\"\n  },\n  \"geography\": \"US\",\n  \"status\": \"pending\",\n  \"created_at\": 1711471533\n}\n"
+              "response": "{\n  \"object\": \"organization.external_storage\",\n  \"id\": \"extstorage_example\",\n  \"project_id\": \"proj_abc123\",\n  \"provider\": {\n    \"type\": \"custom_endpoint\",\n    \"endpoint_url\": \"https://storage.example.com\",\n    \"signing_secret\": \"whsec_...ISE=\",\n    \"signing_secret_hint\": \"whsec_...ISE=\"\n  },\n  \"geography\": \"US\",\n  \"status\": \"pending\",\n  \"created_at\": 1711471533\n}\n"
             }
           ]
         },
