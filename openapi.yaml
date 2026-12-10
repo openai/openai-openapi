@@ -106245,6 +106245,238 @@ components:
         - limit
       additionalProperties: false
       description: Sets the session-wide limit without changing recorded spend.
+    SessionFunctionParamFunctionCall:
+      type: object
+      properties:
+        type:
+          type: string
+          const: function_call
+          default: function_call
+          description: The type of the object. Always `function_call`.
+        call_id:
+          type: string
+          minLength: 1
+          maxLength: 1048576
+        name:
+          type: string
+          minLength: 1
+          maxLength: 1048576
+        arguments:
+          type: string
+          minLength: 0
+          maxLength: 1048576
+      required:
+        - type
+        - call_id
+        - name
+        - arguments
+      additionalProperties: false
+      description: A historical call. If a result is supplied, it must follow the call
+        and use its ID.
+    SessionFunctionParamFunctionCallOutput:
+      type: object
+      properties:
+        type:
+          type: string
+          const: function_call_output
+          default: function_call_output
+          description: The type of the object. Always `function_call_output`.
+        call_id:
+          type: string
+          minLength: 1
+          maxLength: 1048576
+        output:
+          type: string
+          minLength: 0
+          maxLength: 1048576
+      required:
+        - type
+        - call_id
+        - output
+      additionalProperties: false
+    SessionMessageParamUser:
+      type: object
+      properties:
+        role:
+          type: string
+          const: user
+          default: user
+          description: The type of the object. Always `user`.
+        type:
+          type: string
+          const: message
+          default: message
+          description: The type of a message item.
+        content:
+          oneOf:
+            - type: string
+              minLength: 1
+              maxLength: 1048576
+            - type: array
+              items:
+                $ref: "#/components/schemas/InputContentParam"
+              minItems: 0
+              maxItems: 16384
+              description: The content of the message.
+              title: UserContentParts
+      required:
+        - role
+        - content
+      additionalProperties: false
+      description: A user message with text or structured content.
+    SessionInputTextParamInputText:
+      type: object
+      properties:
+        type:
+          type: string
+          const: input_text
+          default: input_text
+          description: The type of the object. Always `input_text`.
+        text:
+          type: string
+          minLength: 1
+          maxLength: 1048576
+      required:
+        - type
+        - text
+      additionalProperties: false
+    SessionInputTextParam:
+      oneOf:
+        - $ref: "#/components/schemas/SessionInputTextParamInputText"
+      discriminator:
+        propertyName: type
+        mapping:
+          input_text: "#/components/schemas/SessionInputTextParamInputText"
+      x-oai-discriminator-values:
+        - input_text
+    SessionTextParam:
+      oneOf:
+        - type: string
+          minLength: 1
+          maxLength: 1048576
+        - type: array
+          items:
+            $ref: "#/components/schemas/SessionInputTextParam"
+          minItems: 1
+          maxItems: 16384
+          title: InputTextParts
+    SessionMessageParamDeveloper:
+      type: object
+      properties:
+        role:
+          type: string
+          const: developer
+          default: developer
+          description: The type of the object. Always `developer`.
+        type:
+          type: string
+          const: message
+          default: message
+          description: The type of a message item.
+        content:
+          $ref: "#/components/schemas/SessionTextParam"
+      required:
+        - role
+        - content
+      additionalProperties: false
+    SessionOutputTextParamOutputText:
+      type: object
+      properties:
+        type:
+          type: string
+          const: output_text
+          default: output_text
+          description: The type of the object. Always `output_text`.
+        text:
+          type: string
+          minLength: 1
+          maxLength: 1048576
+      required:
+        - type
+        - text
+      additionalProperties: false
+    SessionOutputTextParam:
+      oneOf:
+        - $ref: "#/components/schemas/SessionOutputTextParamOutputText"
+      discriminator:
+        propertyName: type
+        mapping:
+          output_text: "#/components/schemas/SessionOutputTextParamOutputText"
+      x-oai-discriminator-values:
+        - output_text
+    AssistantTextParam:
+      oneOf:
+        - $ref: "#/components/schemas/SessionTextParam"
+        - type: array
+          items:
+            $ref: "#/components/schemas/SessionOutputTextParam"
+          minItems: 1
+          maxItems: 16384
+          title: OutputTextParts
+    MessagePhaseParam-2:
+      type: string
+      enum:
+        - commentary
+        - final_answer
+      x-enumDescriptions:
+        - Commentary produced while the agent works.
+        - The agent's final answer.
+      description: The phase of an assistant message.
+    SessionMessageParamAssistant:
+      type: object
+      properties:
+        role:
+          type: string
+          const: assistant
+          default: assistant
+          description: The type of the object. Always `assistant`.
+        type:
+          type: string
+          const: message
+          default: message
+          description: The type of a message item.
+        content:
+          $ref: "#/components/schemas/AssistantTextParam"
+        phase:
+          anyOf:
+            - $ref: "#/components/schemas/MessagePhaseParam-2"
+            - type: "null"
+      required:
+        - role
+        - content
+      additionalProperties: false
+    SessionMessageParam:
+      oneOf:
+        - $ref: "#/components/schemas/SessionMessageParamUser"
+        - $ref: "#/components/schemas/SessionMessageParamDeveloper"
+        - $ref: "#/components/schemas/SessionMessageParamAssistant"
+      discriminator:
+        propertyName: role
+        mapping:
+          user: "#/components/schemas/SessionMessageParamUser"
+          developer: "#/components/schemas/SessionMessageParamDeveloper"
+          assistant: "#/components/schemas/SessionMessageParamAssistant"
+      x-oai-discriminator-values:
+        - user
+        - developer
+        - assistant
+    CreateSessionItemParam:
+      oneOf:
+        - $ref: "#/components/schemas/SessionMessageParam"
+        - $ref: "#/components/schemas/SessionFunctionParamFunctionCall"
+        - $ref: "#/components/schemas/SessionFunctionParamFunctionCallOutput"
+      discriminator:
+        propertyName: type
+        mapping:
+          function_call: "#/components/schemas/SessionFunctionParamFunctionCall"
+          function_call_output: "#/components/schemas/SessionFunctionParamFunctionCallOutput"
+          message: "#/components/schemas/SessionMessageParam"
+      x-oai-discriminator-values:
+        - message
+        - function_call
+        - function_call_output
+      type: object
+      x-oai-default-discriminator-value: message
     CreateSessionInputParam:
       oneOf:
         - type: string
@@ -106252,7 +106484,7 @@ components:
           maxLength: 1048576
         - type: array
           items:
-            $ref: "#/components/schemas/InputMessageParam"
+            $ref: "#/components/schemas/CreateSessionItemParam"
           minItems: 0
           maxItems: 16384
       description: Initial input submitted when creating a session.
