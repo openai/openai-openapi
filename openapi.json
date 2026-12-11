@@ -92741,11 +92741,8 @@
           },
           "object": {
             "type": "string",
-            "enum": [
-              "safety.case"
-            ],
-            "default": "safety.case",
-            "x-stainless-const": true
+            "const": "safety.case",
+            "default": "safety.case"
           },
           "created_at": {
             "type": "integer",
@@ -92794,11 +92791,8 @@
           },
           "object": {
             "type": "string",
-            "enum": [
-              "safety.alert"
-            ],
-            "default": "safety.alert",
-            "x-stainless-const": true
+            "const": "safety.alert",
+            "default": "safety.alert"
           },
           "created_at": {
             "type": "integer",
@@ -92975,11 +92969,8 @@
         "properties": {
           "object": {
             "type": "string",
-            "enum": [
-              "list"
-            ],
-            "default": "list",
-            "x-stainless-const": true
+            "const": "list",
+            "default": "list"
           },
           "data": {
             "items": {
@@ -93028,11 +93019,8 @@
           },
           "type": {
             "type": "string",
-            "enum": [
-              "aws"
-            ],
-            "default": "aws",
-            "x-stainless-const": true
+            "const": "aws",
+            "default": "aws"
           },
           "role_arn": {
             "type": "string",
@@ -93068,11 +93056,8 @@
           },
           "type": {
             "type": "string",
-            "enum": [
-              "gcp"
-            ],
-            "default": "gcp",
-            "x-stainless-const": true
+            "const": "gcp",
+            "default": "gcp"
           },
           "workload_identity_project_number": {
             "type": "string",
@@ -93138,11 +93123,8 @@
           },
           "type": {
             "type": "string",
-            "enum": [
-              "azure"
-            ],
-            "default": "azure",
-            "x-stainless-const": true
+            "const": "azure",
+            "default": "azure"
           },
           "tenant_id": {
             "type": "string",
@@ -93186,11 +93168,8 @@
           },
           "type": {
             "type": "string",
-            "enum": [
-              "oci"
-            ],
-            "default": "oci",
-            "x-stainless-const": true
+            "const": "oci",
+            "default": "oci"
           },
           "region": {
             "type": "string",
@@ -99944,11 +99923,8 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "input_text"
-            ],
-            "default": "input_text",
-            "x-stainless-const": true
+            "const": "input_text",
+            "default": "input_text"
           },
           "text": {
             "type": "string",
@@ -99963,11 +99939,8 @@
             "properties": {
               "mode": {
                 "type": "string",
-                "enum": [
-                  "explicit"
-                ],
+                "const": "explicit",
                 "default": "explicit",
-                "x-stainless-const": true,
                 "description": "The breakpoint mode. Always `explicit`."
               }
             },
@@ -100024,11 +99997,8 @@
             "properties": {
               "mode": {
                 "type": "string",
-                "enum": [
-                  "explicit"
-                ],
+                "const": "explicit",
                 "default": "explicit",
-                "x-stainless-const": true,
                 "description": "The breakpoint mode. Always `explicit`."
               }
             },
@@ -100041,11 +100011,8 @@
           },
           "type": {
             "type": "string",
-            "enum": [
-              "input_image"
-            ],
-            "default": "input_image",
-            "x-stainless-const": true
+            "const": "input_image",
+            "default": "input_image"
           }
         },
         "required": [
@@ -100060,11 +100027,8 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "input_json"
-            ],
-            "default": "input_json",
-            "x-stainless-const": true
+            "const": "input_json",
+            "default": "input_json"
           },
           "data": {
             "oneOf": [
@@ -100164,22 +100128,16 @@
         "properties": {
           "role": {
             "type": "string",
-            "enum": [
-              "user"
-            ],
-            "default": "user",
-            "x-stainless-const": true
+            "const": "user",
+            "default": "user"
           },
           "content": {
             "$ref": "#/components/schemas/DecisionInputContent"
           },
           "type": {
             "type": "string",
-            "enum": [
-              "message"
-            ],
-            "default": "message",
-            "x-stainless-const": true
+            "const": "message",
+            "default": "message"
           }
         },
         "required": [
@@ -100216,22 +100174,16 @@
         "properties": {
           "role": {
             "type": "string",
-            "enum": [
-              "developer"
-            ],
-            "default": "developer",
-            "x-stainless-const": true
+            "const": "developer",
+            "default": "developer"
           },
           "content": {
             "$ref": "#/components/schemas/DecisionInputDeveloperContent"
           },
           "type": {
             "type": "string",
-            "enum": [
-              "message"
-            ],
-            "default": "message",
-            "x-stainless-const": true
+            "const": "message",
+            "default": "message"
           }
         },
         "required": [
@@ -100246,22 +100198,16 @@
         "properties": {
           "role": {
             "type": "string",
-            "enum": [
-              "system"
-            ],
-            "default": "system",
-            "x-stainless-const": true
+            "const": "system",
+            "default": "system"
           },
           "content": {
             "$ref": "#/components/schemas/DecisionInputDeveloperContent"
           },
           "type": {
             "type": "string",
-            "enum": [
-              "message"
-            ],
-            "default": "message",
-            "x-stainless-const": true
+            "const": "message",
+            "default": "message"
           }
         },
         "required": [
@@ -100276,11 +100222,8 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "output_text"
-            ],
-            "default": "output_text",
-            "x-stainless-const": true
+            "const": "output_text",
+            "default": "output_text"
           },
           "text": {
             "type": "string",
@@ -100299,11 +100242,8 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "refusal"
-            ],
-            "default": "refusal",
-            "x-stainless-const": true
+            "const": "refusal",
+            "default": "refusal"
           },
           "refusal": {
             "type": "string",
@@ -100369,11 +100309,8 @@
         "properties": {
           "role": {
             "type": "string",
-            "enum": [
-              "assistant"
-            ],
-            "default": "assistant",
-            "x-stainless-const": true
+            "const": "assistant",
+            "default": "assistant"
           },
           "content": {
             "$ref": "#/components/schemas/DecisionInputAssistantContent"
@@ -100391,11 +100328,8 @@
           },
           "type": {
             "type": "string",
-            "enum": [
-              "message"
-            ],
-            "default": "message",
-            "x-stainless-const": true
+            "const": "message",
+            "default": "message"
           }
         },
         "required": [
@@ -100493,11 +100427,8 @@
           },
           "type": {
             "type": "string",
-            "enum": [
-              "function_call"
-            ],
-            "default": "function_call",
-            "x-stainless-const": true
+            "const": "function_call",
+            "default": "function_call"
           }
         },
         "required": [
@@ -100579,11 +100510,8 @@
           },
           "type": {
             "type": "string",
-            "enum": [
-              "function_call_output"
-            ],
-            "default": "function_call_output",
-            "x-stainless-const": true
+            "const": "function_call_output",
+            "default": "function_call_output"
           }
         },
         "required": [
@@ -100641,11 +100569,8 @@
           },
           "type": {
             "type": "string",
-            "enum": [
-              "custom_tool_call"
-            ],
-            "default": "custom_tool_call",
-            "x-stainless-const": true
+            "const": "custom_tool_call",
+            "default": "custom_tool_call"
           }
         },
         "required": [
@@ -100687,11 +100612,8 @@
           },
           "type": {
             "type": "string",
-            "enum": [
-              "custom_tool_call_output"
-            ],
-            "default": "custom_tool_call_output",
-            "x-stainless-const": true
+            "const": "custom_tool_call_output",
+            "default": "custom_tool_call_output"
           }
         },
         "required": [
@@ -100758,11 +100680,8 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "input_text"
-            ],
-            "default": "input_text",
-            "x-stainless-const": true
+            "const": "input_text",
+            "default": "input_text"
           },
           "text": {
             "type": "string",
@@ -100800,11 +100719,8 @@
           },
           "type": {
             "type": "string",
-            "enum": [
-              "input_image"
-            ],
-            "default": "input_image",
-            "x-stainless-const": true
+            "const": "input_image",
+            "default": "input_image"
           }
         },
         "required": [
@@ -100846,11 +100762,8 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "predicate"
-            ],
+            "const": "predicate",
             "default": "predicate",
-            "x-stainless-const": true,
             "description": "The type of the object. Always `predicate`."
           },
           "name": {
@@ -100918,11 +100831,8 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "choice"
-            ],
+            "const": "choice",
             "default": "choice",
-            "x-stainless-const": true,
             "description": "The type of the object. Always `choice`."
           },
           "name": {
@@ -100989,11 +100899,8 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "score"
-            ],
+            "const": "score",
             "default": "score",
-            "x-stainless-const": true,
             "description": "The type of the object. Always `score`."
           },
           "name": {
@@ -101109,11 +101016,8 @@
             "properties": {
               "ttl": {
                 "type": "string",
-                "enum": [
-                  "30m"
-                ],
+                "const": "30m",
                 "default": "30m",
-                "x-stainless-const": true,
                 "description": "The minimum lifetime applied to every implicit and explicit cache breakpoint written by the request. Defaults to `30m`, which is currently the only supported value. The backend may retain cache entries for longer."
               },
               "mode": {
@@ -101146,11 +101050,8 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "predicate"
-            ],
+            "const": "predicate",
             "default": "predicate",
-            "x-stainless-const": true,
             "description": "The type of the object. Always `predicate`."
           },
           "name": {
@@ -101204,11 +101105,8 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "choice"
-            ],
+            "const": "choice",
             "default": "choice",
-            "x-stainless-const": true,
             "description": "The type of the object. Always `choice`."
           },
           "name": {
@@ -101269,11 +101167,8 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "score"
-            ],
+            "const": "score",
             "default": "score",
-            "x-stainless-const": true,
             "description": "The type of the object. Always `score`."
           },
           "name": {
@@ -101312,11 +101207,8 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "refusal"
-            ],
+            "const": "refusal",
             "default": "refusal",
-            "x-stainless-const": true,
             "description": "The type of the object. Always `refusal`."
           },
           "name": {
