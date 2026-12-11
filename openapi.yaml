@@ -83741,6 +83741,10 @@ components:
           description: High level guidance for the amount of context window space to use
             for the search. One of `low`, `medium`, or `high`. `medium` is the
             default.
+        search_content_types:
+          $ref: "#/components/schemas/search_content_types"
+        image_settings:
+          $ref: "#/components/schemas/WebSearchImageSettingsParam"
       required:
         - type
     WebSearchToolCall:
@@ -83780,6 +83784,8 @@ components:
             - $ref: "#/components/schemas/WebSearchActionFind"
           discriminator:
             propertyName: type
+        results:
+          $ref: "#/components/schemas/results"
       required:
         - id
         - type
@@ -86423,6 +86429,84 @@ components:
         - completed
         - failed
         - incomplete
+    WebSearchImageResult:
+      properties:
+        type:
+          type: string
+          const: image_result
+          description: The result type. Always `image_result`.
+          default: image_result
+        image_url:
+          type: string
+          format: uri
+          description: The canonical image URL for the result.
+        thumbnail_url:
+          anyOf:
+            - type: string
+              format: uri
+              description: An optional thumbnail URL for the image result.
+            - type: "null"
+        source_website_url:
+          type: string
+          format: uri
+          description: The source website that published the image.
+        caption:
+          anyOf:
+            - type: string
+              description: An optional caption describing the image result.
+            - type: "null"
+        image_width:
+          type: integer
+          description: Indexed original image width in pixels, when available. May differ
+            from the current asset.
+        image_height:
+          type: integer
+          description: Indexed original image height in pixels, when available. May differ
+            from the current asset.
+        thumbnail_width:
+          type: integer
+          description: Indexed thumbnail width in pixels, when available. May differ from
+            the current asset.
+        thumbnail_height:
+          type: integer
+          description: Indexed thumbnail height in pixels, when available. May differ from
+            the current asset.
+      type: object
+      required:
+        - type
+        - image_url
+        - thumbnail_url
+        - source_website_url
+        - caption
+    WebSearchResult:
+      oneOf:
+        - properties:
+            type:
+              type: string
+              const: text_result
+              default: text_result
+            url:
+              type: string
+              format: uri
+              description: The URL of the webpage result.
+            title:
+              type: string
+              description: The title of the webpage result.
+            snippet:
+              type: string
+              description: The snippet of the webpage result.
+          type: object
+          required:
+            - type
+        - $ref: "#/components/schemas/WebSearchImageResult"
+      discriminator:
+        propertyName: type
+    results:
+      anyOf:
+        - items:
+            $ref: "#/components/schemas/WebSearchResult"
+          type: array
+        - type: "null"
     ImageGenToolCallModerationDetails:
       properties:
         moderation_stage:
@@ -87090,6 +87174,33 @@ components:
       description: A tool that controls a virtual computer. Learn more about the
         [computer
         tool](https://developers.openai.com/api/docs/guides/tools-computer-use).
+    SearchContentType:
+      type: string
+      enum:
+        - text
+        - image
+    search_content_types:
+      items:
+        $ref: "#/components/schemas/SearchContentType"
+      type: array
+      minItems: 1
+      description: The content types to include in web search results.
+    WebSearchImageSettingsParam:
+      properties:
+        max_results:
+          anyOf:
+            - type: integer
+              minimum: 1
+              description: The maximum number of image results to return.
+            - type: "null"
+        caption:
+          anyOf:
+            - type: boolean
+              description: Whether to include captions for image results.
+            - type: "null"
+      type: object
+      required: []
+      description: Image settings applied to web search.
     ContainerMemoryLimit:
       type: string
       enum:
@@ -87542,11 +87653,6 @@ components:
         - low
         - medium
         - high
-    SearchContentType:
-      type: string
-      enum:
-        - text
-        - image
     WebSearchPreviewTool:
       properties:
         type:
@@ -87574,6 +87680,10 @@ components:
           items:
             $ref: "#/components/schemas/SearchContentType"
           type: array
+          readOnly: true
+          description: Response only. Omit this field when using `web_search_preview` or
+            `web_search_preview_2025_03_11`. To choose which content types to
+            search, use `web_search`.
       type: object
       required:
         - type
@@ -114158,6 +114268,10 @@ components:
           items:
             $ref: "#/components/schemas/BetaSearchContentType"
           type: array
+          readOnly: true
+          description: Response only. Omit this field when using `web_search_preview` or
+            `web_search_preview_2025_03_11`. To choose which content types to
+            search, use `web_search`.
       type: object
       required:
         - type
@@ -115252,8 +115366,34 @@ components:
           description: High level guidance for the amount of context window space to use
             for the search. One of `low`, `medium`, or `high`. `medium` is the
             default.
+        search_content_types:
+          $ref: "#/components/schemas/Betasearch_content_types"
+        image_settings:
+          $ref: "#/components/schemas/BetaWebSearchImageSettingsParam"
       required:
         - type
+    BetaWebSearchImageSettingsParam:
+      properties:
+        max_results:
+          anyOf:
+            - type: integer
+              minimum: 1
+              description: The maximum number of image results to return.
+            - type: "null"
+        caption:
+          anyOf:
+            - type: boolean
+              description: Whether to include captions for image results.
+            - type: "null"
+      type: object
+      required: []
+      description: Image settings applied to web search.
+    Betasearch_content_types:
+      items:
+        $ref: "#/components/schemas/BetaSearchContentType"
+      type: array
+      minItems: 1
+      description: The content types to include in web search results.
     BetaWebSearchApproximateLocation:
       anyOf:
         - type: object
@@ -117948,10 +118088,90 @@ components:
             - $ref: "#/components/schemas/BetaWebSearchActionFind"
           discriminator:
             propertyName: type
+        results:
+          $ref: "#/components/schemas/Betaresults"
       required:
         - id
         - type
         - status
+    Betaresults:
+      anyOf:
+        - items:
+            $ref: "#/components/schemas/BetaWebSearchResult"
+          type: array
+        - type: "null"
+    BetaWebSearchResult:
+      oneOf:
+        - properties:
+            type:
+              type: string
+              const: text_result
+              default: text_result
+            url:
+              type: string
+              format: uri
+              description: The URL of the webpage result.
+            title:
+              type: string
+              description: The title of the webpage result.
+            snippet:
+              type: string
+              description: The snippet of the webpage result.
+          type: object
+          required:
+            - type
+        - $ref: "#/components/schemas/BetaWebSearchImageResult"
+      discriminator:
+        propertyName: type
+    BetaWebSearchImageResult:
+      properties:
+        type:
+          type: string
+          const: image_result
+          description: The result type. Always `image_result`.
+          default: image_result
+        image_url:
+          type: string
+          format: uri
+          description: The canonical image URL for the result.
+        thumbnail_url:
+          anyOf:
+            - type: string
+              format: uri
+              description: An optional thumbnail URL for the image result.
+            - type: "null"
+        source_website_url:
+          type: string
+          format: uri
+          description: The source website that published the image.
+        caption:
+          anyOf:
+            - type: string
+              description: An optional caption describing the image result.
+            - type: "null"
+        image_width:
+          type: integer
+          description: Indexed original image width in pixels, when available. May differ
+            from the current asset.
+        image_height:
+          type: integer
+          description: Indexed original image height in pixels, when available. May differ
+            from the current asset.
+        thumbnail_width:
+          type: integer
+          description: Indexed thumbnail width in pixels, when available. May differ from
+            the current asset.
+        thumbnail_height:
+          type: integer
+          description: Indexed thumbnail height in pixels, when available. May differ from
+            the current asset.
+      type: object
+      required:
+        - type
+        - image_url
+        - thumbnail_url
+        - source_website_url
+        - caption
     BetaWebSearchActionFind:
       type: object
       title: Find action
