@@ -92607,6 +92607,12 @@ components:
           maxLength: 64
           minLength: 1
           description: The client video ID, 1 to 64 UTF-8 bytes.
+        prompt_cache_breakpoint:
+          anyOf:
+            - $ref: "#/components/schemas/PromptCacheBreakpointParam"
+              description: Marks the end of the prompt prefix through this reference, before
+                any reads.
+            - type: "null"
       additionalProperties: false
       type: object
       required:
@@ -92631,6 +92637,12 @@ components:
           pattern: ^file[a-zA-Z0-9_-]*$
           description: The ID of the uploaded video file, 1 to 64 UTF-8 bytes.
           example: file-123
+        prompt_cache_breakpoint:
+          anyOf:
+            - $ref: "#/components/schemas/PromptCacheBreakpointParam"
+              description: Marks the end of the prompt prefix through this reference, before
+                any reads.
+            - type: "null"
       additionalProperties: false
       type: object
       required:
@@ -93050,6 +93062,12 @@ components:
           anyOf:
             - $ref: "#/components/schemas/_VideoAudioParam"
             - type: "null"
+        prompt_cache_breakpoint:
+          anyOf:
+            - $ref: "#/components/schemas/PromptCacheBreakpointParam"
+              description: Marks the end of the prompt prefix through all frames and audio in
+                this read.
+            - type: "null"
       type: object
       required: []
       description: Timestamped frames and audio for a requested video interval.
@@ -93443,6 +93461,8 @@ components:
           type: array
         audio:
           $ref: "#/components/schemas/VideoAudio"
+        prompt_cache_breakpoint:
+          $ref: "#/components/schemas/PromptCacheBreakpointConfig"
       type: object
       required: []
       description: Timestamped frames and audio for a requested video interval.
@@ -93974,6 +93994,8 @@ components:
         file_id:
           type: string
           description: The uploaded file ID returned for server execution.
+        prompt_cache_breakpoint:
+          $ref: "#/components/schemas/PromptCacheBreakpointConfig"
       type: object
       required:
         - type
@@ -121839,6 +121861,12 @@ components:
           anyOf:
             - $ref: "#/components/schemas/Beta_VideoAudioParam"
             - type: "null"
+        prompt_cache_breakpoint:
+          anyOf:
+            - $ref: "#/components/schemas/BetaPromptCacheBreakpointParam"
+              description: Marks the end of the prompt prefix through all frames and audio in
+                this read.
+            - type: "null"
       type: object
       required: []
       description: Timestamped frames and audio for a requested video interval.
@@ -122268,6 +122296,12 @@ components:
           pattern: ^file[a-zA-Z0-9_-]*$
           description: The ID of the uploaded video file, 1 to 64 UTF-8 bytes.
           example: file-123
+        prompt_cache_breakpoint:
+          anyOf:
+            - $ref: "#/components/schemas/BetaPromptCacheBreakpointParam"
+              description: Marks the end of the prompt prefix through this reference, before
+                any reads.
+            - type: "null"
       additionalProperties: false
       type: object
       required:
@@ -122290,6 +122324,12 @@ components:
           maxLength: 64
           minLength: 1
           description: The client video ID, 1 to 64 UTF-8 bytes.
+        prompt_cache_breakpoint:
+          anyOf:
+            - $ref: "#/components/schemas/BetaPromptCacheBreakpointParam"
+              description: Marks the end of the prompt prefix through this reference, before
+                any reads.
+            - type: "null"
       additionalProperties: false
       type: object
       required:
@@ -123159,6 +123199,8 @@ components:
           type: array
         audio:
           $ref: "#/components/schemas/BetaVideoAudio"
+        prompt_cache_breakpoint:
+          $ref: "#/components/schemas/BetaPromptCacheBreakpointConfig"
       type: object
       required: []
       description: Timestamped frames and audio for a requested video interval.
@@ -124615,6 +124657,8 @@ components:
         file_id:
           type: string
           description: The uploaded file ID returned for server execution.
+        prompt_cache_breakpoint:
+          $ref: "#/components/schemas/BetaPromptCacheBreakpointConfig"
       type: object
       required:
         - type
