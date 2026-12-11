@@ -29093,6 +29093,100 @@ paths:
       x-oaiMeta:
         group: live
         returns: The stored session recording as binary stereo WAV audio.
+  /organization/text_watermarking:
+    get:
+      summary: Get organization text watermarking settings
+      description: Get the organization's default text watermarking model selection.
+        Available only to organizations enabled for text watermarking.
+        Otherwise, returns HTTP 403 with code text_watermarking_unavailable,
+        even with a valid Admin API key.
+      operationId: Getorganizationtextwatermarkingsettings
+      parameters: []
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/OrganizationTextWatermarkingResource"
+      security:
+        - AdminApiKeyAuth: []
+    post:
+      summary: Update organization text watermarking settings
+      description: Replace the organization's default text watermarking model
+        selection. Available only to organizations enabled for text
+        watermarking. Otherwise, returns HTTP 403 with code
+        text_watermarking_unavailable, even with a valid Admin API key.
+      operationId: Updateorganizationtextwatermarkingsettings
+      parameters: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateOrganizationTextWatermarkingBody"
+        required: true
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/OrganizationTextWatermarkingResource"
+      security:
+        - AdminApiKeyAuth: []
+  /organization/projects/{project_id}/text_watermarking:
+    get:
+      summary: Get project text watermarking settings
+      description: Get a project's effective text watermarking model selection.
+        Available only to organizations enabled for text watermarking.
+        Otherwise, returns HTTP 403 with code text_watermarking_unavailable,
+        even with a valid Admin API key.
+      operationId: Getprojecttextwatermarkingsettings
+      parameters:
+        - name: project_id
+          in: path
+          required: true
+          schema:
+            example: proj_123
+            type: string
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProjectTextWatermarkingResource"
+      security:
+        - AdminApiKeyAuth: []
+    post:
+      summary: Update project text watermarking settings
+      description: Replace a project's text watermarking selection or restore the
+        organization default. Available only to organizations enabled for text
+        watermarking. Otherwise, returns HTTP 403 with code
+        text_watermarking_unavailable, even with a valid Admin API key.
+      operationId: Updateprojecttextwatermarkingsettings
+      parameters:
+        - name: project_id
+          in: path
+          required: true
+          schema:
+            example: proj_123
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateProjectTextWatermarkingBody"
+        required: true
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProjectTextWatermarkingResource"
+      security:
+        - AdminApiKeyAuth: []
   /organization:
     get:
       summary: Get organization
@@ -92912,6 +93006,96 @@ components:
       type: object
       required:
         - status
+    OrganizationTextWatermarkingResource:
+      properties:
+        object:
+          type: string
+          enum:
+            - organization.text_watermarking
+          default: organization.text_watermarking
+          x-stainless-const: true
+        enabled_model_ids:
+          items:
+            type: string
+          type: array
+      type: object
+      required:
+        - object
+        - enabled_model_ids
+    UpdateOrganizationTextWatermarkingBody:
+      properties:
+        enabled_model_ids:
+          items:
+            type: string
+            description: Model selection identifier
+          type: array
+          description: Replace the selected model IDs. An empty list disables
+            watermarking. Accepts at most 100 distinct model IDs; duplicates are
+            ignored.
+      type: object
+      required: []
+      additionalProperties: false
+    ProjectTextWatermarkingSource:
+      type: string
+      enum:
+        - organization_default
+        - project_override
+    ProjectTextWatermarkingResource:
+      properties:
+        object:
+          type: string
+          enum:
+            - project.text_watermarking
+          default: project.text_watermarking
+          x-stainless-const: true
+        source:
+          $ref: "#/components/schemas/ProjectTextWatermarkingSource"
+        enabled_model_ids:
+          items:
+            type: string
+          type: array
+      type: object
+      required:
+        - object
+        - source
+        - enabled_model_ids
+    UpdateProjectTextWatermarkingBody:
+      properties:
+        enabled_model_ids:
+          items:
+            type: string
+            description: Model selection identifier
+          type: array
+          description: Replace the selected model IDs. An empty list disables
+            watermarking. Accepts at most 100 distinct model IDs; duplicates are
+            ignored.
+        source:
+          $ref: "#/components/schemas/ProjectTextWatermarkingSource"
+          description: Use organization_default to restore inheritance without
+            enabled_model_ids. Use project_override with enabled_model_ids to
+            create an override. A model list without source also creates an
+            override.
+      type: object
+      required: []
+      additionalProperties: false
+      not:
+        anyOf:
+          - properties:
+              source:
+                enum:
+                  - organization_default
+            required:
+              - source
+              - enabled_model_ids
+          - properties:
+              source:
+                enum:
+                  - project_override
+            required:
+              - source
+            not:
+              required:
+                - enabled_model_ids
     TypedOrganizationResource:
       properties:
         object:
