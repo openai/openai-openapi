@@ -86832,11 +86832,9 @@ components:
       properties:
         type:
           type: string
-          enum:
-            - image_generation_call
+          const: image_generation_call
           description: The type of the image generation call. Always
             `image_generation_call`.
-          x-stainless-const: true
         id:
           type: string
           description: The unique ID of the image generation call.
@@ -119085,11 +119083,9 @@ components:
             - type: "null"
         type:
           type: string
-          enum:
-            - image_generation_call
+          const: image_generation_call
           description: The type of the image generation call. Always
             `image_generation_call`.
-          x-stainless-const: true
         id:
           type: string
           description: The unique ID of the image generation call.

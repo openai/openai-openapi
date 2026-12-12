@@ -84812,11 +84812,8 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "image_generation_call"
-            ],
-            "description": "The type of the image generation call. Always `image_generation_call`.",
-            "x-stainless-const": true
+            "const": "image_generation_call",
+            "description": "The type of the image generation call. Always `image_generation_call`."
           },
           "id": {
             "type": "string",
@@ -128957,11 +128954,8 @@
           },
           "type": {
             "type": "string",
-            "enum": [
-              "image_generation_call"
-            ],
-            "description": "The type of the image generation call. Always `image_generation_call`.",
-            "x-stainless-const": true
+            "const": "image_generation_call",
+            "description": "The type of the image generation call. Always `image_generation_call`."
           },
           "id": {
             "type": "string",
