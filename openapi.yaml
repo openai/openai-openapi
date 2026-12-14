@@ -7737,6 +7737,8 @@ paths:
         - Fine-tuning
       summary: Run grader
       description: |
+        This endpoint shuts down on December 15, 2026. See the [fine-tuning shutdown timeline](https://developers.openai.com/api/docs/deprecations#update-to-openais-self-serve-fine-tuning).
+
         Run a grader.
       requestBody:
         required: true
@@ -7989,6 +7991,8 @@ paths:
         - Fine-tuning
       summary: Validate grader
       description: |
+        This endpoint shuts down on December 15, 2026. See the [fine-tuning shutdown timeline](https://developers.openai.com/api/docs/deprecations#update-to-openais-self-serve-fine-tuning).
+
         Validate a grader.
       requestBody:
         required: true
@@ -8051,6 +8055,8 @@ paths:
         - Fine-tuning
       summary: List checkpoint permissions
       description: |
+        This endpoint shuts down on December 15, 2026. See the [fine-tuning shutdown timeline](https://developers.openai.com/api/docs/deprecations#update-to-openais-self-serve-fine-tuning).
+
         **NOTE:** This endpoint requires an [admin API key](https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/admin_api_keys).
 
         Organization owners can use this endpoint to view all permissions for a fine-tuned model checkpoint.
@@ -8146,6 +8152,8 @@ paths:
         - Fine-tuning
       summary: Create checkpoint permissions
       description: |
+        This endpoint shuts down on December 15, 2026. See the [fine-tuning shutdown timeline](https://developers.openai.com/api/docs/deprecations#update-to-openais-self-serve-fine-tuning).
+
         **NOTE:** Calling this endpoint requires an [admin API key](https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/admin_api_keys).
 
         This enables organization owners to share fine-tuned models with other projects in their organization.
@@ -8221,6 +8229,8 @@ paths:
         - Fine-tuning
       summary: Delete checkpoint permission
       description: |
+        This endpoint shuts down on December 15, 2026. See the [fine-tuning shutdown timeline](https://developers.openai.com/api/docs/deprecations#update-to-openais-self-serve-fine-tuning).
+
         **NOTE:** This endpoint requires an [admin API key](https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/admin_api_keys).
 
         Organization owners can use this endpoint to delete a permission for a fine-tuned model checkpoint.
@@ -8288,6 +8298,8 @@ paths:
         - Fine-tuning
       summary: Create fine-tuning job
       description: |
+        This endpoint shuts down on December 15, 2026. See the [fine-tuning shutdown timeline](https://developers.openai.com/api/docs/deprecations#update-to-openais-self-serve-fine-tuning).
+
         Creates a fine-tuning job which begins the process of creating a new model from a given dataset.
 
         Response includes details of the enqueued job including job status and the name of the fine-tuned models once complete.
@@ -8812,6 +8824,8 @@ paths:
         - Fine-tuning
       summary: List fine-tuning jobs
       description: |
+        This endpoint shuts down on December 15, 2026. See the [fine-tuning shutdown timeline](https://developers.openai.com/api/docs/deprecations#update-to-openais-self-serve-fine-tuning).
+
         List your organization's fine-tuning jobs
       parameters:
         - name: after
@@ -8942,6 +8956,8 @@ paths:
         - Fine-tuning
       summary: Retrieve fine-tuning job
       description: |
+        This endpoint shuts down on December 15, 2026. See the [fine-tuning shutdown timeline](https://developers.openai.com/api/docs/deprecations#update-to-openais-self-serve-fine-tuning).
+
         Get info about a fine-tuning job.
 
         [Learn more about fine-tuning](https://developers.openai.com/api/docs/guides/model-optimization)
@@ -9043,6 +9059,8 @@ paths:
         - Fine-tuning
       summary: Cancel fine-tuning
       description: |
+        This endpoint shuts down on December 15, 2026. See the [fine-tuning shutdown timeline](https://developers.openai.com/api/docs/deprecations#update-to-openais-self-serve-fine-tuning).
+
         Immediately cancel a fine-tune job.
       parameters:
         - in: path
@@ -9130,6 +9148,8 @@ paths:
         - Fine-tuning
       summary: List fine-tuning checkpoints
       description: |
+        This endpoint shuts down on December 15, 2026. See the [fine-tuning shutdown timeline](https://developers.openai.com/api/docs/deprecations#update-to-openais-self-serve-fine-tuning).
+
         List checkpoints for a fine-tuning job.
       parameters:
         - in: path
@@ -9226,6 +9246,8 @@ paths:
         - Fine-tuning
       summary: List fine-tuning events
       description: |
+        This endpoint shuts down on December 15, 2026. See the [fine-tuning shutdown timeline](https://developers.openai.com/api/docs/deprecations#update-to-openais-self-serve-fine-tuning).
+
         Get status updates for a fine-tuning job.
       parameters:
         - in: path
@@ -9339,6 +9361,8 @@ paths:
         - Fine-tuning
       summary: Pause fine-tuning
       description: |
+        This endpoint shuts down on December 15, 2026. See the [fine-tuning shutdown timeline](https://developers.openai.com/api/docs/deprecations#update-to-openais-self-serve-fine-tuning).
+
         Pause a fine-tune job.
       parameters:
         - in: path
@@ -9442,6 +9466,8 @@ paths:
         - Fine-tuning
       summary: Resume fine-tuning
       description: |
+        This endpoint shuts down on December 15, 2026. See the [fine-tuning shutdown timeline](https://developers.openai.com/api/docs/deprecations#update-to-openais-self-serve-fine-tuning).
+
         Resume a fine-tune job.
       parameters:
         - in: path
