@@ -111532,12 +111532,6 @@ components:
           type: integer
           format: unixtime
           description: The Unix timestamp when the endpoint was created.
-        updated_at:
-          type: integer
-          format: unixtime
-          description: The Unix timestamp of the last endpoint configuration or
-            signing-secret change. Initialized at creation; tests and unchanged
-            updates do not advance it.
         name:
           type: string
           description: The human-readable name of the endpoint.
@@ -111554,6 +111548,12 @@ components:
             - type: string
               description: A masked hint for the endpoint's signing secret.
             - type: "null"
+        updated_at:
+          type: integer
+          format: unixtime
+          description: The Unix timestamp of the last endpoint configuration or
+            signing-secret change. Initialized at creation; tests and unchanged
+            updates do not advance it.
       type: object
       required:
         - id
@@ -111664,12 +111664,6 @@ components:
           type: integer
           format: unixtime
           description: The Unix timestamp when the endpoint was created.
-        updated_at:
-          type: integer
-          format: unixtime
-          description: The Unix timestamp of the last endpoint configuration or
-            signing-secret change. Initialized at creation; tests and unchanged
-            updates do not advance it.
         name:
           type: string
           description: The human-readable name of the endpoint.
@@ -111686,6 +111680,12 @@ components:
             - type: string
               description: A masked hint for the endpoint's signing secret.
             - type: "null"
+        updated_at:
+          type: integer
+          format: unixtime
+          description: The Unix timestamp of the last endpoint configuration or
+            signing-secret change. Initialized at creation; tests and unchanged
+            updates do not advance it.
         signing_secret:
           type: string
           description: The endpoint's signing secret. This is returned only when the
