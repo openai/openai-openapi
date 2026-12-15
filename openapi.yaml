@@ -103805,6 +103805,44 @@ components:
         - id
         - deleted
       additionalProperties: false
+    OutcomeInputResource:
+      oneOf:
+        - type: string
+          minLength: 0
+        - type: array
+          items:
+            $ref: "#/components/schemas/InputContentResource"
+          minItems: 0
+          maxItems: 2000
+      description: The evaluation criteria, optionally accompanied by reference images.
+    SessionOutcomeResource:
+      type: object
+      properties:
+        id:
+          type: string
+          minLength: 0
+        model:
+          type: string
+          minLength: 0
+        input:
+          $ref: "#/components/schemas/OutcomeInputResource"
+        max_iterations:
+          type: integer
+          format: int64
+          minimum: 0
+          maximum: 4294967295
+        remaining_iterations:
+          type: integer
+          format: int64
+          minimum: 0
+          maximum: 4294967295
+      required:
+        - id
+        - model
+        - input
+        - max_iterations
+        - remaining_iterations
+      additionalProperties: false
     CyberAccessProgramResource:
       type: string
       enum:
@@ -104449,6 +104487,11 @@ components:
     SessionResource:
       type: object
       properties:
+        outcome:
+          anyOf:
+            - $ref: "#/components/schemas/SessionOutcomeResource"
+            - type: "null"
+          description: The outcome configured by input events, if any.
         access_programs:
           $ref: "#/components/schemas/AccessProgramsResource"
           description: Access programs explicitly selected for this session. Omitted when
@@ -107726,6 +107769,389 @@ components:
         - has_more
       additionalProperties: false
       description: A page of Agents API resources, with IDs for retrieving additional pages.
+    OutcomeInput:
+      oneOf:
+        - type: string
+          minLength: 0
+          maxLength: 1048576
+        - type: array
+          items:
+            $ref: "#/components/schemas/InputContentParam"
+          minItems: 0
+          maxItems: 16384
+      description: The evaluation criteria, optionally accompanied by reference images.
+    OutcomeParams:
+      type: object
+      properties:
+        model:
+          type: string
+          minLength: 0
+          maxLength: 1048576
+        input:
+          $ref: "#/components/schemas/OutcomeInput"
+        max_iterations:
+          type: integer
+          format: int64
+          minimum: 0
+          maximum: 4294967295
+          description: Maximum number of evaluations, from 1 to 10.
+      required:
+        - model
+        - input
+        - max_iterations
+      additionalProperties: false
+      description: An outcome is evaluated after successful root turns until its
+        iteration limit is reached.
+    SessionInputParamAgentSessionInputSetOutcome:
+      type: object
+      properties:
+        type:
+          type: string
+          const: agent.session.input.set_outcome
+          default: agent.session.input.set_outcome
+          description: The type of the object. Always `agent.session.input.set_outcome`.
+        outcome:
+          $ref: "#/components/schemas/OutcomeParams"
+      required:
+        - type
+        - outcome
+      additionalProperties: false
+      description: Install an outcome for the current and subsequent turns, replacing
+        any previous outcome.
+    SessionInputParamAgentSessionInputClearOutcome:
+      type: object
+      properties:
+        type:
+          type: string
+          const: agent.session.input.clear_outcome
+          default: agent.session.input.clear_outcome
+          description: The type of the object. Always `agent.session.input.clear_outcome`.
+      required:
+        - type
+      additionalProperties: false
+      description: Stop pending evaluations and leave the writer running.
+    McpApprovalDecisionParam:
+      type: string
+      enum:
+        - approve
+        - deny
+        - cancel
+    McpApprovalResponseParamMcpToolCall:
+      type: object
+      properties:
+        type:
+          type: string
+          const: mcp_tool_call
+          default: mcp_tool_call
+          description: The type of the object. Always `mcp_tool_call`.
+        decision:
+          $ref: "#/components/schemas/McpApprovalDecisionParam"
+          description: Cancel dismisses this request without cancelling the session or turn.
+      required:
+        - type
+        - decision
+      additionalProperties: false
+    McpApprovalResponseParam:
+      oneOf:
+        - $ref: "#/components/schemas/McpApprovalResponseParamMcpToolCall"
+      discriminator:
+        propertyName: type
+        mapping:
+          mcp_tool_call: "#/components/schemas/McpApprovalResponseParamMcpToolCall"
+      x-oai-discriminator-values:
+        - mcp_tool_call
+      description: The user's decision for a pending MCP tool call.
+    SessionInputParamAgentSessionInputMcpApprovalRequestResult:
+      type: object
+      properties:
+        type:
+          type: string
+          const: agent.session.input.mcp_approval_request_result
+          default: agent.session.input.mcp_approval_request_result
+          description: The type of the object. Always
+            `agent.session.input.mcp_approval_request_result`.
+        request_id:
+          type: string
+          minLength: 0
+          maxLength: 1048576
+          description: The opaque approval ID from the required action.
+        response:
+          $ref: "#/components/schemas/McpApprovalResponseParam"
+      required:
+        - type
+        - request_id
+        - response
+      additionalProperties: false
+      description: Responds to a pending MCP tool-call approval request.
+    BrowserAuthenticationFieldValueParam:
+      type: object
+      properties:
+        field_id:
+          type: string
+          minLength: 0
+          maxLength: 1048576
+          description: The field ID from the required action.
+        value:
+          type: string
+          minLength: 0
+          maxLength: 16384
+          description: The value to enter into the registered control.
+      required:
+        - field_id
+        - value
+      additionalProperties: false
+      description: One user-entered value, including non-password fields such as an
+        email address.
+    ComputerUseApprovalResponseParamBrowserAuthenticationSubmitParam:
+      type: object
+      properties:
+        type:
+          type: string
+          const: browser_authentication
+          default: browser_authentication
+        action:
+          type: string
+          const: submit
+          default: submit
+        fields:
+          type: array
+          items:
+            $ref: "#/components/schemas/BrowserAuthenticationFieldValueParam"
+          minItems: 0
+          maxItems: 6
+          description: Values for up to six active fields in the required action. The
+            submitted field-value mapping and selected option must fit within
+            120 KiB of JSON.
+        selected_option:
+          type:
+            - string
+            - "null"
+          minLength: 0
+          maxLength: 1048576
+          description: The chosen method. Required when the required action contains
+            options.
+      required:
+        - type
+        - action
+        - fields
+      additionalProperties: false
+    ComputerUseApprovalResponseParamBrowserAuthenticationCancelParam:
+      type: object
+      properties:
+        type:
+          type: string
+          const: browser_authentication
+          default: browser_authentication
+        action:
+          type: string
+          const: cancel
+          default: cancel
+      required:
+        - type
+        - action
+      additionalProperties: false
+    ComputerUseApprovalResponseParamBrowserAuthentication:
+      oneOf:
+        - $ref: "#/components/schemas/ComputerUseApprovalResponseParamBrowserAuthenticati\
+            onSubmitParam"
+        - $ref: "#/components/schemas/ComputerUseApprovalResponseParamBrowserAuthenticati\
+            onCancelParam"
+      discriminator:
+        propertyName: action
+        mapping:
+          submit: "#/components/schemas/ComputerUseApprovalResponseParamBrowserAuthentica\
+            tionSubmitParam"
+          cancel: "#/components/schemas/ComputerUseApprovalResponseParamBrowserAuthentica\
+            tionCancelParam"
+      x-oai-discriminator-values:
+        - submit
+        - cancel
+      properties:
+        type:
+          type: string
+          enum:
+            - browser_authentication
+      required:
+        - type
+    BrowserOriginAccessDecisionParam:
+      type: string
+      enum:
+        - approve
+        - deny
+        - cancel
+      x-enumDescriptions:
+        - Allow the browser to access this origin.
+        - Deny access to this origin.
+        - Dismiss this request without approving access.
+      description: The user's decision for a browser origin access request.
+    ComputerUseApprovalResponseParamBrowserOriginAccessParam:
+      type: object
+      properties:
+        type:
+          type: string
+          const: browser_origin_access
+          default: browser_origin_access
+        decision:
+          $ref: "#/components/schemas/BrowserOriginAccessDecisionParam"
+          description: Whether to allow, deny, or cancel the requested origin access.
+      required:
+        - type
+        - decision
+      additionalProperties: false
+    ComputerUseApprovalResponseParam:
+      oneOf:
+        - $ref: "#/components/schemas/ComputerUseApprovalResponseParamBrowserAuthenticati\
+            on"
+        - $ref: "#/components/schemas/ComputerUseApprovalResponseParamBrowserOriginAccess\
+            Param"
+      discriminator:
+        propertyName: type
+        mapping:
+          browser_authentication: "#/components/schemas/ComputerUseApprovalResponseParamB\
+            rowserAuthentication"
+          browser_origin_access: "#/components/schemas/ComputerUseApprovalResponseParamBr\
+            owserOriginAccessParam"
+      x-oai-discriminator-values:
+        - browser_authentication
+        - browser_origin_access
+    SessionInputParamAgentSessionInputComputerUseApprovalRequestResult:
+      type: object
+      properties:
+        type:
+          type: string
+          const: agent.session.input.computer_use_approval_request_result
+          default: agent.session.input.computer_use_approval_request_result
+          description: The type of the object. Always
+            `agent.session.input.computer_use_approval_request_result`.
+        request_id:
+          type: string
+          minLength: 0
+          maxLength: 1048576
+          description: The registered request ID from the required action.
+        response:
+          $ref: "#/components/schemas/ComputerUseApprovalResponseParam"
+          description: The response for this request type.
+      required:
+        - type
+        - request_id
+        - response
+      additionalProperties: false
+      description: Responds to a pending Computer Use approval request.
+    SessionInputParamAgentSessionInputMessage:
+      type: object
+      properties:
+        type:
+          type: string
+          const: agent.session.input.message
+          default: agent.session.input.message
+          description: The type of the object. Always `agent.session.input.message`.
+        input:
+          type: array
+          items:
+            $ref: "#/components/schemas/InputMessageParam"
+          minItems: 0
+          maxItems: 16384
+          description: The user messages to add to the session.
+      required:
+        - type
+        - input
+      additionalProperties: false
+      description: Adds one or more user messages and starts a turn.
+    SessionInputParamAgentSessionInputCancel:
+      type: object
+      properties:
+        type:
+          type: string
+          const: agent.session.input.cancel
+          default: agent.session.input.cancel
+          description: The type of the object. Always `agent.session.input.cancel`.
+      required:
+        - type
+      additionalProperties: false
+      description: Cancels the session's active turn.
+    FunctionCallOutputParam:
+      oneOf:
+        - type: string
+          minLength: 0
+          maxLength: 1048576
+        - type: array
+          items:
+            $ref: "#/components/schemas/InputContentParam"
+          minItems: 0
+          maxItems: 16384
+      description: A function result represented as text or supported model-input content.
+    SessionInputParamAgentSessionInputToolResult:
+      type: object
+      properties:
+        type:
+          type: string
+          const: agent.session.input.tool_result
+          default: agent.session.input.tool_result
+          description: The type of the object. Always `agent.session.input.tool_result`.
+        turn_id:
+          type: string
+          minLength: 0
+          maxLength: 1048576
+          description: The ID of the turn that requested the function call.
+        call_id:
+          type: string
+          minLength: 0
+          maxLength: 1048576
+          description: The ID of the function call.
+        success:
+          type: boolean
+          description: Whether the function call succeeded.
+        output:
+          anyOf:
+            - $ref: "#/components/schemas/FunctionCallOutputParam"
+            - type: "null"
+          description: The function result when the call succeeded.
+        error:
+          type:
+            - string
+            - "null"
+          minLength: 0
+          maxLength: 1048576
+          description: The error message when the call failed.
+      required:
+        - type
+        - turn_id
+        - call_id
+        - success
+      additionalProperties: false
+      description: Submits the result of a function call.
+    SessionInputParam:
+      oneOf:
+        - $ref: "#/components/schemas/SessionInputParamAgentSessionInputSetOutcome"
+        - $ref: "#/components/schemas/SessionInputParamAgentSessionInputClearOutcome"
+        - $ref: "#/components/schemas/SessionInputParamAgentSessionInputMcpApprovalReques\
+            tResult"
+        - $ref: "#/components/schemas/SessionInputParamAgentSessionInputComputerUseApprov\
+            alRequestResult"
+        - $ref: "#/components/schemas/SessionInputParamAgentSessionInputMessage"
+        - $ref: "#/components/schemas/SessionInputParamAgentSessionInputCancel"
+        - $ref: "#/components/schemas/SessionInputParamAgentSessionInputToolResult"
+      discriminator:
+        propertyName: type
+        mapping:
+          agent.session.input.set_outcome: "#/components/schemas/SessionInputParamAgentSessionInputSetOutcome"
+          agent.session.input.clear_outcome: "#/components/schemas/SessionInputParamAgentSessionInputClearOutcome"
+          agent.session.input.mcp_approval_request_result: "#/components/schemas/SessionI\
+            nputParamAgentSessionInputMcpApprovalRequestResult"
+          agent.session.input.computer_use_approval_request_result: "#/components/schemas\
+            /SessionInputParamAgentSessionInputComputerUseApprovalRequestResult"
+          agent.session.input.message: "#/components/schemas/SessionInputParamAgentSessionInputMessage"
+          agent.session.input.cancel: "#/components/schemas/SessionInputParamAgentSessionInputCancel"
+          agent.session.input.tool_result: "#/components/schemas/SessionInputParamAgentSessionInputToolResult"
+      x-oai-discriminator-values:
+        - agent.session.input.set_outcome
+        - agent.session.input.clear_outcome
+        - agent.session.input.mcp_approval_request_result
+        - agent.session.input.computer_use_approval_request_result
+        - agent.session.input.message
+        - agent.session.input.cancel
+        - agent.session.input.tool_result
+      description: Input submitted to an existing session.
     SessionExpirationParam:
       type: object
       properties:
@@ -108058,6 +108484,17 @@ components:
           $ref: "#/components/schemas/EnvironmentParam"
           description: An inline execution environment or a reference to an environment
             template.
+        events:
+          type:
+            - array
+            - "null"
+          items:
+            $ref: "#/components/schemas/SessionInputParam"
+          minItems: 0
+          maxItems: 16384
+          description: Initial events may contain a set_outcome command, a message, or
+            both in that order. Supply a message in either input or events,
+            never both.
         expires_after:
           anyOf:
             - $ref: "#/components/schemas/SessionExpirationParam"
@@ -108142,6 +108579,303 @@ components:
         - environment
       additionalProperties: false
       description: Parameters for creating a Managed Agents session.
+    SessionEventAgentSessionOutcomeSet:
+      type: object
+      properties:
+        type:
+          type: string
+          const: agent.session.outcome.set
+          default: agent.session.outcome.set
+          description: The type of the object. Always `agent.session.outcome.set`.
+        event_id:
+          type: string
+          minLength: 0
+        session_id:
+          type: string
+          minLength: 0
+        outcome_id:
+          type: string
+          minLength: 0
+        obfuscation:
+          type: string
+          minLength: 0
+          description: Random alphanumeric padding. Present when stream obfuscation is
+            enabled.
+      required:
+        - type
+        - event_id
+        - session_id
+        - outcome_id
+      additionalProperties: false
+      description: The outcome is available for evaluation lookups, even before the
+        first turn.
+    SessionEventAgentSessionOutcomeCleared:
+      type: object
+      properties:
+        type:
+          type: string
+          const: agent.session.outcome.cleared
+          default: agent.session.outcome.cleared
+          description: The type of the object. Always `agent.session.outcome.cleared`.
+        event_id:
+          type: string
+          minLength: 0
+        session_id:
+          type: string
+          minLength: 0
+        outcome_id:
+          type: string
+          minLength: 0
+        obfuscation:
+          type: string
+          minLength: 0
+          description: Random alphanumeric padding. Present when stream obfuscation is
+            enabled.
+      required:
+        - type
+        - event_id
+        - session_id
+        - outcome_id
+      additionalProperties: false
+      description: The outcome removed by a clear_outcome command.
+    EvaluationStatusResource:
+      type: string
+      enum:
+        - queued
+        - in_progress
+        - completed
+        - interrupted
+        - failed
+    VerdictResource:
+      type: string
+      enum:
+        - pass
+        - needs_revision
+    EvaluationErrorResource:
+      type: object
+      properties:
+        code:
+          type: string
+          minLength: 0
+        message:
+          type: string
+          minLength: 0
+      required:
+        - code
+        - message
+      additionalProperties: false
+    OutcomeEvaluationResource:
+      type: object
+      properties:
+        id:
+          type: string
+          minLength: 0
+        session_id:
+          type: string
+          minLength: 0
+        outcome_id:
+          type: string
+          minLength: 0
+        turn_id:
+          type: string
+          minLength: 0
+        iteration:
+          type: integer
+          format: int64
+          minimum: 0
+          maximum: 4294967295
+        status:
+          $ref: "#/components/schemas/EvaluationStatusResource"
+        usage:
+          anyOf:
+            - $ref: "#/components/schemas/TokenUsageResource"
+            - type: "null"
+          description: Tokens used by this evaluation alone, or null when unavailable.
+        verdict:
+          anyOf:
+            - $ref: "#/components/schemas/VerdictResource"
+            - type: "null"
+        feedback:
+          type:
+            - string
+            - "null"
+          minLength: 0
+        error:
+          anyOf:
+            - $ref: "#/components/schemas/EvaluationErrorResource"
+            - type: "null"
+      required:
+        - id
+        - session_id
+        - outcome_id
+        - turn_id
+        - iteration
+        - status
+        - usage
+        - verdict
+        - feedback
+        - error
+      additionalProperties: false
+    SessionEventAgentSessionOutcomeEvaluationStarted:
+      type: object
+      properties:
+        type:
+          type: string
+          const: agent.session.outcome.evaluation.started
+          default: agent.session.outcome.evaluation.started
+          description: The type of the object. Always
+            `agent.session.outcome.evaluation.started`.
+        event_id:
+          type: string
+          minLength: 0
+        session_id:
+          type: string
+          minLength: 0
+        turn_id:
+          type: string
+          minLength: 0
+        evaluation:
+          $ref: "#/components/schemas/OutcomeEvaluationResource"
+        obfuscation:
+          type: string
+          minLength: 0
+          description: Random alphanumeric padding. Present when stream obfuscation is
+            enabled.
+      required:
+        - type
+        - event_id
+        - session_id
+        - turn_id
+        - evaluation
+      additionalProperties: false
+    SessionEventAgentSessionOutcomeEvaluationHeartbeat:
+      type: object
+      properties:
+        type:
+          type: string
+          const: agent.session.outcome.evaluation.heartbeat
+          default: agent.session.outcome.evaluation.heartbeat
+          description: The type of the object. Always
+            `agent.session.outcome.evaluation.heartbeat`.
+        event_id:
+          type: string
+          minLength: 0
+        session_id:
+          type: string
+          minLength: 0
+        turn_id:
+          type: string
+          minLength: 0
+        evaluation:
+          $ref: "#/components/schemas/OutcomeEvaluationResource"
+        obfuscation:
+          type: string
+          minLength: 0
+          description: Random alphanumeric padding. Present when stream obfuscation is
+            enabled.
+      required:
+        - type
+        - event_id
+        - session_id
+        - turn_id
+        - evaluation
+      additionalProperties: false
+    SessionEventAgentSessionOutcomeEvaluationCompleted:
+      type: object
+      properties:
+        type:
+          type: string
+          const: agent.session.outcome.evaluation.completed
+          default: agent.session.outcome.evaluation.completed
+          description: The type of the object. Always
+            `agent.session.outcome.evaluation.completed`.
+        event_id:
+          type: string
+          minLength: 0
+        session_id:
+          type: string
+          minLength: 0
+        turn_id:
+          type: string
+          minLength: 0
+        evaluation:
+          $ref: "#/components/schemas/OutcomeEvaluationResource"
+        obfuscation:
+          type: string
+          minLength: 0
+          description: Random alphanumeric padding. Present when stream obfuscation is
+            enabled.
+      required:
+        - type
+        - event_id
+        - session_id
+        - turn_id
+        - evaluation
+      additionalProperties: false
+    SessionEventAgentSessionOutcomeEvaluationFailed:
+      type: object
+      properties:
+        type:
+          type: string
+          const: agent.session.outcome.evaluation.failed
+          default: agent.session.outcome.evaluation.failed
+          description: The type of the object. Always
+            `agent.session.outcome.evaluation.failed`.
+        event_id:
+          type: string
+          minLength: 0
+        session_id:
+          type: string
+          minLength: 0
+        turn_id:
+          type: string
+          minLength: 0
+        evaluation:
+          $ref: "#/components/schemas/OutcomeEvaluationResource"
+        obfuscation:
+          type: string
+          minLength: 0
+          description: Random alphanumeric padding. Present when stream obfuscation is
+            enabled.
+      required:
+        - type
+        - event_id
+        - session_id
+        - turn_id
+        - evaluation
+      additionalProperties: false
+    SessionEventAgentSessionOutcomeEvaluationInterrupted:
+      type: object
+      properties:
+        type:
+          type: string
+          const: agent.session.outcome.evaluation.interrupted
+          default: agent.session.outcome.evaluation.interrupted
+          description: The type of the object. Always
+            `agent.session.outcome.evaluation.interrupted`.
+        event_id:
+          type: string
+          minLength: 0
+        session_id:
+          type: string
+          minLength: 0
+        turn_id:
+          type: string
+          minLength: 0
+        evaluation:
+          $ref: "#/components/schemas/OutcomeEvaluationResource"
+        obfuscation:
+          type: string
+          minLength: 0
+          description: Random alphanumeric padding. Present when stream obfuscation is
+            enabled.
+      required:
+        - type
+        - event_id
+        - session_id
+        - turn_id
+        - evaluation
+      additionalProperties: false
     SessionEventAgentSessionTurnReasoningSummaryTextDelta:
       type: object
       properties:
@@ -109772,6 +110506,14 @@ components:
       description: Emitted when a reasoning summary content part is added.
     SessionEvent:
       oneOf:
+        - $ref: "#/components/schemas/SessionEventAgentSessionOutcomeSet"
+        - $ref: "#/components/schemas/SessionEventAgentSessionOutcomeCleared"
+        - $ref: "#/components/schemas/SessionEventAgentSessionOutcomeEvaluationStarted"
+        - $ref: "#/components/schemas/SessionEventAgentSessionOutcomeEvaluationHeartbeat"
+        - $ref: "#/components/schemas/SessionEventAgentSessionOutcomeEvaluationCompleted"
+        - $ref: "#/components/schemas/SessionEventAgentSessionOutcomeEvaluationFailed"
+        - $ref: "#/components/schemas/SessionEventAgentSessionOutcomeEvaluationInterrupte\
+            d"
         - $ref: "#/components/schemas/SessionEventError"
         - $ref: "#/components/schemas/SessionEventAgentSessionEnvironmentReady"
         - $ref: "#/components/schemas/SessionEventAgentSessionEnvironmentSuspended"
@@ -109814,6 +110556,18 @@ components:
       discriminator:
         propertyName: type
         mapping:
+          agent.session.outcome.set: "#/components/schemas/SessionEventAgentSessionOutcomeSet"
+          agent.session.outcome.cleared: "#/components/schemas/SessionEventAgentSessionOutcomeCleared"
+          agent.session.outcome.evaluation.started: "#/components/schemas/SessionEventAge\
+            ntSessionOutcomeEvaluationStarted"
+          agent.session.outcome.evaluation.heartbeat: "#/components/schemas/SessionEventA\
+            gentSessionOutcomeEvaluationHeartbeat"
+          agent.session.outcome.evaluation.completed: "#/components/schemas/SessionEventA\
+            gentSessionOutcomeEvaluationCompleted"
+          agent.session.outcome.evaluation.failed: "#/components/schemas/SessionEventAgen\
+            tSessionOutcomeEvaluationFailed"
+          agent.session.outcome.evaluation.interrupted: "#/components/schemas/SessionEven\
+            tAgentSessionOutcomeEvaluationInterrupted"
           agent.session.turn.reasoning_summary_text.delta: "#/components/schemas/SessionE\
             ventAgentSessionTurnReasoningSummaryTextDelta"
           agent.session.turn.reasoning_summary_part.done: "#/components/schemas/SessionEv\
@@ -109856,6 +110610,13 @@ components:
           agent.session.turn.reasoning_summary_part.added: "#/components/schemas/SessionE\
             ventAgentSessionTurnReasoningSummaryPartAdded"
       x-oai-discriminator-values:
+        - agent.session.outcome.set
+        - agent.session.outcome.cleared
+        - agent.session.outcome.evaluation.started
+        - agent.session.outcome.evaluation.heartbeat
+        - agent.session.outcome.evaluation.completed
+        - agent.session.outcome.evaluation.failed
+        - agent.session.outcome.evaluation.interrupted
         - error
         - agent.session.environment.ready
         - agent.session.environment.suspended
@@ -110142,322 +110903,6 @@ components:
         - deleted
       additionalProperties: false
       description: Confirmation that an immutable session artifact was deleted.
-    McpApprovalDecisionParam:
-      type: string
-      enum:
-        - approve
-        - deny
-        - cancel
-    McpApprovalResponseParamMcpToolCall:
-      type: object
-      properties:
-        type:
-          type: string
-          const: mcp_tool_call
-          default: mcp_tool_call
-          description: The type of the object. Always `mcp_tool_call`.
-        decision:
-          $ref: "#/components/schemas/McpApprovalDecisionParam"
-          description: Cancel dismisses this request without cancelling the session or turn.
-      required:
-        - type
-        - decision
-      additionalProperties: false
-    McpApprovalResponseParam:
-      oneOf:
-        - $ref: "#/components/schemas/McpApprovalResponseParamMcpToolCall"
-      discriminator:
-        propertyName: type
-        mapping:
-          mcp_tool_call: "#/components/schemas/McpApprovalResponseParamMcpToolCall"
-      x-oai-discriminator-values:
-        - mcp_tool_call
-      description: The user's decision for a pending MCP tool call.
-    SessionInputParamAgentSessionInputMcpApprovalRequestResult:
-      type: object
-      properties:
-        type:
-          type: string
-          const: agent.session.input.mcp_approval_request_result
-          default: agent.session.input.mcp_approval_request_result
-          description: The type of the object. Always
-            `agent.session.input.mcp_approval_request_result`.
-        request_id:
-          type: string
-          minLength: 0
-          maxLength: 1048576
-          description: The opaque approval ID from the required action.
-        response:
-          $ref: "#/components/schemas/McpApprovalResponseParam"
-      required:
-        - type
-        - request_id
-        - response
-      additionalProperties: false
-      description: Responds to a pending MCP tool-call approval request.
-    BrowserAuthenticationFieldValueParam:
-      type: object
-      properties:
-        field_id:
-          type: string
-          minLength: 0
-          maxLength: 1048576
-          description: The field ID from the required action.
-        value:
-          type: string
-          minLength: 0
-          maxLength: 16384
-          description: The value to enter into the registered control.
-      required:
-        - field_id
-        - value
-      additionalProperties: false
-      description: One user-entered value, including non-password fields such as an
-        email address.
-    ComputerUseApprovalResponseParamBrowserAuthenticationSubmitParam:
-      type: object
-      properties:
-        type:
-          type: string
-          const: browser_authentication
-          default: browser_authentication
-        action:
-          type: string
-          const: submit
-          default: submit
-        fields:
-          type: array
-          items:
-            $ref: "#/components/schemas/BrowserAuthenticationFieldValueParam"
-          minItems: 0
-          maxItems: 6
-          description: Values for up to six active fields in the required action. The
-            submitted field-value mapping and selected option must fit within
-            120 KiB of JSON.
-        selected_option:
-          type:
-            - string
-            - "null"
-          minLength: 0
-          maxLength: 1048576
-          description: The chosen method. Required when the required action contains
-            options.
-      required:
-        - type
-        - action
-        - fields
-      additionalProperties: false
-    ComputerUseApprovalResponseParamBrowserAuthenticationCancelParam:
-      type: object
-      properties:
-        type:
-          type: string
-          const: browser_authentication
-          default: browser_authentication
-        action:
-          type: string
-          const: cancel
-          default: cancel
-      required:
-        - type
-        - action
-      additionalProperties: false
-    ComputerUseApprovalResponseParamBrowserAuthentication:
-      oneOf:
-        - $ref: "#/components/schemas/ComputerUseApprovalResponseParamBrowserAuthenticati\
-            onSubmitParam"
-        - $ref: "#/components/schemas/ComputerUseApprovalResponseParamBrowserAuthenticati\
-            onCancelParam"
-      discriminator:
-        propertyName: action
-        mapping:
-          submit: "#/components/schemas/ComputerUseApprovalResponseParamBrowserAuthentica\
-            tionSubmitParam"
-          cancel: "#/components/schemas/ComputerUseApprovalResponseParamBrowserAuthentica\
-            tionCancelParam"
-      x-oai-discriminator-values:
-        - submit
-        - cancel
-      properties:
-        type:
-          type: string
-          enum:
-            - browser_authentication
-      required:
-        - type
-    BrowserOriginAccessDecisionParam:
-      type: string
-      enum:
-        - approve
-        - deny
-        - cancel
-      x-enumDescriptions:
-        - Allow the browser to access this origin.
-        - Deny access to this origin.
-        - Dismiss this request without approving access.
-      description: The user's decision for a browser origin access request.
-    ComputerUseApprovalResponseParamBrowserOriginAccessParam:
-      type: object
-      properties:
-        type:
-          type: string
-          const: browser_origin_access
-          default: browser_origin_access
-        decision:
-          $ref: "#/components/schemas/BrowserOriginAccessDecisionParam"
-          description: Whether to allow, deny, or cancel the requested origin access.
-      required:
-        - type
-        - decision
-      additionalProperties: false
-    ComputerUseApprovalResponseParam:
-      oneOf:
-        - $ref: "#/components/schemas/ComputerUseApprovalResponseParamBrowserAuthenticati\
-            on"
-        - $ref: "#/components/schemas/ComputerUseApprovalResponseParamBrowserOriginAccess\
-            Param"
-      discriminator:
-        propertyName: type
-        mapping:
-          browser_authentication: "#/components/schemas/ComputerUseApprovalResponseParamB\
-            rowserAuthentication"
-          browser_origin_access: "#/components/schemas/ComputerUseApprovalResponseParamBr\
-            owserOriginAccessParam"
-      x-oai-discriminator-values:
-        - browser_authentication
-        - browser_origin_access
-    SessionInputParamAgentSessionInputComputerUseApprovalRequestResult:
-      type: object
-      properties:
-        type:
-          type: string
-          const: agent.session.input.computer_use_approval_request_result
-          default: agent.session.input.computer_use_approval_request_result
-          description: The type of the object. Always
-            `agent.session.input.computer_use_approval_request_result`.
-        request_id:
-          type: string
-          minLength: 0
-          maxLength: 1048576
-          description: The registered request ID from the required action.
-        response:
-          $ref: "#/components/schemas/ComputerUseApprovalResponseParam"
-          description: The response for this request type.
-      required:
-        - type
-        - request_id
-        - response
-      additionalProperties: false
-      description: Responds to a pending Computer Use approval request.
-    SessionInputParamAgentSessionInputMessage:
-      type: object
-      properties:
-        type:
-          type: string
-          const: agent.session.input.message
-          default: agent.session.input.message
-          description: The type of the object. Always `agent.session.input.message`.
-        input:
-          type: array
-          items:
-            $ref: "#/components/schemas/InputMessageParam"
-          minItems: 0
-          maxItems: 16384
-          description: The user messages to add to the session.
-      required:
-        - type
-        - input
-      additionalProperties: false
-      description: Adds one or more user messages and starts a turn.
-    SessionInputParamAgentSessionInputCancel:
-      type: object
-      properties:
-        type:
-          type: string
-          const: agent.session.input.cancel
-          default: agent.session.input.cancel
-          description: The type of the object. Always `agent.session.input.cancel`.
-      required:
-        - type
-      additionalProperties: false
-      description: Cancels the session's active turn.
-    FunctionCallOutputParam:
-      oneOf:
-        - type: string
-          minLength: 0
-          maxLength: 1048576
-        - type: array
-          items:
-            $ref: "#/components/schemas/InputContentParam"
-          minItems: 0
-          maxItems: 16384
-      description: A function result represented as text or supported model-input content.
-    SessionInputParamAgentSessionInputToolResult:
-      type: object
-      properties:
-        type:
-          type: string
-          const: agent.session.input.tool_result
-          default: agent.session.input.tool_result
-          description: The type of the object. Always `agent.session.input.tool_result`.
-        turn_id:
-          type: string
-          minLength: 0
-          maxLength: 1048576
-          description: The ID of the turn that requested the function call.
-        call_id:
-          type: string
-          minLength: 0
-          maxLength: 1048576
-          description: The ID of the function call.
-        success:
-          type: boolean
-          description: Whether the function call succeeded.
-        output:
-          anyOf:
-            - $ref: "#/components/schemas/FunctionCallOutputParam"
-            - type: "null"
-          description: The function result when the call succeeded.
-        error:
-          type:
-            - string
-            - "null"
-          minLength: 0
-          maxLength: 1048576
-          description: The error message when the call failed.
-      required:
-        - type
-        - turn_id
-        - call_id
-        - success
-      additionalProperties: false
-      description: Submits the result of a function call.
-    SessionInputParam:
-      oneOf:
-        - $ref: "#/components/schemas/SessionInputParamAgentSessionInputMcpApprovalReques\
-            tResult"
-        - $ref: "#/components/schemas/SessionInputParamAgentSessionInputComputerUseApprov\
-            alRequestResult"
-        - $ref: "#/components/schemas/SessionInputParamAgentSessionInputMessage"
-        - $ref: "#/components/schemas/SessionInputParamAgentSessionInputCancel"
-        - $ref: "#/components/schemas/SessionInputParamAgentSessionInputToolResult"
-      discriminator:
-        propertyName: type
-        mapping:
-          agent.session.input.mcp_approval_request_result: "#/components/schemas/SessionI\
-            nputParamAgentSessionInputMcpApprovalRequestResult"
-          agent.session.input.computer_use_approval_request_result: "#/components/schemas\
-            /SessionInputParamAgentSessionInputComputerUseApprovalRequestResult"
-          agent.session.input.message: "#/components/schemas/SessionInputParamAgentSessionInputMessage"
-          agent.session.input.cancel: "#/components/schemas/SessionInputParamAgentSessionInputCancel"
-          agent.session.input.tool_result: "#/components/schemas/SessionInputParamAgentSessionInputToolResult"
-      x-oai-discriminator-values:
-        - agent.session.input.mcp_approval_request_result
-        - agent.session.input.computer_use_approval_request_result
-        - agent.session.input.message
-        - agent.session.input.cancel
-        - agent.session.input.tool_result
-      description: Input submitted to an existing session.
     CreateSessionEventsParams:
       type: object
       properties:
