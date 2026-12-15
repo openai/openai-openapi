@@ -119622,6 +119622,7 @@
           "agent.environment.failed",
           "agent.environment.suspended",
           "agent.environment.expired",
+          "agent.fleet.finished",
           "agent.session.created",
           "agent.session.action_required",
           "agent.session.in_progress",
