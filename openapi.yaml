@@ -104453,8 +104453,7 @@ components:
             configured.
         review:
           $ref: "#/components/schemas/SessionReviewResource"
-          description: Review applied to eligible actions in this session. Omitted when
-            review is none and automatic review is not enabled. Omission means
+          description: Review applied to eligible actions in this session. Omission means
             none.
         spend_control:
           $ref: "#/components/schemas/SessionBudgetControlResource"
