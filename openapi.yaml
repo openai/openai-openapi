@@ -12221,21 +12221,26 @@ paths:
         - name: group_by
           in: query
           description: Group the costs by the specified fields. Supported fields include
-            `project_id`, `user_id`, `line_item`, `api_key_id`, `api_source`,
-            and `completion_window`. Support for combining `user_id` with
-            `project_id` grouping or the `project_ids` filter depends on the
-            organization and requested time range. Unsupported combinations
-            return HTTP 400. When grouped by `api_source`, results use
-            `agents_api` for attributed Agents API activity and `unlabeled` for
-            all other activity. Without source grouping, `api_source` is null.
-            When grouped by `completion_window`, results use `2h`, `8h`, or
-            `unlabeled` when no known or applicable window is available. Without
-            window grouping, `completion_window` is null. Unlabeled does not
-            imply Standard traffic. The field may be omitted when
-            completion-window reporting is unavailable. Batch's 24h window and
-            legacy Flex scheduling are not included. Existing line item names
-            and exact-name filters are unchanged. Keep the same grouping and
-            filters when following `next_page`.
+            `project_id`, `user_id`, `line_item`, `api_key_id`, `model_family`,
+            `api_source`, and `completion_window`. Support for combining
+            `user_id` with `project_id` grouping or the `project_ids` filter
+            depends on the organization and requested time range. Unsupported
+            combinations return HTTP 400. When grouped by `api_source`, results
+            use `agents_api` for attributed Agents API activity and `unlabeled`
+            for all other activity. Without source grouping, `api_source` is
+            null. When grouped by `model_family`, results include the billing
+            reporting-family label. Charges without a mapping remain in the null
+            family group so totals still reconcile. Without family grouping,
+            `model_family` is null, including when a family filter is used.
+            Family names may be added over time; clients should accept names
+            they do not recognize. When grouped by `completion_window`, results
+            use `2h`, `8h`, or `unlabeled` when no known or applicable window is
+            available. Without window grouping, `completion_window` is null.
+            Unlabeled does not imply Standard traffic. The field may be omitted
+            when completion-window reporting is unavailable. Batch's 24h window
+            and legacy Flex scheduling are not included. Existing line item
+            names and exact-name filters are unchanged. Keep the same grouping
+            and filters when following `next_page`.
           required: false
           schema:
             type: array
@@ -12246,8 +12251,11 @@ paths:
                 - user_id
                 - line_item
                 - api_key_id
+                - model_family
                 - api_source
                 - completion_window
+        - $ref: "#/components/parameters/7"
+        - $ref: "#/components/parameters/0"
         - name: limit
           in: query
           description: >
@@ -12284,6 +12292,8 @@ paths:
                         line_item: null
                         model: null
                         token_type: null
+                        model_family: null
+                        api_source: null
                         completion_window: null
                         project_id: null
                 has_more: false
@@ -18439,6 +18449,7 @@ paths:
           required: false
           schema:
             type: boolean
+        - $ref: "#/components/parameters/0"
         - name: group_by
           in: query
           description: Group the usage data by the specified fields. Supported fields
@@ -92261,6 +92272,26 @@ components:
         - tenancy_ocid
         - region
         - bucket
+    CostModelFamily:
+      anyOf:
+        - type: string
+          minLength: 1
+        - type: string
+          enum:
+            - gpt-5.5
+            - gpt-5.4
+            - gpt-5.2
+            - gpt-5.1
+            - gpt-5
+            - gpt-4.1
+            - gpt-4o
+            - o3
+            - o4-mini
+    PublicUsageApiSource:
+      type: string
+      enum:
+        - agents_api
+        - unlabeled
     ReportedCompletionWindow:
       type: string
       enum:
@@ -92291,29 +92322,28 @@ components:
             - images
             - characters
     PublicOrganizationCostResultModel:
-      type: object
       properties:
         completion_window:
           anyOf:
-            - description: The background completion window for this result. When group_by
+            - $ref: "#/components/schemas/ReportedCompletionWindow"
+              description: The background completion window for this result. When group_by
                 includes completion_window, the value is 2h, 8h, or unlabeled if
                 the window is unknown or does not apply. Otherwise, the value is
                 null.
-              $ref: "#/components/schemas/ReportedCompletionWindow"
             - type: "null"
         api_source:
           anyOf:
-            - description: API source (agents_api or unlabeled) when grouped by api_source;
+            - type: string
+              description: API source (agents_api or unlabeled) when grouped by api_source;
                 otherwise null. Unlabeled includes records without published
                 source attribution.
-              type: string
             - type: "null"
         object:
-          default: organization.costs.result
-          x-stainless-const: true
           type: string
           enum:
             - organization.costs.result
+          default: organization.costs.result
+          x-stainless-const: true
         amount:
           $ref: "#/components/schemas/OrganizationCostAmountModel"
         line_item:
@@ -92322,22 +92352,30 @@ components:
             - type: "null"
         model:
           anyOf:
-            - description: The model associated with the billed product, including purchased
+            - type: string
+              description: The model associated with the billed product, including purchased
                 capacity. This may differ from the model ID used in a request,
                 including fine-tuned model IDs. Null when line_item is null or a
                 model association is unavailable or not applicable.
-              type: string
             - type: "null"
         token_type:
           anyOf:
-            - description: "The billed token category: `input`, `output`, `input_cached`,
+            - type: string
+              description: "The billed token category: `input`, `output`, `input_cached`,
                 `input_cache_write_30m`, `input_cache_write_12h`, or `total`.
                 For inference charges, `input` excludes separately billed cache
                 reads and writes. For Scale Tier purchases, these categories
                 describe purchased capacity. Null when line_item is null or when
                 the category is unknown or inapplicable. Additional values may
                 be introduced in the future."
-              type: string
+            - type: "null"
+        model_family:
+          anyOf:
+            - type: string
+              description: Billing reporting-family label when grouped by model_family. Null
+                for charges without a mapping, or when not grouped by family,
+                even if filtered. New labels may be added, and some labels
+                describe non-model charges.
             - type: "null"
         project_id:
           anyOf:
@@ -92359,6 +92397,7 @@ components:
           anyOf:
             - $ref: "#/components/schemas/OrganizationCostQuantityUnit"
             - type: "null"
+      type: object
       required:
         - object
         - amount
@@ -133141,6 +133180,40 @@ components:
     AdminApiKeyAuth:
       type: http
       scheme: bearer
+  parameters:
+    "0":
+      name: api_source
+      in: query
+      description: Filter by product attribution. agents_api selects activity
+        attributed to Agents; unlabeled selects all other activity this endpoint
+        reports, including missing or unknown attribution. Unlabeled does not
+        necessarily mean Direct API usage. Omit to include all eligible sources.
+      required: false
+      schema:
+        $ref: "#/components/schemas/PublicUsageApiSource"
+    "7":
+      name: model_families
+      in: query
+      description: Filter by exact billing reporting-family names. Pass one name or
+        repeat model_families[] for multiple names; any listed name may match,
+        and other filters still apply. Unknown nonempty names match no records.
+        Omit for all families. Empty strings, empty arrays, and empty array
+        entries are invalid. Wildcards, aliases, and a selector for the null
+        family are not supported.
+      required: false
+      schema:
+        description: Filter by exact billing reporting-family names. Pass one name or
+          repeat model_families[] for multiple names; any listed name may match,
+          and other filters still apply. Unknown nonempty names match no
+          records. Omit for all families. Empty strings, empty arrays, and empty
+          array entries are invalid. Wildcards, aliases, and a selector for the
+          null family are not supported.
+        oneOf:
+          - $ref: "#/components/schemas/CostModelFamily"
+          - type: array
+            items:
+              $ref: "#/components/schemas/CostModelFamily"
+            minItems: 1
 x-oaiMeta:
   navigationGroups:
     - id: responses
