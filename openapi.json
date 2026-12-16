@@ -38335,7 +38335,19 @@
           {
             "AdminApiKeyAuth": []
           }
-        ]
+        ],
+        "x-oaiMeta": {
+          "group": "administration",
+          "examples": {
+            "request": {
+              "curl": "curl https://api.openai.com/v1/organization/webhook_endpoints \\\n  -H \"Authorization: Bearer $OPENAI_ADMIN_KEY\"\n",
+              "go": "package main\n\nimport (\n  \"context\"\n  \"fmt\"\n  \"os\"\n\n  \"github.com/openai/openai-go/v4\"\n  \"github.com/openai/openai-go/v4/option\"\n)\n\nfunc main() {\n  client := openai.NewClient(option.WithAdminAPIKey(os.Getenv(\"OPENAI_ADMIN_KEY\")))\n  ctx := context.Background()\n  result, err := client.Admin.Organization.Webhooks.List(ctx, openai.AdminOrganizationWebhookListParams{})\n  if err != nil {\n    panic(err)\n  }\n  fmt.Println(len(result.Data))\n}\n",
+              "python": "import os\nfrom openai import OpenAI\n\nclient = OpenAI(admin_api_key=os.environ[\"OPENAI_ADMIN_KEY\"])\nfor endpoint in client.admin.organization.webhooks.list():\n    print(endpoint.id)\n",
+              "ruby": "require \"openai\"\n\nclient = OpenAI::Client.new(admin_api_key: ENV.fetch(\"OPENAI_ADMIN_KEY\"))\npage = client.admin.organization.webhooks.list\npage.auto_paging_each { |endpoint| puts endpoint.id }\n"
+            },
+            "response": "{\n  \"object\": \"list\",\n  \"data\": [\n    {\n      \"id\": \"whe_123\",\n      \"object\": \"webhook_endpoint\",\n      \"created_at\": 1797379200,\n      \"name\": \"Safety warnings\",\n      \"url\": \"https://example.com/openai/webhooks\",\n      \"event_types\": [\n        \"safety.warning_issued\"\n      ],\n      \"signing_secret_hint\": \"whsec_...abcd\",\n      \"updated_at\": null\n    }\n  ],\n  \"first_id\": \"whe_123\",\n  \"last_id\": \"whe_123\",\n  \"has_more\": false\n}\n"
+          }
+        }
       },
       "post": {
         "summary": "Create Organization Webhook Endpoint",
@@ -38368,7 +38380,18 @@
           {
             "AdminApiKeyAuth": []
           }
-        ]
+        ],
+        "x-oaiMeta": {
+          "group": "administration",
+          "examples": {
+            "request": {
+              "curl": "curl https://api.openai.com/v1/organization/webhook_endpoints \\\n  -H \"Authorization: Bearer $OPENAI_ADMIN_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\n    \"name\": \"Safety warnings\",\n    \"url\": \"https://example.com/openai/webhooks\",\n    \"event_types\": [\n      \"safety.warning_issued\"\n    ]\n  }'\n",
+              "go": "package main\n\nimport (\n  \"context\"\n  \"fmt\"\n  \"os\"\n\n  \"github.com/openai/openai-go/v4\"\n  \"github.com/openai/openai-go/v4/option\"\n)\n\nfunc main() {\n  client := openai.NewClient(option.WithAdminAPIKey(os.Getenv(\"OPENAI_ADMIN_KEY\")))\n  ctx := context.Background()\n  result, err := client.Admin.Organization.Webhooks.New(ctx, openai.AdminOrganizationWebhookNewParams{\n    Name: \"Safety warnings\",\n    URL: \"https://example.com/openai/webhooks\",\n    EventTypes: []string{\"safety.warning_issued\"},\n  })\n  if err != nil {\n    panic(err)\n  }\n  fmt.Println(result.ID)\n}\n",
+              "ruby": "require \"openai\"\n\nclient = OpenAI::Client.new(admin_api_key: ENV.fetch(\"OPENAI_ADMIN_KEY\"))\nendpoint = client.admin.organization.webhooks.create(\n  name: \"Safety warnings\",\n  url: \"https://example.com/openai/webhooks\",\n  event_types: [\"safety.warning_issued\"]\n)\nputs endpoint.id\n"
+            },
+            "response": "{\n  \"id\": \"whe_123\",\n  \"object\": \"webhook_endpoint\",\n  \"created_at\": 1797379200,\n  \"name\": \"Safety warnings\",\n  \"url\": \"https://example.com/openai/webhooks\",\n  \"event_types\": [\n    \"safety.warning_issued\"\n  ],\n  \"signing_secret_hint\": \"whsec_...abcd\",\n  \"updated_at\": null,\n  \"signing_secret\": \"whsec_example_abcd\"\n}\n"
+          }
+        }
       }
     },
     "/organization/webhook_endpoints/{webhook_endpoint_id}": {
@@ -38404,7 +38427,18 @@
           {
             "AdminApiKeyAuth": []
           }
-        ]
+        ],
+        "x-oaiMeta": {
+          "group": "administration",
+          "examples": {
+            "request": {
+              "curl": "curl \"https://api.openai.com/v1/organization/webhook_endpoints/$WEBHOOK_ENDPOINT_ID\" \\\n  -H \"Authorization: Bearer $OPENAI_ADMIN_KEY\"\n",
+              "go": "package main\n\nimport (\n  \"context\"\n  \"fmt\"\n  \"os\"\n\n  \"github.com/openai/openai-go/v4\"\n  \"github.com/openai/openai-go/v4/option\"\n)\n\nfunc main() {\n  client := openai.NewClient(option.WithAdminAPIKey(os.Getenv(\"OPENAI_ADMIN_KEY\")))\n  ctx := context.Background()\n  result, err := client.Admin.Organization.Webhooks.Get(ctx, \"whe_123\")\n  if err != nil {\n    panic(err)\n  }\n  fmt.Println(result.ID)\n}\n",
+              "ruby": "require \"openai\"\n\nclient = OpenAI::Client.new(admin_api_key: ENV.fetch(\"OPENAI_ADMIN_KEY\"))\nendpoint = client.admin.organization.webhooks.retrieve(\"whe_123\")\nputs endpoint.id\n"
+            },
+            "response": "{\n  \"id\": \"whe_123\",\n  \"object\": \"webhook_endpoint\",\n  \"created_at\": 1797379200,\n  \"name\": \"Safety warnings\",\n  \"url\": \"https://example.com/openai/webhooks\",\n  \"event_types\": [\n    \"safety.warning_issued\"\n  ],\n  \"signing_secret_hint\": \"whsec_...abcd\",\n  \"updated_at\": null\n}\n"
+          }
+        }
       },
       "post": {
         "summary": "Update Organization Webhook Endpoint",
@@ -38447,7 +38481,18 @@
           {
             "AdminApiKeyAuth": []
           }
-        ]
+        ],
+        "x-oaiMeta": {
+          "group": "administration",
+          "examples": {
+            "request": {
+              "curl": "curl \"https://api.openai.com/v1/organization/webhook_endpoints/$WEBHOOK_ENDPOINT_ID\" \\\n  -H \"Authorization: Bearer $OPENAI_ADMIN_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"name\": \"Operations warnings\"}'\n",
+              "go": "package main\n\nimport (\n  \"context\"\n  \"fmt\"\n  \"os\"\n\n  \"github.com/openai/openai-go/v4\"\n  \"github.com/openai/openai-go/v4/option\"\n)\n\nfunc main() {\n  client := openai.NewClient(option.WithAdminAPIKey(os.Getenv(\"OPENAI_ADMIN_KEY\")))\n  ctx := context.Background()\n  result, err := client.Admin.Organization.Webhooks.Update(ctx, \"whe_123\", openai.AdminOrganizationWebhookUpdateParams{\n    Name: openai.String(\"Operations warnings\"),\n  })\n  if err != nil {\n    panic(err)\n  }\n  fmt.Println(result.ID)\n}\n",
+              "ruby": "require \"openai\"\n\nclient = OpenAI::Client.new(admin_api_key: ENV.fetch(\"OPENAI_ADMIN_KEY\"))\nendpoint = client.admin.organization.webhooks.update(\"whe_123\", name: \"Operations warnings\")\nputs endpoint.id\n"
+            },
+            "response": "{\n  \"id\": \"whe_123\",\n  \"object\": \"webhook_endpoint\",\n  \"created_at\": 1797379200,\n  \"name\": \"Operations warnings\",\n  \"url\": \"https://example.com/openai/webhooks\",\n  \"event_types\": [\n    \"safety.warning_issued\"\n  ],\n  \"signing_secret_hint\": \"whsec_...abcd\",\n  \"updated_at\": 1797379800\n}\n"
+          }
+        }
       },
       "delete": {
         "summary": "Delete Organization Webhook Endpoint",
@@ -38481,7 +38526,17 @@
           {
             "AdminApiKeyAuth": []
           }
-        ]
+        ],
+        "x-oaiMeta": {
+          "group": "administration",
+          "examples": {
+            "request": {
+              "curl": "curl -X DELETE \"https://api.openai.com/v1/organization/webhook_endpoints/$WEBHOOK_ENDPOINT_ID\" \\\n  -H \"Authorization: Bearer $OPENAI_ADMIN_KEY\"\n",
+              "go": "package main\n\nimport (\n  \"context\"\n  \"fmt\"\n  \"os\"\n\n  \"github.com/openai/openai-go/v4\"\n  \"github.com/openai/openai-go/v4/option\"\n)\n\nfunc main() {\n  client := openai.NewClient(option.WithAdminAPIKey(os.Getenv(\"OPENAI_ADMIN_KEY\")))\n  ctx := context.Background()\n  result, err := client.Admin.Organization.Webhooks.Delete(ctx, \"whe_123\")\n  if err != nil {\n    panic(err)\n  }\n  fmt.Println(result.ID)\n}\n"
+            },
+            "response": "{\n  \"id\": \"whe_123\",\n  \"object\": \"webhook_endpoint.deleted\",\n  \"deleted\": true\n}\n"
+          }
+        }
       }
     },
     "/organization/webhook_endpoints/{webhook_endpoint_id}/rotate_secret": {
@@ -38526,7 +38581,18 @@
           {
             "AdminApiKeyAuth": []
           }
-        ]
+        ],
+        "x-oaiMeta": {
+          "group": "administration",
+          "examples": {
+            "request": {
+              "curl": "curl \"https://api.openai.com/v1/organization/webhook_endpoints/$WEBHOOK_ENDPOINT_ID/rotate_secret\" \\\n  -H \"Authorization: Bearer $OPENAI_ADMIN_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"keep_old_secret_active_for_24_hours\": true}'\n",
+              "go": "package main\n\nimport (\n  \"context\"\n  \"fmt\"\n  \"os\"\n\n  \"github.com/openai/openai-go/v4\"\n  \"github.com/openai/openai-go/v4/option\"\n)\n\nfunc main() {\n  client := openai.NewClient(option.WithAdminAPIKey(os.Getenv(\"OPENAI_ADMIN_KEY\")))\n  ctx := context.Background()\n  result, err := client.Admin.Organization.Webhooks.RotateSecret(ctx, \"whe_123\", openai.AdminOrganizationWebhookRotateSecretParams{\n    KeepOldSecretActiveFor24Hours: openai.Bool(true),\n  })\n  if err != nil {\n    panic(err)\n  }\n  fmt.Println(result.ID)\n}\n",
+              "ruby": "require \"openai\"\n\nclient = OpenAI::Client.new(admin_api_key: ENV.fetch(\"OPENAI_ADMIN_KEY\"))\nendpoint = client.admin.organization.webhooks.rotate_secret(\n  \"whe_123\",\n  keep_old_secret_active_for_24_hours: true\n)\nputs endpoint.id\n"
+            },
+            "response": "{\n  \"id\": \"whe_123\",\n  \"object\": \"webhook_endpoint\",\n  \"created_at\": 1797379200,\n  \"name\": \"Operations warnings\",\n  \"url\": \"https://example.com/openai/webhooks\",\n  \"event_types\": [\n    \"safety.warning_issued\"\n  ],\n  \"signing_secret_hint\": \"whsec_...wxyz\",\n  \"updated_at\": 1797380100,\n  \"signing_secret\": \"whsec_example_wxyz\"\n}\n"
+          }
+        }
       }
     },
     "/organization/webhook_endpoints/{webhook_endpoint_id}/test": {
@@ -38572,7 +38638,17 @@
           {
             "AdminApiKeyAuth": []
           }
-        ]
+        ],
+        "x-oaiMeta": {
+          "group": "administration",
+          "examples": {
+            "request": {
+              "curl": "curl \"https://api.openai.com/v1/organization/webhook_endpoints/$WEBHOOK_ENDPOINT_ID/test\" \\\n  -H \"Authorization: Bearer $OPENAI_ADMIN_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"event_type\": \"safety.warning_issued\"}'\n",
+              "go": "package main\n\nimport (\n  \"context\"\n  \"fmt\"\n  \"os\"\n\n  \"github.com/openai/openai-go/v4\"\n  \"github.com/openai/openai-go/v4/option\"\n)\n\nfunc main() {\n  client := openai.NewClient(option.WithAdminAPIKey(os.Getenv(\"OPENAI_ADMIN_KEY\")))\n  ctx := context.Background()\n  result, err := client.Admin.Organization.Webhooks.Test(ctx, \"whe_123\", openai.AdminOrganizationWebhookTestParams{\n    EventType: \"safety.warning_issued\",\n  })\n  if err != nil {\n    panic(err)\n  }\n  fmt.Println(result.WebhookEndpointID)\n}\n"
+            },
+            "response": "{\n  \"object\": \"webhook_endpoint.test\",\n  \"webhook_endpoint_id\": \"whe_123\",\n  \"event_type\": \"safety.warning_issued\",\n  \"status_code\": 204,\n  \"success\": true\n}\n"
+          }
+        }
       }
     },
     "/organization/webhook_event_types": {
@@ -38597,7 +38673,17 @@
           {
             "AdminApiKeyAuth": []
           }
-        ]
+        ],
+        "x-oaiMeta": {
+          "group": "administration",
+          "examples": {
+            "request": {
+              "curl": "curl https://api.openai.com/v1/organization/webhook_event_types \\\n  -H \"Authorization: Bearer $OPENAI_ADMIN_KEY\"\n",
+              "go": "package main\n\nimport (\n  \"context\"\n  \"fmt\"\n  \"os\"\n\n  \"github.com/openai/openai-go/v4\"\n  \"github.com/openai/openai-go/v4/option\"\n)\n\nfunc main() {\n  client := openai.NewClient(option.WithAdminAPIKey(os.Getenv(\"OPENAI_ADMIN_KEY\")))\n  ctx := context.Background()\n  result, err := client.Admin.Organization.Webhooks.EventTypes.List(ctx)\n  if err != nil {\n    panic(err)\n  }\n  fmt.Println(result.Data)\n}\n"
+            },
+            "response": "{\n  \"object\": \"list\",\n  \"data\": [\n    \"safety.warning_issued\",\n    \"safety.deactivation_issued\"\n  ]\n}\n"
+          }
+        }
       }
     },
     "/webhook_endpoints": {
