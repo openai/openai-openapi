@@ -83615,6 +83615,9 @@
               "session_id": {
                 "type": "string",
                 "description": "The Live session ID to use with the sideband attach endpoint."
+              },
+              "app": {
+                "$ref": "#/components/schemas/LiveConnectionApp"
               }
             }
           }
@@ -83622,7 +83625,7 @@
         "x-oaiMeta": {
           "name": "live.transport.connected",
           "group": "webhook-events",
-          "example": "{\n  \"id\": \"evt_abc123\",\n  \"object\": \"event\",\n  \"created_at\": 1793815201,\n  \"type\": \"live.transport.connected\",\n  \"data\": {\"session_id\": \"live_u0_abc123\", \"type\": \"webrtc\"}\n}\n"
+          "example": "{\n  \"id\": \"evt_abc123\",\n  \"object\": \"event\",\n  \"created_at\": 1793815201,\n  \"type\": \"live.transport.connected\",\n  \"data\": {\"session_id\": \"live_u0_abc123\", \"type\": \"webrtc\", \"app\": {\"ref\": \"example\"}}\n}\n"
         }
       },
       "WebhookLiveTransportIncoming": {
@@ -121617,6 +121620,11 @@
           "environment_type"
         ],
         "additionalProperties": false
+      },
+      "LiveConnectionApp": {
+        "description": "Opaque application data supplied on the activated Instant Connect ticket.",
+        "type": "object",
+        "additionalProperties": true
       },
       "DragPoint": {
         "properties": {

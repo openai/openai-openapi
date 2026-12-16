@@ -86132,16 +86132,18 @@ components:
             session_id:
               type: string
               description: The Live session ID to use with the sideband attach endpoint.
+            app:
+              $ref: "#/components/schemas/LiveConnectionApp"
       x-oaiMeta:
         name: live.transport.connected
         group: webhook-events
-        example: |
+        example: >
           {
             "id": "evt_abc123",
             "object": "event",
             "created_at": 1793815201,
             "type": "live.transport.connected",
-            "data": {"session_id": "live_u0_abc123", "type": "webrtc"}
+            "data": {"session_id": "live_u0_abc123", "type": "webrtc", "app": {"ref": "example"}}
           }
     WebhookLiveTransportIncoming:
       type: object
@@ -113956,6 +113958,10 @@ components:
         - id
         - environment_type
       additionalProperties: false
+    LiveConnectionApp:
+      description: Opaque application data supplied on the activated Instant Connect ticket.
+      type: object
+      additionalProperties: true
     DragPoint:
       properties:
         x:
