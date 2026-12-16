@@ -62762,6 +62762,7 @@ components:
         - $ref: "#/components/schemas/VideoMetadataCallOutput"
         - $ref: "#/components/schemas/VideoReadCall"
         - $ref: "#/components/schemas/VideoReadCallOutput"
+        - $ref: "#/components/schemas/ResponseConfigurationUpdate"
       discriminator:
         propertyName: type
     OutputMessage:
@@ -75661,7 +75662,7 @@ components:
         A configuration update for subsequent responses. Each setting stays in
         effect
 
-        until a later update replaces that setting.
+        until a later update changes it.
       properties:
         id:
           type: string
@@ -75697,17 +75698,22 @@ components:
                 propertyName: type
           required:
             - format
+        tools:
+          $ref: "#/components/schemas/ConfigurationToolUpdate"
+          description: The tool changes made by this update.
       required:
         - id
         - type
     ResponseConfigurationUpdateItemParam:
       type: object
       description: >
-        An update to the conversation's response configuration. Supply
-        reasoning,
+        An update to the conversation's response configuration. Supply one or
+        more of
 
-        text, or both. Each setting stays in effect until a later update
-        replaces it.
+        `reasoning`, `text`, and `tools`. Each setting stays in effect until a
+        later
+
+        update changes it.
       properties:
         id:
           anyOf:
@@ -75747,6 +75753,26 @@ components:
                 propertyName: type
           required:
             - format
+        tools:
+          $ref: "#/components/schemas/ConfigurationToolUpdate"
+          description: >
+            On supported models, change which tools are available from this
+            point in
+
+            the conversation.
+
+            Use `add` or `remove`, or both for different tools. Use `replace` on
+            its own.
+
+            For an existing MCP server, use references to enable or disable
+            methods.
+
+            To change the server configuration, declare a new `server_label`.
+
+            Keep the top-level `tools` and earlier input items unchanged so the
+            API
+
+            can reuse the cached prompt prefix.
       required:
         - type
     ResponseContentPartAddedEvent:
@@ -88892,6 +88918,156 @@ components:
       type: object
       required:
         - persistent
+    ToolDefinitionEntryParam:
+      properties:
+        definition:
+          $ref: "#/components/schemas/ConfigurationToolDefinition"
+      additionalProperties: false
+      type: object
+      required:
+        - definition
+    FunctionToolRefParam:
+      properties:
+        type:
+          type: string
+          const: function
+          default: function
+        name:
+          type: string
+          minLength: 1
+        namespace:
+          type: string
+          minLength: 1
+      additionalProperties: false
+      type: object
+      required:
+        - type
+        - name
+    CustomToolRefParam:
+      properties:
+        type:
+          type: string
+          const: custom
+          default: custom
+        name:
+          type: string
+          minLength: 1
+        namespace:
+          type: string
+          minLength: 1
+      additionalProperties: false
+      type: object
+      required:
+        - type
+        - name
+    NamespaceToolRefParam:
+      properties:
+        type:
+          type: string
+          const: namespace
+          default: namespace
+        name:
+          type: string
+          minLength: 1
+      additionalProperties: false
+      type: object
+      required:
+        - type
+        - name
+    McpToolRefParam:
+      properties:
+        type:
+          type: string
+          const: mcp
+          default: mcp
+        server_label:
+          type: string
+          maxLength: 128
+          pattern: ^[A-Za-z][A-Za-z0-9_-]*$
+        name:
+          type: string
+          minLength: 1
+          description: The MCP method name. Omit it to select the entire server.
+      additionalProperties: false
+      type: object
+      required:
+        - type
+        - server_label
+    HostedToolRefParam:
+      properties:
+        type:
+          type: string
+          enum:
+            - code_interpreter
+            - programmatic_tool_calling
+            - clock
+            - tool_search
+            - file_search
+            - web_search
+            - web_search_preview
+            - web_search_preview_2025_03_11
+            - web_search_2025_08_26
+            - image_generation
+            - computer
+            - computer_use_preview
+            - shell
+            - apply_patch
+      additionalProperties: false
+      type: object
+      required:
+        - type
+    ConfigurationToolRef:
+      oneOf:
+        - $ref: "#/components/schemas/FunctionToolRefParam"
+        - $ref: "#/components/schemas/CustomToolRefParam"
+        - $ref: "#/components/schemas/NamespaceToolRefParam"
+        - $ref: "#/components/schemas/McpToolRefParam"
+        - $ref: "#/components/schemas/HostedToolRefParam"
+      discriminator:
+        propertyName: type
+    ToolReferenceEntryParam:
+      properties:
+        reference:
+          $ref: "#/components/schemas/ConfigurationToolRef"
+      additionalProperties: false
+      type: object
+      required:
+        - reference
+    ConfigurationToolEntry:
+      oneOf:
+        - $ref: "#/components/schemas/ToolDefinitionEntryParam"
+        - $ref: "#/components/schemas/ToolReferenceEntryParam"
+    ReplaceToolUpdateParam:
+      properties:
+        replace:
+          items:
+            $ref: "#/components/schemas/ConfigurationToolEntry"
+          type: array
+          description: Replace the active tools with these entries. An empty array clears
+            all tools.
+      additionalProperties: false
+      type: object
+      required:
+        - replace
+    IncrementalToolUpdateParam:
+      properties:
+        add:
+          items:
+            $ref: "#/components/schemas/ConfigurationToolEntry"
+          type: array
+          description: Add or update tool definitions, or restore tools by reference.
+        remove:
+          items:
+            $ref: "#/components/schemas/ConfigurationToolRef"
+          type: array
+          description: Disable the tools selected by these references.
+      additionalProperties: false
+      type: object
+      required: []
+    ConfigurationToolUpdate:
+      oneOf:
+        - $ref: "#/components/schemas/ReplaceToolUpdateParam"
+        - $ref: "#/components/schemas/IncrementalToolUpdateParam"
     Program:
       properties:
         type:
@@ -98534,6 +98710,7 @@ components:
         - $ref: "#/components/schemas/MCPToolCall"
         - $ref: "#/components/schemas/CustomToolCall"
         - $ref: "#/components/schemas/CustomToolCallOutput"
+        - $ref: "#/components/schemas/ResponseConfigurationUpdate"
       description: An item representing a message, tool call, tool output, reasoning,
         or other response element.
       discriminator:
@@ -117341,6 +117518,29 @@ components:
         - $ref: "#/components/schemas/ToolSearchToolParam"
         - $ref: "#/components/schemas/WebSearchPreviewTool"
         - $ref: "#/components/schemas/ApplyPatchToolParam"
+    ConfigurationToolDefinition:
+      description: |
+        A tool that can be used to generate a response.
+      discriminator:
+        propertyName: type
+      oneOf:
+        - $ref: "#/components/schemas/FunctionToolParam"
+        - $ref: "#/components/schemas/FileSearchTool"
+        - $ref: "#/components/schemas/ComputerTool"
+        - $ref: "#/components/schemas/ComputerUsePreviewTool"
+        - $ref: "#/components/schemas/WebSearchTool"
+        - $ref: "#/components/schemas/MCPTool"
+        - $ref: "#/components/schemas/CodeInterpreterTool"
+        - $ref: "#/components/schemas/ClockToolParam"
+        - $ref: "#/components/schemas/ProgrammaticToolCallingParam"
+        - $ref: "#/components/schemas/ImageGenTool"
+        - $ref: "#/components/schemas/FunctionShellToolParam"
+        - $ref: "#/components/schemas/CustomToolParam"
+        - $ref: "#/components/schemas/NamespaceToolParam"
+        - $ref: "#/components/schemas/ToolSearchToolParam"
+        - $ref: "#/components/schemas/WebSearchPreviewTool"
+        - $ref: "#/components/schemas/ApplyPatchToolParam"
+        - $ref: "#/components/schemas/ResponseVideoReadTool"
     ResponseContextTool:
       description: |
         A tool that can be used to generate a response.
@@ -121157,11 +121357,13 @@ components:
     BetaResponseConfigurationUpdateItemParam:
       type: object
       description: >
-        An update to the conversation's response configuration. Supply
-        reasoning,
+        An update to the conversation's response configuration. Supply one or
+        more of
 
-        text, or both. Each setting stays in effect until a later update
-        replaces it.
+        `reasoning`, `text`, and `tools`. Each setting stays in effect until a
+        later
+
+        update changes it.
       properties:
         agent:
           anyOf:
@@ -121206,8 +121408,246 @@ components:
                 propertyName: type
           required:
             - format
+        tools:
+          $ref: "#/components/schemas/BetaConfigurationToolUpdate"
+          description: >
+            On supported models, change which tools are available from this
+            point in
+
+            the conversation.
+
+            Use `add` or `remove`, or both for different tools. Use `replace` on
+            its own.
+
+            For an existing MCP server, use references to enable or disable
+            methods.
+
+            To change the server configuration, declare a new `server_label`.
+
+            Keep the top-level `tools` and earlier input items unchanged so the
+            API
+
+            can reuse the cached prompt prefix.
       required:
         - type
+    BetaConfigurationToolUpdate:
+      oneOf:
+        - $ref: "#/components/schemas/BetaReplaceToolUpdateParam"
+        - $ref: "#/components/schemas/BetaIncrementalToolUpdateParam"
+    BetaIncrementalToolUpdateParam:
+      properties:
+        add:
+          items:
+            $ref: "#/components/schemas/BetaConfigurationToolEntry"
+          type: array
+          description: Add or update tool definitions, or restore tools by reference.
+        remove:
+          items:
+            $ref: "#/components/schemas/BetaConfigurationToolRef"
+          type: array
+          description: Disable the tools selected by these references.
+      additionalProperties: false
+      type: object
+      required: []
+    BetaConfigurationToolRef:
+      oneOf:
+        - $ref: "#/components/schemas/BetaFunctionToolRefParam"
+        - $ref: "#/components/schemas/BetaCustomToolRefParam"
+        - $ref: "#/components/schemas/BetaNamespaceToolRefParam"
+        - $ref: "#/components/schemas/BetaMcpToolRefParam"
+        - $ref: "#/components/schemas/BetaHostedToolRefParam"
+      discriminator:
+        propertyName: type
+    BetaHostedToolRefParam:
+      properties:
+        type:
+          type: string
+          enum:
+            - code_interpreter
+            - programmatic_tool_calling
+            - clock
+            - tool_search
+            - file_search
+            - web_search
+            - web_search_preview
+            - web_search_preview_2025_03_11
+            - web_search_2025_08_26
+            - image_generation
+            - computer
+            - computer_use_preview
+            - shell
+            - apply_patch
+      additionalProperties: false
+      type: object
+      required:
+        - type
+    BetaMcpToolRefParam:
+      properties:
+        type:
+          type: string
+          const: mcp
+          default: mcp
+        server_label:
+          type: string
+          maxLength: 128
+          pattern: ^[A-Za-z][A-Za-z0-9_-]*$
+        name:
+          type: string
+          minLength: 1
+          description: The MCP method name. Omit it to select the entire server.
+      additionalProperties: false
+      type: object
+      required:
+        - type
+        - server_label
+    BetaNamespaceToolRefParam:
+      properties:
+        type:
+          type: string
+          const: namespace
+          default: namespace
+        name:
+          type: string
+          minLength: 1
+      additionalProperties: false
+      type: object
+      required:
+        - type
+        - name
+    BetaCustomToolRefParam:
+      properties:
+        type:
+          type: string
+          const: custom
+          default: custom
+        name:
+          type: string
+          minLength: 1
+        namespace:
+          type: string
+          minLength: 1
+      additionalProperties: false
+      type: object
+      required:
+        - type
+        - name
+    BetaFunctionToolRefParam:
+      properties:
+        type:
+          type: string
+          const: function
+          default: function
+        name:
+          type: string
+          minLength: 1
+        namespace:
+          type: string
+          minLength: 1
+      additionalProperties: false
+      type: object
+      required:
+        - type
+        - name
+    BetaConfigurationToolEntry:
+      oneOf:
+        - $ref: "#/components/schemas/BetaToolDefinitionEntryParam"
+        - $ref: "#/components/schemas/BetaToolReferenceEntryParam"
+    BetaToolReferenceEntryParam:
+      properties:
+        reference:
+          $ref: "#/components/schemas/BetaConfigurationToolRef"
+      additionalProperties: false
+      type: object
+      required:
+        - reference
+    BetaToolDefinitionEntryParam:
+      properties:
+        definition:
+          $ref: "#/components/schemas/BetaConfigurationToolDefinition"
+      additionalProperties: false
+      type: object
+      required:
+        - definition
+    BetaConfigurationToolDefinition:
+      description: |
+        A tool that can be used to generate a response.
+      discriminator:
+        propertyName: type
+      oneOf:
+        - $ref: "#/components/schemas/BetaFunctionToolParam"
+        - $ref: "#/components/schemas/BetaFileSearchTool"
+        - $ref: "#/components/schemas/BetaComputerTool"
+        - $ref: "#/components/schemas/BetaComputerUsePreviewTool"
+        - $ref: "#/components/schemas/BetaWebSearchTool"
+        - $ref: "#/components/schemas/BetaMCPTool"
+        - $ref: "#/components/schemas/BetaCodeInterpreterTool"
+        - $ref: "#/components/schemas/BetaClockToolParam"
+        - $ref: "#/components/schemas/BetaProgrammaticToolCallingParam"
+        - $ref: "#/components/schemas/BetaImageGenTool"
+        - $ref: "#/components/schemas/BetaFunctionShellToolParam"
+        - $ref: "#/components/schemas/BetaCustomToolParam"
+        - $ref: "#/components/schemas/BetaNamespaceToolParam"
+        - $ref: "#/components/schemas/BetaToolSearchToolParam"
+        - $ref: "#/components/schemas/BetaWebSearchPreviewTool"
+        - $ref: "#/components/schemas/BetaApplyPatchToolParam"
+        - $ref: "#/components/schemas/BetaResponseVideoReadTool"
+    BetaResponseVideoReadTool:
+      properties:
+        type:
+          type: string
+          const: video_read
+          description: The tool type. Always `video_read`.
+          default: video_read
+        execution:
+          $ref: "#/components/schemas/BetaVideoExecution"
+          description: Where to read the video source.
+      type: object
+      required:
+        - type
+        - execution
+      description: >-
+        Reads metadata, frames, and audio from video references in user
+        messages. Supply this tool once. Set `execution` on the tool and each
+        new reference to the same value. With `server`, supply a Files API
+        `file_id` on the reference. The service performs reads and includes
+        calls and their outputs in the response. With `client`, supply a local
+        `video_id` and fulfill the returned calls.
+
+        Hosted reads require unrestricted processing and cannot be combined with
+        tools that require a client handoff. In the beta Responses API, hosted
+        reads also cannot be combined with `multi_agent.enabled: true`. Both
+        modes support response creation and compaction. Neither mode supports
+        Conversations, signed assistant history, or input token counting.
+        Background requests require `store: false` and inline history without
+        `previous_response_id`.
+
+        For client reads with `store: true`, send the matching tool outputs with
+        `previous_response_id` set to the response that requested them. With
+        stateless HTTP, replay prior input and response items in order before
+        appending the tool outputs. For hosted replay, include the original
+        video reference and completed calls with their matching results in
+        order. On a WebSocket connection, use `previous_response_id` on that
+        same connection to continue an unstored response.
+
+        The combined inline image and audio data in `input`, including data URL
+        prefixes and encoded bytes, must be less than 512 MiB per request.
+    BetaVideoExecution:
+      type: string
+      enum:
+        - client
+        - server
+    BetaReplaceToolUpdateParam:
+      properties:
+        replace:
+          items:
+            $ref: "#/components/schemas/BetaConfigurationToolEntry"
+          type: array
+          description: Replace the active tools with these entries. An empty array clears
+            all tools.
+      additionalProperties: false
+      type: object
+      required:
+        - replace
     BetaAdditionalToolsItemParam:
       properties:
         agent:
@@ -123358,51 +123798,6 @@ components:
         - $ref: "#/components/schemas/BetaWebSearchPreviewTool"
         - $ref: "#/components/schemas/BetaApplyPatchToolParam"
         - $ref: "#/components/schemas/BetaResponseVideoReadTool"
-    BetaResponseVideoReadTool:
-      properties:
-        type:
-          type: string
-          const: video_read
-          description: The tool type. Always `video_read`.
-          default: video_read
-        execution:
-          $ref: "#/components/schemas/BetaVideoExecution"
-          description: Where to read the video source.
-      type: object
-      required:
-        - type
-        - execution
-      description: >-
-        Reads metadata, frames, and audio from video references in user
-        messages. Supply this tool once. Set `execution` on the tool and each
-        new reference to the same value. With `server`, supply a Files API
-        `file_id` on the reference. The service performs reads and includes
-        calls and their outputs in the response. With `client`, supply a local
-        `video_id` and fulfill the returned calls.
-
-        Hosted reads require unrestricted processing and cannot be combined with
-        tools that require a client handoff. In the beta Responses API, hosted
-        reads also cannot be combined with `multi_agent.enabled: true`. Both
-        modes support response creation and compaction. Neither mode supports
-        Conversations, signed assistant history, or input token counting.
-        Background requests require `store: false` and inline history without
-        `previous_response_id`.
-
-        For client reads with `store: true`, send the matching tool outputs with
-        `previous_response_id` set to the response that requested them. With
-        stateless HTTP, replay prior input and response items in order before
-        appending the tool outputs. For hosted replay, include the original
-        video reference and completed calls with their matching results in
-        order. On a WebSocket connection, use `previous_response_id` on that
-        same connection to continue an unstored response.
-
-        The combined inline image and audio data in `input`, including data URL
-        prefixes and encoded bytes, must be less than 512 MiB per request.
-    BetaVideoExecution:
-      type: string
-      enum:
-        - client
-        - server
     BetaInputParam:
       description: >
         Text, image, file, audio, or video inputs used to generate a response.
@@ -125760,7 +126155,7 @@ components:
         A configuration update for subsequent responses. Each setting stays in
         effect
 
-        until a later update replaces that setting.
+        until a later update changes it.
       properties:
         agent:
           $ref: "#/components/schemas/BetaAgentTag"
@@ -125799,6 +126194,9 @@ components:
                 propertyName: type
           required:
             - format
+        tools:
+          $ref: "#/components/schemas/BetaConfigurationToolUpdate"
+          description: The tool changes made by this update.
       required:
         - id
         - type
@@ -126589,6 +126987,7 @@ components:
         - $ref: "#/components/schemas/BetaMCPToolCall"
         - $ref: "#/components/schemas/BetaCustomToolCall"
         - $ref: "#/components/schemas/BetaCustomToolCallOutput"
+        - $ref: "#/components/schemas/BetaResponseConfigurationUpdate"
       description: An item representing a message, tool call, tool output, reasoning,
         or other response element.
       discriminator:
@@ -127511,6 +127910,7 @@ components:
         - $ref: "#/components/schemas/BetaVideoMetadataCallOutput"
         - $ref: "#/components/schemas/BetaVideoReadCall"
         - $ref: "#/components/schemas/BetaVideoReadCallOutput"
+        - $ref: "#/components/schemas/BetaResponseConfigurationUpdate"
       discriminator:
         propertyName: type
     BetaReasoningInputTransformation:
