@@ -91665,6 +91665,10 @@
                 "type": "null"
               }
             ]
+          },
+          "include_input_audio": {
+            "description": "Whether to include audio from the most recent user turn alongside the transcript in each delegated request. Requires a Responses model that supports audio input. Set only at session creation. Defaults to false.",
+            "type": "boolean"
           }
         },
         "required": [
