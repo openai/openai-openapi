@@ -134420,7 +134420,10 @@ components:
           type: array
           description: The raw input items that were not committed.
           items:
-            $ref: "#/components/schemas/BetaInputItem"
+            anyOf:
+              - $ref: "#/components/schemas/BetaInputItem"
+              - $ref: "#/components/schemas/BetaResponsesFunctionCallOutputItemParam"
+              - $ref: "#/components/schemas/BetaResponsesCustomToolCallOutputItemParam"
         error:
           type: object
           description: Information about why the input was not committed.
@@ -134698,10 +134701,15 @@ components:
     BetaResponseInjectEvent:
       type: object
       title: ResponseInjectEvent
-      description: |
+      description: >
         Injects input items into an active response over a WebSocket connection.
+
         The items are validated and committed atomically. Currently, the server
-        accepts client-owned tool outputs that resume a waiting agent.
+
+        accepts client-owned tool outputs that resume a waiting agent. Function
+        and
+
+        custom tool outputs can include audio.
       properties:
         type:
           type: string
@@ -134715,7 +134723,10 @@ components:
           maxItems: 16384
           description: Input items to inject into the active response.
           items:
-            $ref: "#/components/schemas/BetaInputItem"
+            anyOf:
+              - $ref: "#/components/schemas/BetaInputItem"
+              - $ref: "#/components/schemas/BetaResponsesFunctionCallOutputItemParam"
+              - $ref: "#/components/schemas/BetaResponsesCustomToolCallOutputItemParam"
       required:
         - type
         - response_id

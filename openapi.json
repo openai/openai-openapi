@@ -147284,7 +147284,17 @@
             "type": "array",
             "description": "The raw input items that were not committed.",
             "items": {
-              "$ref": "#/components/schemas/BetaInputItem"
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/BetaInputItem"
+                },
+                {
+                  "$ref": "#/components/schemas/BetaResponsesFunctionCallOutputItemParam"
+                },
+                {
+                  "$ref": "#/components/schemas/BetaResponsesCustomToolCallOutputItemParam"
+                }
+              ]
             }
           },
           "error": {
@@ -147712,7 +147722,7 @@
       "BetaResponseInjectEvent": {
         "type": "object",
         "title": "ResponseInjectEvent",
-        "description": "Injects input items into an active response over a WebSocket connection.\nThe items are validated and committed atomically. Currently, the server\naccepts client-owned tool outputs that resume a waiting agent.\n",
+        "description": "Injects input items into an active response over a WebSocket connection.\nThe items are validated and committed atomically. Currently, the server\naccepts client-owned tool outputs that resume a waiting agent. Function and\ncustom tool outputs can include audio.\n",
         "properties": {
           "type": {
             "type": "string",
@@ -147728,7 +147738,17 @@
             "maxItems": 16384,
             "description": "Input items to inject into the active response.",
             "items": {
-              "$ref": "#/components/schemas/BetaInputItem"
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/BetaInputItem"
+                },
+                {
+                  "$ref": "#/components/schemas/BetaResponsesFunctionCallOutputItemParam"
+                },
+                {
+                  "$ref": "#/components/schemas/BetaResponsesCustomToolCallOutputItemParam"
+                }
+              ]
             }
           }
         },
