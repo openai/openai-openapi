@@ -1048,12 +1048,15 @@ paths:
                   model: "gpt-4o-transcribe-diarize",
                   response_format: "diarized_json",
                   chunking_strategy: "auto",
-                  extra_body: {
-                    known_speaker_names: ["agent"],
-                    known_speaker_references: [`data:audio/wav;base64,${speakerRef}`],
-                  },
+                  known_speaker_names: ["agent"],
+                  known_speaker_references: [`data:audio/wav;base64,${speakerRef}`],
                 });
 
+
+                if (!("segments" in transcript) ||
+                !Array.isArray(transcript.segments)) {
+                  throw new Error("Expected a diarized transcript with speaker segments.");
+                }
 
                 console.log(transcript.segments);
             response: >
@@ -1333,7 +1336,7 @@ paths:
                     timestamp_granularities: ["word"]
                   });
 
-                  console.log(transcription.text);
+                  console.log(transcription.words);
                 }
 
                 main();
@@ -1365,7 +1368,11 @@ paths:
                 client.TranscribeAudio(audioFilePath, options);
 
 
-                Console.WriteLine($"{transcription.Text}");
+                foreach (TranscribedWord word in transcription.Words)
+
+                {
+                    Console.WriteLine($"{word.StartTime} - {word.EndTime}: {word.Word}");
+                }
             response: |
               {
                 "task": "transcribe",
@@ -1406,7 +1413,7 @@ paths:
                   timestamp_granularities=["segment"]
                 )
 
-                print(transcript.words)
+                print(transcript.segments)
               javascript: >
                 import fs from "fs";
 
@@ -1424,7 +1431,7 @@ paths:
                     timestamp_granularities: ["segment"]
                   });
 
-                  console.log(transcription.text);
+                  console.log(transcription.segments);
                 }
 
                 main();
@@ -1456,7 +1463,11 @@ paths:
                 client.TranscribeAudio(audioFilePath, options);
 
 
-                Console.WriteLine($"{transcription.Text}");
+                foreach (TranscribedSegment segment in transcription.Segments)
+
+                {
+                    Console.WriteLine($"{segment.StartTime} - {segment.EndTime}: {segment.Text}");
+                }
             response: >
               {
                 "task": "transcribe",
@@ -1627,11 +1638,18 @@ paths:
               );
 
 
-              AudioTranscription transcription =
-              client.TranscribeAudio(audioFilePath);
+              AudioTranslationOptions options = new()
+
+              {
+                  Prompt = "Translate the following speech into English.",
+              };
 
 
-              Console.WriteLine($"{transcription.Text}");
+              AudioTranslation translation =
+              client.TranslateAudio(audioFilePath, options);
+
+
+              Console.WriteLine(translation.Text);
           response: >
             {
               "text": "Hello, my name is Wolfgang and I come from Germany. Where are you heading today?"
@@ -9831,13 +9849,15 @@ paths:
                 });
 
 
-                // Save the image to a file
+                const imageBase64 = rsp.data?.[0]?.b64_json;
 
-                const image_base64 = rsp.data[0].b64_json;
+                if (!imageBase64) {
+                    throw new Error("No image data was returned.");
+                }
 
-                const image_bytes = Buffer.from(image_base64, "base64");
 
-                fs.writeFileSync("basket.png", image_bytes);
+                fs.writeFileSync("basket.png", Buffer.from(imageBase64,
+                "base64"));
           - title: Streaming
             request:
               curl: >
@@ -10015,11 +10035,14 @@ paths:
                 image_bytes = base64.b64decode(img.data[0].b64_json)
                 with open("output.png", "wb") as f:
                     f.write(image_bytes)
-              javascript: |
+              javascript: >
                 import OpenAI from "openai";
+
                 import { writeFile } from "fs/promises";
 
+
                 const client = new OpenAI();
+
 
                 const img = await client.images.generate({
                   model: "gpt-image-2.6-flare",
@@ -10028,8 +10051,16 @@ paths:
                   size: "1024x1024"
                 });
 
-                const imageBuffer = Buffer.from(img.data[0].b64_json, "base64");
-                await writeFile("output.png", imageBuffer);
+
+                const imageBase64 = img.data?.[0]?.b64_json;
+
+                if (!imageBase64) {
+                  throw new Error("No image data was returned.");
+                }
+
+
+                await writeFile("output.png", Buffer.from(imageBase64,
+                "base64"));
             response: |
               {
                 "created": 1713833628,
