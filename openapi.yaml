@@ -93902,6 +93902,13 @@ components:
           anyOf:
             - type: string
             - type: "null"
+        list_amount:
+          anyOf:
+            - $ref: "#/components/schemas/OrganizationCostAmountModel"
+              description: Cost at the list prices in effect when the usage occurred, before
+                discounts and incentives. Includes signed adjustments. Null when
+                the full list cost is unavailable.
+            - type: "null"
         model:
           anyOf:
             - type: string
