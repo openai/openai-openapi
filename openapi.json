@@ -125904,6 +125904,10 @@
           "response_id": {
             "description": "The ID of the Responses API response associated with a Responses delegation. Omitted for client delegations.",
             "type": "string"
+          },
+          "video_frame_count": {
+            "description": "Number of camera frames sent in session.delegation.video.delta events for this client delegation. Omitted when there are no frames.",
+            "type": "integer"
           }
         },
         "required": [
@@ -125968,6 +125972,91 @@
               "type": "delegation",
               "target": "client"
             }
+          }
+        }
+      },
+      "LiveDelegationVideoDelta": {
+        "description": "A chunk of a camera frame for client-owned work. Follows session.delegation.created. Concatenate the deltas for each frame in chunk order and decode as base64.",
+        "example": {
+          "type": "session.delegation.video.delta",
+          "event_id": "evt_video_001",
+          "delegation_id": "del_abc123",
+          "frame_index": 0,
+          "offset_ms": 3400,
+          "mime_type": "image/jpeg",
+          "chunk_index": 0,
+          "chunk_count": 1,
+          "delta": "/9j/2Q=="
+        },
+        "type": "object",
+        "properties": {
+          "event_id": {
+            "description": "The unique ID of the Live server event.",
+            "type": "string"
+          },
+          "client_event_id": {
+            "description": "The event_id of the client command associated with this server event, when supplied.",
+            "type": "string"
+          },
+          "type": {
+            "default": "session.delegation.video.delta",
+            "x-stainless-const": true,
+            "type": "string",
+            "enum": [
+              "session.delegation.video.delta"
+            ]
+          },
+          "delegation_id": {
+            "description": "The client delegation ID.",
+            "type": "string"
+          },
+          "frame_index": {
+            "description": "Zero-based frame index in this delegation.",
+            "type": "integer"
+          },
+          "offset_ms": {
+            "description": "Frame time in milliseconds on the media timeline.",
+            "type": "integer"
+          },
+          "mime_type": {
+            "description": "Image media type, image/jpeg or image/png.",
+            "type": "string"
+          },
+          "chunk_index": {
+            "description": "Zero-based chunk index within this frame.",
+            "type": "integer"
+          },
+          "chunk_count": {
+            "description": "Total chunks in this frame.",
+            "type": "integer"
+          },
+          "delta": {
+            "description": "Chunk of the base64-encoded image.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "event_id",
+          "type",
+          "delegation_id",
+          "frame_index",
+          "offset_ms",
+          "mime_type",
+          "chunk_index",
+          "chunk_count",
+          "delta"
+        ],
+        "x-oaiMeta": {
+          "example": {
+            "type": "session.delegation.video.delta",
+            "event_id": "evt_video_001",
+            "delegation_id": "del_abc123",
+            "frame_index": 0,
+            "offset_ms": 3400,
+            "mime_type": "image/jpeg",
+            "chunk_index": 0,
+            "chunk_count": 1,
+            "delta": "/9j/2Q=="
           }
         }
       },
@@ -127514,6 +127603,9 @@
           },
           {
             "$ref": "#/components/schemas/LiveDelegationCreated"
+          },
+          {
+            "$ref": "#/components/schemas/LiveDelegationVideoDelta"
           },
           {
             "$ref": "#/components/schemas/LiveDecisionEvent"
