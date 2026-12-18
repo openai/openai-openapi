@@ -6361,7 +6361,7 @@
       "post": {
         "operationId": "create-live",
         "summary": "Create session",
-        "description": "Create a Live WebRTC session or place an outbound SIP call. Start with the\n[Live prompting guide](https://developers.openai.com/api/docs/guides/live-prompting) for session configuration\nand [Telephony and SIP](https://developers.openai.com/api/docs/guides/voice-sip?api=live#place-an-outbound-call)\nfor trunk setup and call monitoring.\n\nSet transport.type to `webrtc` and supply an SDP offer, or set it to `sip`\nand supply an E.164 destination and trunk credentials.\nRinging is limited to 3 minutes and connected calls to 2 hours; these limits\nare not configurable in the request.\n\nReturns `201 Created` after session initialization. WebRTC responses include an\nSDP answer. SIP responses do not wait for the callee to answer. Attach a\nsideband connection using session.id to monitor SIP call progress.\n\nEach SIP request creates a new call. If a request times out or the connection\nfails, retry with caution: the original request may have succeeded, and a\nretry can place another call.",
+        "description": "Create a Live WebRTC session or place an outbound SIP call. Start with the\n[Live prompting guide](https://developers.openai.com/api/docs/guides/live-prompting) for session configuration\nand [Telephony and SIP](https://developers.openai.com/api/docs/guides/voice-sip?api=live#place-an-outbound-call)\nfor trunk setup and call monitoring.\n\nSet transport.type to `webrtc` and supply an SDP offer, or set it to `sip`\nand supply an E.164 destination and trunk credentials.\nRinging is limited to 3 minutes and connected calls to 2 hours; these limits\nare not configurable in the request.\n\nFor video input on supported models, add a video track alongside audio on\nthe same WebRTC peer connection before calling `createOffer()`. Keep H.264\nenabled and pass the offer in `transport.sdp`. To start video later, negotiate\na `sendonly` video transceiver in the initial offer and attach the track\nwith `replaceTrack()`.\n\nReturns `201 Created` after session initialization. WebRTC responses include an\nSDP answer. SIP responses do not wait for the callee to answer. Attach a\nsideband connection using session.id to monitor SIP call progress.\n\nEach SIP request creates a new call. If a request times out or the connection\nfails, retry with caution: the original request may have succeeded, and a\nretry can place another call.",
         "tags": [
           "Live"
         ],
@@ -6504,14 +6504,14 @@
             {
               "title": "Create a WebRTC session",
               "request": {
-                "curl": "curl https://api.openai.com/v1/live/sessions \\\n  -H \"Authorization: Bearer $OPENAI_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"session\":{\"model\":\"gpt-live-1.1\",\"instructions\":\"Be concise. Ask for clarification when needed.\"},\"transport\":{\"type\":\"webrtc\",\"sdp\":\"<SDP offer>\"}}'"
+                "curl": "curl https://api.openai.com/v1/live/sessions \\\n  -H \"Authorization: Bearer $OPENAI_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"session\":{\"model\":\"gpt-live-1.2\",\"instructions\":\"Be concise. Ask for clarification when needed.\"},\"transport\":{\"type\":\"webrtc\",\"sdp\":\"<SDP offer>\"}}'"
               },
               "response": "{\"session\":{\"id\":\"live_123\"},\"transport\":{\"type\":\"webrtc\",\"sdp\":\"<SDP answer>\"}}"
             },
             {
               "title": "Place an outbound SIP call",
               "request": {
-                "curl": "# Export SIP_USERNAME and SIP_PASSWORD in your environment first.\njq -n '{\n    \"session\": {\n      \"model\": \"gpt-live-1.1\",\n      \"instructions\": \"Help the user schedule an appointment.\",\n      \"audio\": { \"output\": { \"voice\": \"marin\" } },\n      \"delegation\": { \"type\": \"client\" }\n    },\n    \"transport\": {\n      \"type\": \"sip\",\n      \"destination\": \"+14155550123\",\n      \"trunk\": {\n        \"provider_url\": \"sips:sip.example.com:5061\",\n        \"auth\": {\n          \"type\": \"digest\",\n          \"username\": env.SIP_USERNAME,\n          \"password\": env.SIP_PASSWORD\n        },\n        \"caller_number\": \"+14155550100\"\n      }\n    }\n  }' | curl https://api.openai.com/v1/live/sessions \\\n    -H \"Authorization: Bearer $OPENAI_API_KEY\" \\\n    -H \"Content-Type: application/json\" \\\n    --data-binary @-"
+                "curl": "# Export SIP_USERNAME and SIP_PASSWORD in your environment first.\njq -n '{\n    \"session\": {\n      \"model\": \"gpt-live-1.2\",\n      \"instructions\": \"Help the user schedule an appointment.\",\n      \"audio\": { \"output\": { \"voice\": \"marin\" } },\n      \"delegation\": { \"type\": \"client\" }\n    },\n    \"transport\": {\n      \"type\": \"sip\",\n      \"destination\": \"+14155550123\",\n      \"trunk\": {\n        \"provider_url\": \"sips:sip.example.com:5061\",\n        \"auth\": {\n          \"type\": \"digest\",\n          \"username\": env.SIP_USERNAME,\n          \"password\": env.SIP_PASSWORD\n        },\n        \"caller_number\": \"+14155550100\"\n      }\n    }\n  }' | curl https://api.openai.com/v1/live/sessions \\\n    -H \"Authorization: Bearer $OPENAI_API_KEY\" \\\n    -H \"Content-Type: application/json\" \\\n    --data-binary @-"
               },
               "response": "{\"session\":{\"id\":\"live_123\"},\"transport\":{\"type\":\"sip\"}}"
             }
@@ -57894,6 +57894,10 @@
           "instructions": {
             "$ref": "#/components/schemas/instructions"
           },
+          "speech_eagerness": {
+            "$ref": "#/components/schemas/LiveSpeechEagerness",
+            "description": "How readily the model starts speaking during a pause. Defaults to `medium`. With `low`, the model gives the caller more time to continue speaking. With `high`, the model may reply sooner or interrupt a caller who pauses to think. Immutable after startup."
+          },
           "audio": {
             "$ref": "#/components/schemas/LiveMediaSessionAudioParam",
             "description": "Startup audio output configuration. SIP negotiates the media format; audio.format is only accepted for primary WebSockets. Voice cannot change after startup."
@@ -58171,6 +58175,10 @@
           },
           "instructions": {
             "$ref": "#/components/schemas/instructions"
+          },
+          "speech_eagerness": {
+            "$ref": "#/components/schemas/LiveSpeechEagerness",
+            "description": "How readily the model starts speaking during a pause. Defaults to `medium`. With `low`, the model gives the caller more time to continue speaking. With `high`, the model may reply sooner or interrupt a caller who pauses to think. Immutable after startup."
           },
           "audio": {
             "$ref": "#/components/schemas/LiveMediaSessionAudioParam",
@@ -58557,7 +58565,7 @@
           "sdp": {
             "type": "string",
             "minLength": 1,
-            "description": "Session Description Protocol message for the WebRTC connection."
+            "description": "SDP offer in the request or SDP answer in the response. The offer must include audio. For video input, include a video media section with H.264 enabled in the initial offer."
           }
         },
         "required": [
@@ -59983,7 +59991,7 @@
       },
       "ModelIdsLive": {
         "description": "The Live model. Required in the session configuration for every transport; do not pass it as a URL query parameter.",
-        "example": "gpt-live-1.1",
+        "example": "gpt-live-1.2",
         "anyOf": [
           {
             "type": "string",
@@ -59993,7 +60001,8 @@
             "type": "string",
             "enum": [
               "gpt-live-1",
-              "gpt-live-1.1"
+              "gpt-live-1.1",
+              "gpt-live-1.2"
             ],
             "x-openai-enum-deprecations": {
               "gpt-live-1": {
@@ -90853,6 +90862,14 @@
           {
             "type": "null"
           }
+        ]
+      },
+      "LiveSpeechEagerness": {
+        "type": "string",
+        "enum": [
+          "low",
+          "medium",
+          "high"
         ]
       },
       "LiveCustomVoiceParam": {
@@ -123075,6 +123092,10 @@
               }
             ]
           },
+          "speech_eagerness": {
+            "description": "How readily the model starts speaking during a pause. Defaults to `medium`. With `low`, the model gives the caller more time to continue speaking. With `high`, the model may reply sooner or interrupt a caller who pauses to think. Immutable after startup.",
+            "$ref": "#/components/schemas/LiveSpeechEagerness"
+          },
           "input": {
             "description": "Ordered text-only history supplied before startup. Supports developer, user, and assistant messages with one text part each; at most 128 messages and a configured rendered-token limit (8,192 by default).",
             "type": "array",
@@ -123138,7 +123159,7 @@
           "type": "session.start",
           "event_id": "evt_start_001",
           "session": {
-            "model": "gpt-live-1.1",
+            "model": "gpt-live-1.2",
             "instructions": "Help the caller plan a restaurant reservation. Confirm details before booking.",
             "audio": {
               "format": {
@@ -123191,7 +123212,7 @@
             "type": "session.start",
             "event_id": "evt_start_001",
             "session": {
-              "model": "gpt-live-1.1",
+              "model": "gpt-live-1.2",
               "instructions": "Help the caller plan a restaurant reservation. Confirm details before booking.",
               "audio": {
                 "format": {
@@ -124796,6 +124817,10 @@
               }
             ]
           },
+          "speech_eagerness": {
+            "description": "The speech eagerness resolved at session startup.",
+            "$ref": "#/components/schemas/LiveSpeechEagerness"
+          },
           "input": {
             "description": "Ordered text-only history supplied before startup. Supports developer, user, and assistant messages with one text part each; at most 128 messages and a configured rendered-token limit (8,192 by default).",
             "type": "array",
@@ -124868,6 +124893,7 @@
         },
         "required": [
           "model",
+          "speech_eagerness",
           "id",
           "expires_at",
           "status"
@@ -124881,10 +124907,11 @@
           "client_event_id": "evt_start_001",
           "session": {
             "id": "live_abc123",
-            "model": "gpt-live-1.1",
+            "model": "gpt-live-1.2",
             "status": "active",
             "expires_at": 1788555600,
             "instructions": "Help the caller plan a restaurant reservation. Confirm details before booking.",
+            "speech_eagerness": "medium",
             "input": [],
             "audio": {
               "format": {
@@ -124935,10 +124962,11 @@
             "client_event_id": "evt_start_001",
             "session": {
               "id": "live_abc123",
-              "model": "gpt-live-1.1",
+              "model": "gpt-live-1.2",
               "status": "active",
               "expires_at": 1788555600,
               "instructions": "Help the caller plan a restaurant reservation. Confirm details before booking.",
+              "speech_eagerness": "medium",
               "input": [],
               "audio": {
                 "format": {
@@ -124964,10 +124992,11 @@
           "client_event_id": "evt_update_001",
           "session": {
             "id": "live_def456",
-            "model": "gpt-live-1.1",
+            "model": "gpt-live-1.2",
             "status": "active",
             "expires_at": 1788555600,
             "instructions": "Help the caller plan a restaurant reservation. Confirm details before booking.",
+            "speech_eagerness": "medium",
             "input": [],
             "audio": {
               "format": {
@@ -125024,10 +125053,11 @@
             "client_event_id": "evt_update_001",
             "session": {
               "id": "live_def456",
-              "model": "gpt-live-1.1",
+              "model": "gpt-live-1.2",
               "status": "active",
               "expires_at": 1788555600,
               "instructions": "Help the caller plan a restaurant reservation. Confirm details before booking.",
+              "speech_eagerness": "medium",
               "input": [],
               "audio": {
                 "format": {
@@ -126811,10 +126841,11 @@
           "reason": "close_requested",
           "session": {
             "id": "live_abc123",
-            "model": "gpt-live-1.1",
+            "model": "gpt-live-1.2",
             "status": "active",
             "expires_at": 1788555600,
             "instructions": "Help the caller plan a restaurant reservation. Confirm details before booking.",
+            "speech_eagerness": "medium",
             "input": [],
             "audio": {
               "format": {
@@ -126920,10 +126951,11 @@
             "reason": "close_requested",
             "session": {
               "id": "live_abc123",
-              "model": "gpt-live-1.1",
+              "model": "gpt-live-1.2",
               "status": "active",
               "expires_at": 1788555600,
               "instructions": "Help the caller plan a restaurant reservation. Confirm details before booking.",
+              "speech_eagerness": "medium",
               "input": [],
               "audio": {
                 "format": {
