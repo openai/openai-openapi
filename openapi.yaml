@@ -44564,6 +44564,25 @@ webhooks:
             Non-200
 
             status codes will be retried.
+  agent_session_async_action_requested:
+    post:
+      description: >
+        Sent when an agent requests an asynchronous action. The session
+        continues running. For a function call, use the turn and call IDs in
+        `data.requested_action` to retrieve the function name and arguments.
+      requestBody:
+        description: The event payload sent by the API.
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/WebhookAgentSessionAsyncActionRequested"
+      responses:
+        "200":
+          description: >
+            Return a 200 status code to acknowledge receipt of the event.
+            Non-200
+
+            status codes will be retried.
   agent_session_created:
     post:
       description: |
@@ -85940,6 +85959,44 @@ components:
             "type": "agent.session.action_required",
             "data": {"id": "sess_123", "required_action": {"type": "function_call"}}
           }
+    WebhookAgentSessionAsyncActionRequested:
+      type: object
+      title: agent.session.async_action_requested
+      description: >
+        Sent when an agent requests an asynchronous action. The session
+        continues running. For a function call, use the turn and call IDs in
+        `data.requested_action` to retrieve the function name and arguments.
+      allOf:
+        - $ref: "#/components/schemas/WebhookAgentSessionEnvelope"
+        - type: object
+          required:
+            - type
+            - data
+          properties:
+            type:
+              type: string
+              description: The event type. Always `agent.session.async_action_requested`.
+              const: agent.session.async_action_requested
+            data:
+              $ref: "#/components/schemas/AgentSessionAsyncActionRequestedPayloadResource"
+      x-oaiMeta:
+        name: agent.session.async_action_requested
+        group: webhook-events
+        example: |
+          {
+            "id": "evt_123",
+            "object": "event",
+            "created_at": 1719168000,
+            "type": "agent.session.async_action_requested",
+            "data": {
+              "id": "sess_123",
+              "requested_action": {
+                "type": "function_call",
+                "turn_id": "turn_123",
+                "call_id": "call_123"
+              }
+            }
+          }
     WebhookAgentSessionCreated:
       type: object
       title: agent.session.created
@@ -115016,6 +115073,40 @@ components:
       required:
         - id
         - required_action
+      additionalProperties: false
+    AgentSessionRequestedActionPayloadResource:
+      type: object
+      properties:
+        type:
+          type: string
+          const: function_call
+          default: function_call
+        turn_id:
+          type: string
+          minLength: 0
+          description: The ID of the turn that issued the async function call.
+        call_id:
+          type: string
+          minLength: 0
+          description: The ID of the async function call. Match it against the function
+            calls in the turn items.
+      required:
+        - type
+        - turn_id
+        - call_id
+      additionalProperties: false
+    AgentSessionAsyncActionRequestedPayloadResource:
+      type: object
+      properties:
+        id:
+          type: string
+          minLength: 0
+          description: The ID of the session.
+        requested_action:
+          $ref: "#/components/schemas/AgentSessionRequestedActionPayloadResource"
+      required:
+        - id
+        - requested_action
       additionalProperties: false
     AgentSessionConnectPayloadResource:
       type: object
