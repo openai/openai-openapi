@@ -91886,6 +91886,7 @@ components:
                 - type: string
                 - type: string
                   enum:
+                    - aabha
                     - alloy
                     - ash
                     - ballad
