@@ -91913,6 +91913,7 @@ components:
                     - nira
                     - noeul
                     - nuri
+                    - orkun
                     - pearl
                     - quartz
                     - ripple
@@ -91926,6 +91927,7 @@ components:
                     - verse
                     - vesper
                     - willow
+                    - yaz
             - $ref: "#/components/schemas/LiveCustomVoiceParam"
       required: []
     LiveClientDelegationParam:
