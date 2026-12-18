@@ -12262,14 +12262,14 @@ paths:
           required: true
           schema:
             type: integer
-            example: 1796256000
+            example: 1797465600
         - name: end_time
           in: query
           description: End time (Unix seconds) of the query time range, exclusive.
           required: false
           schema:
             type: integer
-            example: 1796342400
+            example: 1797552000
         - name: bucket_width
           in: query
           description: Width of each time bucket in response. Currently only `1d` is
@@ -12370,11 +12370,14 @@ paths:
                 object: page
                 data:
                   - object: bucket
-                    start_time: 1796256000
-                    end_time: 1796342400
+                    start_time: 1797465600
+                    end_time: 1797552000
                     results:
                       - object: organization.costs.result
                         amount:
+                          value: 0.054
+                          currency: usd
+                        list_amount:
                           value: 0.06
                           currency: usd
                         line_item: null
@@ -12407,7 +12410,7 @@ paths:
           - title: Total costs
             request:
               curl: |
-                curl "https://api.openai.com/v1/organization/costs?start_time=1796256000&end_time=1796342400" \
+                curl "https://api.openai.com/v1/organization/costs?start_time=1797465600&end_time=1797552000" \
                 -H "Authorization: Bearer $OPENAI_ADMIN_KEY" \
                 -H "Content-Type: application/json"
             response: |
@@ -12416,12 +12419,16 @@ paths:
                   "data": [
                       {
                           "object": "bucket",
-                          "start_time": 1796256000,
-                          "end_time": 1796342400,
+                          "start_time": 1797465600,
+                          "end_time": 1797552000,
                           "results": [
                               {
                                   "object": "organization.costs.result",
                                   "amount": {
+                                      "value": 0.054,
+                                      "currency": "usd"
+                                  },
+                                  "list_amount": {
                                       "value": 0.06,
                                       "currency": "usd"
                                   },
@@ -12443,7 +12450,7 @@ paths:
           - title: Costs by line item and completion window
             request:
               curl: |
-                curl "https://api.openai.com/v1/organization/costs?start_time=1796256000&end_time=1796342400&group_by=line_item&group_by=completion_window" \
+                curl "https://api.openai.com/v1/organization/costs?start_time=1797465600&end_time=1797552000&group_by=line_item&group_by=completion_window" \
                   -H "Authorization: Bearer $OPENAI_ADMIN_KEY" \
                   -H "Content-Type: application/json"
             response: |
@@ -12452,12 +12459,16 @@ paths:
                   "data": [
                       {
                           "object": "bucket",
-                          "start_time": 1796256000,
-                          "end_time": 1796342400,
+                          "start_time": 1797465600,
+                          "end_time": 1797552000,
                           "results": [
                               {
                                   "object": "organization.costs.result",
                                   "amount": {
+                                      "value": 0.054,
+                                      "currency": "usd"
+                                  },
+                                  "list_amount": {
                                       "value": 0.06,
                                       "currency": "usd"
                                   },
@@ -93895,8 +93906,8 @@ components:
           anyOf:
             - $ref: "#/components/schemas/OrganizationCostAmountModel"
               description: Cost at the list prices in effect when the usage occurred, before
-                discounts and incentives. Includes signed adjustments. Null when
-                the full list cost is unavailable.
+                discounts and incentives. Includes signed adjustments. Null for
+                buckets before December 17, 2026 (UTC).
             - type: "null"
         model:
           anyOf:
