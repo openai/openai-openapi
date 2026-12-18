@@ -56800,10 +56800,7 @@
           "type": {
             "type": "string",
             "description": "The type of the message input. Always set to `message`.\n",
-            "enum": [
-              "message"
-            ],
-            "x-stainless-const": true
+            "const": "message"
           },
           "role": {
             "type": "string",
@@ -94948,10 +94945,7 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "message"
-            ],
-            "x-stainless-const": true
+            "const": "message"
           },
           "role": {
             "type": "string",
@@ -127142,10 +127136,7 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "content_part_buffer_reference"
-            ],
-            "x-stainless-const": true
+            "const": "content_part_buffer_reference"
           },
           "buffer_id": {
             "type": "string",
@@ -127167,10 +127158,7 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "message"
-            ],
-            "x-stainless-const": true
+            "const": "message"
           },
           "role": {
             "type": "string",
@@ -127221,10 +127209,7 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "input_audio"
-            ],
-            "x-stainless-const": true
+            "const": "input_audio"
           },
           "format": {
             "$ref": "#/components/schemas/InputAudioFormat"
@@ -127243,10 +127228,7 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "content_part_buffer.create"
-            ],
-            "x-stainless-const": true
+            "const": "content_part_buffer.create"
           },
           "buffer_id": {
             "type": "string",
@@ -127279,10 +127261,7 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "content_part_buffer.append"
-            ],
-            "x-stainless-const": true
+            "const": "content_part_buffer.append"
           },
           "buffer_id": {
             "type": "string",
@@ -127318,10 +127297,7 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "content_part_buffer.delete"
-            ],
-            "x-stainless-const": true
+            "const": "content_part_buffer.delete"
           },
           "buffer_id": {
             "type": "string",
@@ -127465,10 +127441,7 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "content_part_buffer.created"
-            ],
-            "x-stainless-const": true
+            "const": "content_part_buffer.created"
           },
           "buffer_id": {
             "type": "string",
@@ -127502,10 +127475,7 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "content_part_buffer.appended"
-            ],
-            "x-stainless-const": true
+            "const": "content_part_buffer.appended"
           },
           "buffer_id": {
             "type": "string",
@@ -127535,10 +127505,7 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "content_part_buffer.deleted"
-            ],
-            "x-stainless-const": true
+            "const": "content_part_buffer.deleted"
           },
           "buffer_id": {
             "type": "string",
@@ -137572,10 +137539,7 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "message"
-            ],
-            "x-stainless-const": true
+            "const": "message"
           },
           "role": {
             "type": "string",
@@ -140414,10 +140378,7 @@
           "type": {
             "type": "string",
             "description": "The type of the message input. Always set to `message`.\n",
-            "enum": [
-              "message"
-            ],
-            "x-stainless-const": true
+            "const": "message"
           },
           "role": {
             "type": "string",
@@ -145743,10 +145704,7 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "message"
-            ],
-            "x-stainless-const": true
+            "const": "message"
           },
           "role": {
             "type": "string",
@@ -145808,10 +145766,7 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "content_part_buffer_reference"
-            ],
-            "x-stainless-const": true
+            "const": "content_part_buffer_reference"
           },
           "buffer_id": {
             "type": "string",
@@ -145860,10 +145815,7 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "content_part_buffer.deleted"
-            ],
-            "x-stainless-const": true
+            "const": "content_part_buffer.deleted"
           },
           "buffer_id": {
             "type": "string",
@@ -145888,10 +145840,7 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "content_part_buffer.appended"
-            ],
-            "x-stainless-const": true
+            "const": "content_part_buffer.appended"
           },
           "buffer_id": {
             "type": "string",
@@ -145921,10 +145870,7 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "content_part_buffer.created"
-            ],
-            "x-stainless-const": true
+            "const": "content_part_buffer.created"
           },
           "buffer_id": {
             "type": "string",
@@ -145958,10 +145904,7 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "input_audio"
-            ],
-            "x-stainless-const": true
+            "const": "input_audio"
           },
           "format": {
             "$ref": "#/components/schemas/BetaInputAudioFormat"
@@ -145980,10 +145923,7 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "content_part_buffer.delete"
-            ],
-            "x-stainless-const": true
+            "const": "content_part_buffer.delete"
           },
           "buffer_id": {
             "type": "string",
@@ -146012,10 +145952,7 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "content_part_buffer.append"
-            ],
-            "x-stainless-const": true
+            "const": "content_part_buffer.append"
           },
           "buffer_id": {
             "type": "string",
@@ -146051,10 +145988,7 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "content_part_buffer.create"
-            ],
-            "x-stainless-const": true
+            "const": "content_part_buffer.create"
           },
           "buffer_id": {
             "type": "string",
