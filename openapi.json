@@ -125461,11 +125461,8 @@
           },
           "type": {
             "default": "session.delegation.video.delta",
-            "x-stainless-const": true,
             "type": "string",
-            "enum": [
-              "session.delegation.video.delta"
-            ]
+            "const": "session.delegation.video.delta"
           },
           "delegation_id": {
             "description": "The client delegation ID.",
