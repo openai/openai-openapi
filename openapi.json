@@ -24164,19 +24164,13 @@
               "oneOf": [
                 {
                   "default": "asc",
-                  "x-stainless-const": true,
                   "type": "string",
-                  "enum": [
-                    "asc"
-                  ]
+                  "const": "asc"
                 },
                 {
                   "default": "desc",
-                  "x-stainless-const": true,
                   "type": "string",
-                  "enum": [
-                    "desc"
-                  ]
+                  "const": "desc"
                 }
               ]
             }
@@ -24430,19 +24424,13 @@
               "oneOf": [
                 {
                   "default": "asc",
-                  "x-stainless-const": true,
                   "type": "string",
-                  "enum": [
-                    "asc"
-                  ]
+                  "const": "asc"
                 },
                 {
                   "default": "desc",
-                  "x-stainless-const": true,
                   "type": "string",
-                  "enum": [
-                    "desc"
-                  ]
+                  "const": "desc"
                 }
               ]
             }
@@ -93679,11 +93667,8 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "aws"
-            ],
-            "default": "aws",
-            "x-stainless-const": true
+            "const": "aws",
+            "default": "aws"
           },
           "account_id": {
             "type": "string"
@@ -93715,11 +93700,8 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "azure"
-            ],
-            "default": "azure",
-            "x-stainless-const": true
+            "const": "azure",
+            "default": "azure"
           },
           "tenant_id": {
             "type": "string"
@@ -93755,11 +93737,8 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "gcp"
-            ],
-            "default": "gcp",
-            "x-stainless-const": true
+            "const": "gcp",
+            "default": "gcp"
           },
           "bucket": {
             "type": "string"
@@ -93795,11 +93774,8 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "oci"
-            ],
-            "default": "oci",
-            "x-stainless-const": true
+            "const": "oci",
+            "default": "oci"
           },
           "tenancy_ocid": {
             "type": "string"
@@ -94154,21 +94130,15 @@
           },
           "currency": {
             "type": "string",
-            "enum": [
-              "USD"
-            ],
+            "const": "USD",
             "description": "The currency for the threshold amount. Currently, only `USD` is supported.",
-            "default": "USD",
-            "x-stainless-const": true
+            "default": "USD"
           },
           "interval": {
             "type": "string",
-            "enum": [
-              "month"
-            ],
+            "const": "month",
             "description": "The time interval for evaluating spend against the threshold. Currently, only `month` is supported.",
-            "default": "month",
-            "x-stainless-const": true
+            "default": "month"
           },
           "enforcement": {
             "$ref": "#/components/schemas/ApiKeySpendLimitEnforcementBody",
@@ -94223,21 +94193,15 @@
           },
           "currency": {
             "type": "string",
-            "enum": [
-              "USD"
-            ],
+            "const": "USD",
             "description": "The currency for the threshold amount. Currently, only `USD` is supported.",
-            "default": "USD",
-            "x-stainless-const": true
+            "default": "USD"
           },
           "interval": {
             "type": "string",
-            "enum": [
-              "month"
-            ],
+            "const": "month",
             "description": "The time interval for evaluating spend against the threshold. Currently, only `month` is supported.",
-            "default": "month",
-            "x-stainless-const": true
+            "default": "month"
           }
         },
         "type": "object",
@@ -94304,21 +94268,15 @@
           },
           "currency": {
             "type": "string",
-            "enum": [
-              "USD"
-            ],
+            "const": "USD",
             "description": "The currency for the threshold amount. Currently, only `USD` is supported.",
-            "default": "USD",
-            "x-stainless-const": true
+            "default": "USD"
           },
           "interval": {
             "type": "string",
-            "enum": [
-              "month"
-            ],
+            "const": "month",
             "description": "The time interval for evaluating spend against the threshold. Currently, only `month` is supported.",
-            "default": "month",
-            "x-stainless-const": true
+            "default": "month"
           }
         },
         "type": "object",
@@ -97669,11 +97627,8 @@
         "properties": {
           "object": {
             "type": "string",
-            "enum": [
-              "organization.text_watermarking"
-            ],
-            "default": "organization.text_watermarking",
-            "x-stainless-const": true
+            "const": "organization.text_watermarking",
+            "default": "organization.text_watermarking"
           },
           "enabled_model_ids": {
             "items": {
@@ -97714,11 +97669,8 @@
         "properties": {
           "object": {
             "type": "string",
-            "enum": [
-              "project.text_watermarking"
-            ],
-            "default": "project.text_watermarking",
-            "x-stainless-const": true
+            "const": "project.text_watermarking",
+            "default": "project.text_watermarking"
           },
           "source": {
             "$ref": "#/components/schemas/ProjectTextWatermarkingSource"
@@ -97794,11 +97746,8 @@
         "properties": {
           "object": {
             "type": "string",
-            "enum": [
-              "organization"
-            ],
-            "default": "organization",
-            "x-stainless-const": true
+            "const": "organization",
+            "default": "organization"
           },
           "id": {
             "type": "string",
@@ -97897,21 +97846,15 @@
         "properties": {
           "object": {
             "type": "string",
-            "enum": [
-              "organization.service_tier_settings"
-            ],
-            "default": "organization.service_tier_settings",
-            "x-stainless-const": true
+            "const": "organization.service_tier_settings",
+            "default": "organization.service_tier_settings"
           },
           "enabled_tiers": {
             "oneOf": [
               {
                 "type": "string",
-                "enum": [
-                  "all"
-                ],
-                "default": "all",
-                "x-stainless-const": true
+                "const": "all",
+                "default": "all"
               },
               {
                 "items": {
@@ -97935,11 +97878,8 @@
             "oneOf": [
               {
                 "type": "string",
-                "enum": [
-                  "all"
-                ],
-                "default": "all",
-                "x-stainless-const": true
+                "const": "all",
+                "default": "all"
               },
               {
                 "items": {
@@ -97987,11 +97927,8 @@
         "properties": {
           "object": {
             "type": "string",
-            "enum": [
-              "organization.api_key_settings"
-            ],
-            "default": "organization.api_key_settings",
-            "x-stainless-const": true
+            "const": "organization.api_key_settings",
+            "default": "organization.api_key_settings"
           },
           "creation": {
             "anyOf": [
@@ -98063,11 +98000,8 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "discovery"
-            ],
-            "default": "discovery",
-            "x-stainless-const": true
+            "const": "discovery",
+            "default": "discovery"
           },
           "discovery_url": {
             "anyOf": [
@@ -98090,11 +98024,8 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "uploaded_jwks"
-            ],
-            "default": "uploaded_jwks",
-            "x-stainless-const": true
+            "const": "uploaded_jwks",
+            "default": "uploaded_jwks"
           },
           "jwks": {
             "additionalProperties": {},
@@ -98127,22 +98058,16 @@
         "properties": {
           "object": {
             "type": "string",
-            "enum": [
-              "organization.workload_identity_provider"
-            ],
-            "default": "organization.workload_identity_provider",
-            "x-stainless-const": true
+            "const": "organization.workload_identity_provider",
+            "default": "organization.workload_identity_provider"
           },
           "id": {
             "type": "string"
           },
           "type": {
             "type": "string",
-            "enum": [
-              "oidc"
-            ],
-            "default": "oidc",
-            "x-stainless-const": true
+            "const": "oidc",
+            "default": "oidc"
           },
           "name": {
             "type": "string"
@@ -98209,11 +98134,8 @@
         "properties": {
           "object": {
             "type": "string",
-            "enum": [
-              "list"
-            ],
-            "default": "list",
-            "x-stainless-const": true
+            "const": "list",
+            "default": "list"
           },
           "data": {
             "items": {
@@ -98258,11 +98180,8 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "discovery"
-            ],
-            "default": "discovery",
-            "x-stainless-const": true
+            "const": "discovery",
+            "default": "discovery"
           },
           "discovery_url": {
             "anyOf": [
@@ -98285,11 +98204,8 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "uploaded_jwks"
-            ],
-            "default": "uploaded_jwks",
-            "x-stainless-const": true
+            "const": "uploaded_jwks",
+            "default": "uploaded_jwks"
           },
           "jwks": {
             "additionalProperties": {},
@@ -98330,11 +98246,8 @@
           },
           "type": {
             "type": "string",
-            "enum": [
-              "oidc"
-            ],
-            "default": "oidc",
-            "x-stainless-const": true
+            "const": "oidc",
+            "default": "oidc"
           },
           "issuer": {
             "type": "string",
@@ -98428,11 +98341,8 @@
         "properties": {
           "object": {
             "type": "string",
-            "enum": [
-              "organization.workload_identity_provider.deleted"
-            ],
-            "default": "organization.workload_identity_provider.deleted",
-            "x-stainless-const": true
+            "const": "organization.workload_identity_provider.deleted",
+            "default": "organization.workload_identity_provider.deleted"
           },
           "id": {
             "type": "string"
@@ -98452,11 +98362,8 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "service_account_default"
-            ],
-            "default": "service_account_default",
-            "x-stainless-const": true
+            "const": "service_account_default",
+            "default": "service_account_default"
           }
         },
         "type": "object",
@@ -98468,11 +98375,8 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "restricted"
-            ],
-            "default": "restricted",
-            "x-stainless-const": true
+            "const": "restricted",
+            "default": "restricted"
           },
           "scopes": {
             "items": {
@@ -98491,11 +98395,8 @@
         "properties": {
           "object": {
             "type": "string",
-            "enum": [
-              "organization.workload_identity_federation_rule"
-            ],
-            "default": "organization.workload_identity_federation_rule",
-            "x-stainless-const": true
+            "const": "organization.workload_identity_federation_rule",
+            "default": "organization.workload_identity_federation_rule"
           },
           "id": {
             "type": "string"
@@ -98593,11 +98494,8 @@
         "properties": {
           "object": {
             "type": "string",
-            "enum": [
-              "list"
-            ],
-            "default": "list",
-            "x-stainless-const": true
+            "const": "list",
+            "default": "list"
           },
           "data": {
             "items": {
@@ -98642,11 +98540,8 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "service_account_default"
-            ],
-            "default": "service_account_default",
-            "x-stainless-const": true
+            "const": "service_account_default",
+            "default": "service_account_default"
           }
         },
         "type": "object",
@@ -98658,11 +98553,8 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "restricted"
-            ],
-            "default": "restricted",
-            "x-stainless-const": true
+            "const": "restricted",
+            "default": "restricted"
           },
           "scopes": {
             "items": {
@@ -98806,11 +98698,8 @@
         "properties": {
           "object": {
             "type": "string",
-            "enum": [
-              "organization.workload_identity_federation_rule.deleted"
-            ],
-            "default": "organization.workload_identity_federation_rule.deleted",
-            "x-stainless-const": true
+            "const": "organization.workload_identity_federation_rule.deleted",
+            "default": "organization.workload_identity_federation_rule.deleted"
           },
           "id": {
             "type": "string"
@@ -98868,11 +98757,8 @@
           },
           "object": {
             "type": "string",
-            "enum": [
-              "organization.usage.decisions.result"
-            ],
-            "default": "organization.usage.decisions.result",
-            "x-stainless-const": true
+            "const": "organization.usage.decisions.result",
+            "default": "organization.usage.decisions.result"
           },
           "input_tokens": {
             "type": "integer",
@@ -99120,11 +99006,8 @@
         "properties": {
           "object": {
             "type": "string",
-            "enum": [
-              "bucket"
-            ],
-            "default": "bucket",
-            "x-stainless-const": true
+            "const": "bucket",
+            "default": "bucket"
           },
           "start_time": {
             "type": "integer"
@@ -99151,11 +99034,8 @@
         "properties": {
           "object": {
             "type": "string",
-            "enum": [
-              "page"
-            ],
-            "default": "page",
-            "x-stainless-const": true
+            "const": "page",
+            "default": "page"
           },
           "has_more": {
             "type": "boolean"
@@ -99264,11 +99144,8 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "custom_endpoint"
-            ],
-            "default": "custom_endpoint",
-            "x-stainless-const": true
+            "const": "custom_endpoint",
+            "default": "custom_endpoint"
           },
           "endpoint_url": {
             "type": "string"
@@ -99297,11 +99174,8 @@
         "properties": {
           "object": {
             "type": "string",
-            "enum": [
-              "organization.external_storage"
-            ],
-            "default": "organization.external_storage",
-            "x-stainless-const": true
+            "const": "organization.external_storage",
+            "default": "organization.external_storage"
           },
           "id": {
             "type": "string"
@@ -99357,11 +99231,8 @@
         "properties": {
           "object": {
             "type": "string",
-            "enum": [
-              "list"
-            ],
-            "default": "list",
-            "x-stainless-const": true
+            "const": "list",
+            "default": "list"
           },
           "data": {
             "items": {
@@ -99406,11 +99277,8 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "aws"
-            ],
-            "default": "aws",
-            "x-stainless-const": true
+            "const": "aws",
+            "default": "aws"
           },
           "bucket": {
             "type": "string"
@@ -99430,11 +99298,8 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "azure"
-            ],
-            "default": "azure",
-            "x-stainless-const": true
+            "const": "azure",
+            "default": "azure"
           },
           "tenant_id": {
             "type": "string"
@@ -99466,11 +99331,8 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "gcp"
-            ],
-            "default": "gcp",
-            "x-stainless-const": true
+            "const": "gcp",
+            "default": "gcp"
           },
           "bucket": {
             "type": "string"
@@ -99498,11 +99360,8 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "oci"
-            ],
-            "default": "oci",
-            "x-stainless-const": true
+            "const": "oci",
+            "default": "oci"
           },
           "tenancy_ocid": {
             "type": "string"
@@ -99526,11 +99385,8 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "custom_endpoint"
-            ],
-            "default": "custom_endpoint",
-            "x-stainless-const": true
+            "const": "custom_endpoint",
+            "default": "custom_endpoint"
           },
           "endpoint_url": {
             "type": "string",
@@ -99587,11 +99443,8 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "custom_endpoint"
-            ],
-            "default": "custom_endpoint",
-            "x-stainless-const": true
+            "const": "custom_endpoint",
+            "default": "custom_endpoint"
           },
           "endpoint_url": {
             "type": "string"
@@ -99617,11 +99470,8 @@
         "properties": {
           "object": {
             "type": "string",
-            "enum": [
-              "organization.external_storage"
-            ],
-            "default": "organization.external_storage",
-            "x-stainless-const": true
+            "const": "organization.external_storage",
+            "default": "organization.external_storage"
           },
           "id": {
             "type": "string"
@@ -99677,11 +99527,8 @@
         "properties": {
           "object": {
             "type": "string",
-            "enum": [
-              "organization.external_storage.deleted"
-            ],
-            "default": "organization.external_storage.deleted",
-            "x-stainless-const": true
+            "const": "organization.external_storage.deleted",
+            "default": "organization.external_storage.deleted"
           },
           "id": {
             "type": "string"
@@ -99754,11 +99601,8 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "email"
-            ],
-            "default": "email",
-            "x-stainless-const": true
+            "const": "email",
+            "default": "email"
           },
           "recipients": {
             "items": {
@@ -99787,12 +99631,9 @@
         "properties": {
           "object": {
             "type": "string",
-            "enum": [
-              "organization.spend_limit"
-            ],
+            "const": "organization.spend_limit",
             "description": "The object type, which is always `organization.spend_limit`.",
-            "default": "organization.spend_limit",
-            "x-stainless-const": true
+            "default": "organization.spend_limit"
           },
           "threshold_amount": {
             "type": "integer",
@@ -99830,11 +99671,8 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "email"
-            ],
-            "default": "email",
-            "x-stainless-const": true
+            "const": "email",
+            "default": "email"
           },
           "recipients": {
             "items": {
@@ -99906,12 +99744,9 @@
         "properties": {
           "object": {
             "type": "string",
-            "enum": [
-              "organization.spend_limit.deleted"
-            ],
+            "const": "organization.spend_limit.deleted",
             "description": "The object type, which is always `organization.spend_limit.deleted`.",
-            "default": "organization.spend_limit.deleted",
-            "x-stainless-const": true
+            "default": "organization.spend_limit.deleted"
           },
           "deleted": {
             "type": "boolean",
@@ -99929,12 +99764,9 @@
         "properties": {
           "object": {
             "type": "string",
-            "enum": [
-              "project.spend_limit"
-            ],
+            "const": "project.spend_limit",
             "description": "The object type, which is always `project.spend_limit`.",
-            "default": "project.spend_limit",
-            "x-stainless-const": true
+            "default": "project.spend_limit"
           },
           "threshold_amount": {
             "type": "integer",
@@ -100013,12 +99845,9 @@
         "properties": {
           "object": {
             "type": "string",
-            "enum": [
-              "project.spend_limit.deleted"
-            ],
+            "const": "project.spend_limit.deleted",
             "description": "The object type, which is always `project.spend_limit.deleted`.",
-            "default": "project.spend_limit.deleted",
-            "x-stainless-const": true
+            "default": "project.spend_limit.deleted"
           },
           "deleted": {
             "type": "boolean",
@@ -100036,11 +99865,8 @@
         "properties": {
           "object": {
             "type": "string",
-            "enum": [
-              "organization.api_key_expiry_policy"
-            ],
-            "default": "organization.api_key_expiry_policy",
-            "x-stainless-const": true
+            "const": "organization.api_key_expiry_policy",
+            "default": "organization.api_key_expiry_policy"
           },
           "max_expiry_seconds": {
             "anyOf": [
@@ -100090,11 +99916,8 @@
         "properties": {
           "object": {
             "type": "string",
-            "enum": [
-              "project.api_key_expiry_policy"
-            ],
-            "default": "project.api_key_expiry_policy",
-            "x-stainless-const": true
+            "const": "project.api_key_expiry_policy",
+            "default": "project.api_key_expiry_policy"
           },
           "max_expiry_seconds": {
             "anyOf": [
@@ -100139,11 +99962,8 @@
         "properties": {
           "object": {
             "type": "string",
-            "enum": [
-              "project.service_tier_settings"
-            ],
-            "default": "project.service_tier_settings",
-            "x-stainless-const": true
+            "const": "project.service_tier_settings",
+            "default": "project.service_tier_settings"
           },
           "default": {
             "$ref": "#/components/schemas/ProjectDefaultServiceTier",
@@ -100153,11 +99973,8 @@
             "oneOf": [
               {
                 "type": "string",
-                "enum": [
-                  "all"
-                ],
-                "default": "all",
-                "x-stainless-const": true
+                "const": "all",
+                "default": "all"
               },
               {
                 "items": {
@@ -100198,11 +100015,8 @@
             "oneOf": [
               {
                 "type": "string",
-                "enum": [
-                  "all"
-                ],
-                "default": "all",
-                "x-stainless-const": true
+                "const": "all",
+                "default": "all"
               },
               {
                 "items": {
@@ -100275,12 +100089,9 @@
           },
           "object": {
             "type": "string",
-            "enum": [
-              "organization.project.service_account.api_key"
-            ],
+            "const": "organization.project.service_account.api_key",
             "description": "The object type, which is always `organization.project.service_account.api_key`",
-            "default": "organization.project.service_account.api_key",
-            "x-stainless-const": true
+            "default": "organization.project.service_account.api_key"
           },
           "value": {
             "type": "string",
@@ -100403,11 +100214,8 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "error_rate"
-            ],
-            "default": "error_rate",
-            "x-stainless-const": true
+            "const": "error_rate",
+            "default": "error_rate"
           },
           "value": {
             "type": "number"
@@ -100437,11 +100245,8 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "prompt_cache_hit_rate"
-            ],
-            "default": "prompt_cache_hit_rate",
-            "x-stainless-const": true
+            "const": "prompt_cache_hit_rate",
+            "default": "prompt_cache_hit_rate"
           },
           "value": {
             "type": "number"
@@ -100476,11 +100281,8 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "rate_limit_utilization"
-            ],
-            "default": "rate_limit_utilization",
-            "x-stainless-const": true
+            "const": "rate_limit_utilization",
+            "default": "rate_limit_utilization"
           },
           "value": {
             "type": "number",
@@ -100521,11 +100323,8 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "service_tier_fallback_rate"
-            ],
-            "default": "service_tier_fallback_rate",
-            "x-stainless-const": true
+            "const": "service_tier_fallback_rate",
+            "default": "service_tier_fallback_rate"
           },
           "value": {
             "type": "number",
@@ -100646,11 +100445,8 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "error_rate"
-            ],
-            "default": "error_rate",
-            "x-stainless-const": true
+            "const": "error_rate",
+            "default": "error_rate"
           },
           "threshold": {
             "type": "number"
@@ -100688,11 +100484,8 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "prompt_cache_hit_rate"
-            ],
-            "default": "prompt_cache_hit_rate",
-            "x-stainless-const": true
+            "const": "prompt_cache_hit_rate",
+            "default": "prompt_cache_hit_rate"
           },
           "threshold": {
             "type": "number"
@@ -100715,11 +100508,8 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "rate_limit_utilization"
-            ],
-            "default": "rate_limit_utilization",
-            "x-stainless-const": true
+            "const": "rate_limit_utilization",
+            "default": "rate_limit_utilization"
           },
           "threshold": {
             "type": "number"
@@ -100749,11 +100539,8 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "service_tier_fallback_rate"
-            ],
-            "default": "service_tier_fallback_rate",
-            "x-stainless-const": true
+            "const": "service_tier_fallback_rate",
+            "default": "service_tier_fallback_rate"
           },
           "threshold": {
             "type": "number"
@@ -100872,11 +100659,8 @@
           },
           "object": {
             "type": "string",
-            "enum": [
-              "health.alert_rule"
-            ],
-            "default": "health.alert_rule",
-            "x-stainless-const": true
+            "const": "health.alert_rule",
+            "default": "health.alert_rule"
           },
           "organization_id": {
             "type": "string"
@@ -100941,11 +100725,8 @@
         "properties": {
           "object": {
             "type": "string",
-            "enum": [
-              "page"
-            ],
-            "default": "page",
-            "x-stainless-const": true
+            "const": "page",
+            "default": "page"
           },
           "data": {
             "items": {
@@ -100979,11 +100760,8 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "error_rate"
-            ],
-            "default": "error_rate",
-            "x-stainless-const": true
+            "const": "error_rate",
+            "default": "error_rate"
           },
           "threshold": {
             "type": "number",
@@ -101028,11 +100806,8 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "prompt_cache_hit_rate"
-            ],
-            "default": "prompt_cache_hit_rate",
-            "x-stainless-const": true
+            "const": "prompt_cache_hit_rate",
+            "default": "prompt_cache_hit_rate"
           },
           "threshold": {
             "type": "number",
@@ -101050,11 +100825,8 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "rate_limit_utilization"
-            ],
-            "default": "rate_limit_utilization",
-            "x-stainless-const": true
+            "const": "rate_limit_utilization",
+            "default": "rate_limit_utilization"
           },
           "metric": {
             "$ref": "#/components/schemas/RateLimitMetric1"
@@ -101094,11 +100866,8 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "service_tier_fallback_rate"
-            ],
-            "default": "service_tier_fallback_rate",
-            "x-stainless-const": true
+            "const": "service_tier_fallback_rate",
+            "default": "service_tier_fallback_rate"
           },
           "threshold": {
             "type": "number",
@@ -101390,11 +101159,8 @@
           },
           "object": {
             "type": "string",
-            "enum": [
-              "health.alert_rule.deleted"
-            ],
-            "default": "health.alert_rule.deleted",
-            "x-stainless-const": true
+            "const": "health.alert_rule.deleted",
+            "default": "health.alert_rule.deleted"
           },
           "deleted": {
             "type": "boolean"

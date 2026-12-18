@@ -29632,15 +29632,11 @@ paths:
           schema:
             oneOf:
               - default: asc
-                x-stainless-const: true
                 type: string
-                enum:
-                  - asc
+                const: asc
               - default: desc
-                x-stainless-const: true
                 type: string
-                enum:
-                  - desc
+                const: desc
         - name: after
           in: query
           required: false
@@ -29899,15 +29895,11 @@ paths:
           schema:
             oneOf:
               - default: asc
-                x-stainless-const: true
                 type: string
-                enum:
-                  - asc
+                const: asc
               - default: desc
-                x-stainless-const: true
                 type: string
-                enum:
-                  - desc
+                const: desc
         - name: after
           in: query
           required: false
@@ -93761,10 +93753,8 @@ components:
       properties:
         type:
           type: string
-          enum:
-            - aws
+          const: aws
           default: aws
-          x-stainless-const: true
         account_id:
           type: string
         region:
@@ -93787,10 +93777,8 @@ components:
       properties:
         type:
           type: string
-          enum:
-            - azure
+          const: azure
           default: azure
-          x-stainless-const: true
         tenant_id:
           type: string
         subscription_id:
@@ -93816,10 +93804,8 @@ components:
       properties:
         type:
           type: string
-          enum:
-            - gcp
+          const: gcp
           default: gcp
-          x-stainless-const: true
         bucket:
           type: string
         workload_identity_project_number:
@@ -93845,10 +93831,8 @@ components:
       properties:
         type:
           type: string
-          enum:
-            - oci
+          const: oci
           default: oci
-          x-stainless-const: true
         tenancy_ocid:
           type: string
         region:
@@ -94084,20 +94068,16 @@ components:
           description: The monthly hard spend limit amount, in USD cents.
         currency:
           type: string
-          enum:
-            - USD
+          const: USD
           description: The currency for the threshold amount. Currently, only `USD` is
             supported.
           default: USD
-          x-stainless-const: true
         interval:
           type: string
-          enum:
-            - month
+          const: month
           description: The time interval for evaluating spend against the threshold.
             Currently, only `month` is supported.
           default: month
-          x-stainless-const: true
         enforcement:
           $ref: "#/components/schemas/ApiKeySpendLimitEnforcementBody"
           description: The current enforcement state of the hard spend limit.
@@ -94134,20 +94114,16 @@ components:
           description: The monthly hard spend limit amount, in USD cents.
         currency:
           type: string
-          enum:
-            - USD
+          const: USD
           description: The currency for the threshold amount. Currently, only `USD` is
             supported.
           default: USD
-          x-stainless-const: true
         interval:
           type: string
-          enum:
-            - month
+          const: month
           description: The time interval for evaluating spend against the threshold.
             Currently, only `month` is supported.
           default: month
-          x-stainless-const: true
       type: object
       required:
         - threshold_amount
@@ -94197,20 +94173,16 @@ components:
           description: The monthly hard spend limit amount, in USD cents.
         currency:
           type: string
-          enum:
-            - USD
+          const: USD
           description: The currency for the threshold amount. Currently, only `USD` is
             supported.
           default: USD
-          x-stainless-const: true
         interval:
           type: string
-          enum:
-            - month
+          const: month
           description: The time interval for evaluating spend against the threshold.
             Currently, only `month` is supported.
           default: month
-          x-stainless-const: true
       type: object
       required:
         - threshold_amount
@@ -96568,10 +96540,8 @@ components:
       properties:
         object:
           type: string
-          enum:
-            - organization.text_watermarking
+          const: organization.text_watermarking
           default: organization.text_watermarking
-          x-stainless-const: true
         enabled_model_ids:
           items:
             type: string
@@ -96602,10 +96572,8 @@ components:
       properties:
         object:
           type: string
-          enum:
-            - project.text_watermarking
+          const: project.text_watermarking
           default: project.text_watermarking
-          x-stainless-const: true
         source:
           $ref: "#/components/schemas/ProjectTextWatermarkingSource"
         enabled_model_ids:
@@ -96658,10 +96626,8 @@ components:
       properties:
         object:
           type: string
-          enum:
-            - organization
+          const: organization
           default: organization
-          x-stainless-const: true
         id:
           type: string
           description: The public organization ID.
@@ -96723,17 +96689,13 @@ components:
       properties:
         object:
           type: string
-          enum:
-            - organization.service_tier_settings
+          const: organization.service_tier_settings
           default: organization.service_tier_settings
-          x-stainless-const: true
         enabled_tiers:
           oneOf:
             - type: string
-              enum:
-                - all
+              const: all
               default: all
-              x-stainless-const: true
             - items:
                 $ref: "#/components/schemas/ProjectOptionalServiceTier"
               type: array
@@ -96749,10 +96711,8 @@ components:
         enabled_tiers:
           oneOf:
             - type: string
-              enum:
-                - all
+              const: all
               default: all
-              x-stainless-const: true
             - items:
                 $ref: "#/components/schemas/ProjectOptionalServiceTier"
               type: array
@@ -96784,10 +96744,8 @@ components:
       properties:
         object:
           type: string
-          enum:
-            - organization.api_key_settings
+          const: organization.api_key_settings
           default: organization.api_key_settings
-          x-stainless-const: true
         creation:
           anyOf:
             - $ref: "#/components/schemas/ApiKeyCreationSettings"
@@ -96830,10 +96788,8 @@ components:
       properties:
         type:
           type: string
-          enum:
-            - discovery
+          const: discovery
           default: discovery
-          x-stainless-const: true
         discovery_url:
           anyOf:
             - type: string
@@ -96846,10 +96802,8 @@ components:
       properties:
         type:
           type: string
-          enum:
-            - uploaded_jwks
+          const: uploaded_jwks
           default: uploaded_jwks
-          x-stainless-const: true
         jwks:
           additionalProperties: {}
           type: object
@@ -96872,18 +96826,14 @@ components:
       properties:
         object:
           type: string
-          enum:
-            - organization.workload_identity_provider
+          const: organization.workload_identity_provider
           default: organization.workload_identity_provider
-          x-stainless-const: true
         id:
           type: string
         type:
           type: string
-          enum:
-            - oidc
+          const: oidc
           default: oidc
-          x-stainless-const: true
         name:
           type: string
         issuer:
@@ -96926,10 +96876,8 @@ components:
       properties:
         object:
           type: string
-          enum:
-            - list
+          const: list
           default: list
-          x-stainless-const: true
         data:
           items:
             $ref: "#/components/schemas/PlatformProvider"
@@ -96955,10 +96903,8 @@ components:
       properties:
         type:
           type: string
-          enum:
-            - discovery
+          const: discovery
           default: discovery
-          x-stainless-const: true
         discovery_url:
           anyOf:
             - type: string
@@ -96971,10 +96917,8 @@ components:
       properties:
         type:
           type: string
-          enum:
-            - uploaded_jwks
+          const: uploaded_jwks
           default: uploaded_jwks
-          x-stainless-const: true
         jwks:
           additionalProperties: {}
           type: object
@@ -97004,10 +96948,8 @@ components:
           minLength: 1
         type:
           type: string
-          enum:
-            - oidc
+          const: oidc
           default: oidc
-          x-stainless-const: true
         issuer:
           type: string
           minLength: 1
@@ -97065,10 +97007,8 @@ components:
       properties:
         object:
           type: string
-          enum:
-            - organization.workload_identity_provider.deleted
+          const: organization.workload_identity_provider.deleted
           default: organization.workload_identity_provider.deleted
-          x-stainless-const: true
         id:
           type: string
         deleted:
@@ -97082,10 +97022,8 @@ components:
       properties:
         type:
           type: string
-          enum:
-            - service_account_default
+          const: service_account_default
           default: service_account_default
-          x-stainless-const: true
       type: object
       required:
         - type
@@ -97093,10 +97031,8 @@ components:
       properties:
         type:
           type: string
-          enum:
-            - restricted
+          const: restricted
           default: restricted
-          x-stainless-const: true
         scopes:
           items:
             type: string
@@ -97109,10 +97045,8 @@ components:
       properties:
         object:
           type: string
-          enum:
-            - organization.workload_identity_federation_rule
+          const: organization.workload_identity_federation_rule
           default: organization.workload_identity_federation_rule
-          x-stainless-const: true
         id:
           type: string
         workload_identity_provider_id:
@@ -97167,10 +97101,8 @@ components:
       properties:
         object:
           type: string
-          enum:
-            - list
+          const: list
           default: list
-          x-stainless-const: true
         data:
           items:
             $ref: "#/components/schemas/PlatformFederationRule"
@@ -97196,10 +97128,8 @@ components:
       properties:
         type:
           type: string
-          enum:
-            - service_account_default
+          const: service_account_default
           default: service_account_default
-          x-stainless-const: true
       type: object
       required:
         - type
@@ -97207,10 +97137,8 @@ components:
       properties:
         type:
           type: string
-          enum:
-            - restricted
+          const: restricted
           default: restricted
-          x-stainless-const: true
         scopes:
           items:
             type: string
@@ -97285,10 +97213,8 @@ components:
       properties:
         object:
           type: string
-          enum:
-            - organization.workload_identity_federation_rule.deleted
+          const: organization.workload_identity_federation_rule.deleted
           default: organization.workload_identity_federation_rule.deleted
-          x-stainless-const: true
         id:
           type: string
         deleted:
@@ -97332,10 +97258,8 @@ components:
             - type: "null"
         object:
           type: string
-          enum:
-            - organization.usage.decisions.result
+          const: organization.usage.decisions.result
           default: organization.usage.decisions.result
-          x-stainless-const: true
         input_tokens:
           type: integer
           description: The aggregated number of input tokens used, including cached and
@@ -97473,10 +97397,8 @@ components:
       properties:
         object:
           type: string
-          enum:
-            - bucket
+          const: bucket
           default: bucket
-          x-stainless-const: true
         start_time:
           type: integer
         end_time:
@@ -97495,10 +97417,8 @@ components:
       properties:
         object:
           type: string
-          enum:
-            - page
+          const: page
           default: page
-          x-stainless-const: true
         has_more:
           type: boolean
         next_page:
@@ -97562,10 +97482,8 @@ components:
       properties:
         type:
           type: string
-          enum:
-            - custom_endpoint
+          const: custom_endpoint
           default: custom_endpoint
-          x-stainless-const: true
         endpoint_url:
           type: string
         signing_secret_hint:
@@ -97586,10 +97504,8 @@ components:
       properties:
         object:
           type: string
-          enum:
-            - organization.external_storage
+          const: organization.external_storage
           default: organization.external_storage
-          x-stainless-const: true
         id:
           type: string
         project_id:
@@ -97623,10 +97539,8 @@ components:
       properties:
         object:
           type: string
-          enum:
-            - list
+          const: list
           default: list
-          x-stainless-const: true
         data:
           items:
             $ref: "#/components/schemas/ExternalStorageResponse"
@@ -97652,10 +97566,8 @@ components:
       properties:
         type:
           type: string
-          enum:
-            - aws
+          const: aws
           default: aws
-          x-stainless-const: true
         bucket:
           type: string
         role_arn:
@@ -97669,10 +97581,8 @@ components:
       properties:
         type:
           type: string
-          enum:
-            - azure
+          const: azure
           default: azure
-          x-stainless-const: true
         tenant_id:
           type: string
         subscription_id:
@@ -97695,10 +97605,8 @@ components:
       properties:
         type:
           type: string
-          enum:
-            - gcp
+          const: gcp
           default: gcp
-          x-stainless-const: true
         bucket:
           type: string
         workload_identity_project_number:
@@ -97718,10 +97626,8 @@ components:
       properties:
         type:
           type: string
-          enum:
-            - oci
+          const: oci
           default: oci
-          x-stainless-const: true
         tenancy_ocid:
           type: string
         region:
@@ -97738,10 +97644,8 @@ components:
       properties:
         type:
           type: string
-          enum:
-            - custom_endpoint
+          const: custom_endpoint
           default: custom_endpoint
-          x-stainless-const: true
         endpoint_url:
           type: string
           maxLength: 2048
@@ -97778,10 +97682,8 @@ components:
       properties:
         type:
           type: string
-          enum:
-            - custom_endpoint
+          const: custom_endpoint
           default: custom_endpoint
-          x-stainless-const: true
         endpoint_url:
           type: string
         signing_secret_hint:
@@ -97800,10 +97702,8 @@ components:
       properties:
         object:
           type: string
-          enum:
-            - organization.external_storage
+          const: organization.external_storage
           default: organization.external_storage
-          x-stainless-const: true
         id:
           type: string
         project_id:
@@ -97837,10 +97737,8 @@ components:
       properties:
         object:
           type: string
-          enum:
-            - organization.external_storage.deleted
+          const: organization.external_storage.deleted
           default: organization.external_storage.deleted
-          x-stainless-const: true
         id:
           type: string
         deleted:
@@ -97882,10 +97780,8 @@ components:
       properties:
         type:
           type: string
-          enum:
-            - email
+          const: email
           default: email
-          x-stainless-const: true
         recipients:
           items:
             type: string
@@ -97902,11 +97798,9 @@ components:
       properties:
         object:
           type: string
-          enum:
-            - organization.spend_limit
+          const: organization.spend_limit
           description: The object type, which is always `organization.spend_limit`.
           default: organization.spend_limit
-          x-stainless-const: true
         threshold_amount:
           type: integer
           description: The hard spend limit amount, in cents.
@@ -97937,10 +97831,8 @@ components:
       properties:
         type:
           type: string
-          enum:
-            - email
+          const: email
           default: email
-          x-stainless-const: true
         recipients:
           items:
             type: string
@@ -97994,11 +97886,9 @@ components:
       properties:
         object:
           type: string
-          enum:
-            - organization.spend_limit.deleted
+          const: organization.spend_limit.deleted
           description: The object type, which is always `organization.spend_limit.deleted`.
           default: organization.spend_limit.deleted
-          x-stainless-const: true
         deleted:
           type: boolean
           description: Whether the hard spend limit was deleted.
@@ -98012,11 +97902,9 @@ components:
       properties:
         object:
           type: string
-          enum:
-            - project.spend_limit
+          const: project.spend_limit
           description: The object type, which is always `project.spend_limit`.
           default: project.spend_limit
-          x-stainless-const: true
         threshold_amount:
           type: integer
           description: The hard spend limit amount, in cents.
@@ -98078,11 +97966,9 @@ components:
       properties:
         object:
           type: string
-          enum:
-            - project.spend_limit.deleted
+          const: project.spend_limit.deleted
           description: The object type, which is always `project.spend_limit.deleted`.
           default: project.spend_limit.deleted
-          x-stainless-const: true
         deleted:
           type: boolean
           description: Whether the hard spend limit was deleted.
@@ -98095,10 +97981,8 @@ components:
       properties:
         object:
           type: string
-          enum:
-            - organization.api_key_expiry_policy
+          const: organization.api_key_expiry_policy
           default: organization.api_key_expiry_policy
-          x-stainless-const: true
         max_expiry_seconds:
           anyOf:
             - type: integer
@@ -98137,10 +98021,8 @@ components:
       properties:
         object:
           type: string
-          enum:
-            - project.api_key_expiry_policy
+          const: project.api_key_expiry_policy
           default: project.api_key_expiry_policy
-          x-stainless-const: true
         max_expiry_seconds:
           anyOf:
             - type: integer
@@ -98170,20 +98052,16 @@ components:
       properties:
         object:
           type: string
-          enum:
-            - project.service_tier_settings
+          const: project.service_tier_settings
           default: project.service_tier_settings
-          x-stainless-const: true
         default:
           $ref: "#/components/schemas/ProjectDefaultServiceTier"
           description: Default tier for requests that omit service_tier or use auto.
         enabled_tiers:
           oneOf:
             - type: string
-              enum:
-                - all
+              const: all
               default: all
-              x-stainless-const: true
             - items:
                 $ref: "#/components/schemas/ProjectOptionalServiceTier"
               type: array
@@ -98208,10 +98086,8 @@ components:
         enabled_tiers:
           oneOf:
             - type: string
-              enum:
-                - all
+              const: all
               default: all
-              x-stainless-const: true
             - items:
                 $ref: "#/components/schemas/ProjectOptionalServiceTier"
               type: array
@@ -98256,12 +98132,10 @@ components:
             - type: "null"
         object:
           type: string
-          enum:
-            - organization.project.service_account.api_key
+          const: organization.project.service_account.api_key
           description: The object type, which is always
             `organization.project.service_account.api_key`
           default: organization.project.service_account.api_key
-          x-stainless-const: true
         value:
           type: string
           description: The unredacted API key value.
@@ -98340,10 +98214,8 @@ components:
       properties:
         type:
           type: string
-          enum:
-            - error_rate
+          const: error_rate
           default: error_rate
-          x-stainless-const: true
         value:
           type: number
         threshold:
@@ -98366,10 +98238,8 @@ components:
       properties:
         type:
           type: string
-          enum:
-            - prompt_cache_hit_rate
+          const: prompt_cache_hit_rate
           default: prompt_cache_hit_rate
-          x-stainless-const: true
         value:
           type: number
         threshold:
@@ -98394,10 +98264,8 @@ components:
       properties:
         type:
           type: string
-          enum:
-            - rate_limit_utilization
+          const: rate_limit_utilization
           default: rate_limit_utilization
-          x-stainless-const: true
         value:
           type: number
           description: Peak utilization of the enforced bucket in the evaluated minute.
@@ -98427,10 +98295,8 @@ components:
       properties:
         type:
           type: string
-          enum:
-            - service_tier_fallback_rate
+          const: service_tier_fallback_rate
           default: service_tier_fallback_rate
-          x-stainless-const: true
         value:
           type: number
           description: Fallback count divided by eligible attempt count.
@@ -98514,10 +98380,8 @@ components:
       properties:
         type:
           type: string
-          enum:
-            - error_rate
+          const: error_rate
           default: error_rate
-          x-stainless-const: true
         threshold:
           type: number
         window_seconds:
@@ -98541,10 +98405,8 @@ components:
       properties:
         type:
           type: string
-          enum:
-            - prompt_cache_hit_rate
+          const: prompt_cache_hit_rate
           default: prompt_cache_hit_rate
-          x-stainless-const: true
         threshold:
           type: number
       type: object
@@ -98560,10 +98422,8 @@ components:
       properties:
         type:
           type: string
-          enum:
-            - rate_limit_utilization
+          const: rate_limit_utilization
           default: rate_limit_utilization
-          x-stainless-const: true
         threshold:
           type: number
         metric:
@@ -98584,10 +98444,8 @@ components:
       properties:
         type:
           type: string
-          enum:
-            - service_tier_fallback_rate
+          const: service_tier_fallback_rate
           default: service_tier_fallback_rate
-          x-stainless-const: true
         threshold:
           type: number
         source_tier:
@@ -98669,10 +98527,8 @@ components:
           type: string
         object:
           type: string
-          enum:
-            - health.alert_rule
+          const: health.alert_rule
           default: health.alert_rule
-          x-stainless-const: true
         organization_id:
           type: string
         name:
@@ -98714,10 +98570,8 @@ components:
       properties:
         object:
           type: string
-          enum:
-            - page
+          const: page
           default: page
-          x-stainless-const: true
         data:
           items:
             $ref: "#/components/schemas/HealthAlertRuleResource"
@@ -98738,10 +98592,8 @@ components:
       properties:
         type:
           type: string
-          enum:
-            - error_rate
+          const: error_rate
           default: error_rate
-          x-stainless-const: true
         threshold:
           type: number
           maximum: 1
@@ -98773,10 +98625,8 @@ components:
       properties:
         type:
           type: string
-          enum:
-            - prompt_cache_hit_rate
+          const: prompt_cache_hit_rate
           default: prompt_cache_hit_rate
-          x-stainless-const: true
         threshold:
           type: number
           maximum: 1
@@ -98789,10 +98639,8 @@ components:
       properties:
         type:
           type: string
-          enum:
-            - rate_limit_utilization
+          const: rate_limit_utilization
           default: rate_limit_utilization
-          x-stainless-const: true
         metric:
           $ref: "#/components/schemas/RateLimitMetric1"
         threshold:
@@ -98815,10 +98663,8 @@ components:
       properties:
         type:
           type: string
-          enum:
-            - service_tier_fallback_rate
+          const: service_tier_fallback_rate
           default: service_tier_fallback_rate
-          x-stainless-const: true
         threshold:
           type: number
           maximum: 1
@@ -98998,10 +98844,8 @@ components:
           type: string
         object:
           type: string
-          enum:
-            - health.alert_rule.deleted
+          const: health.alert_rule.deleted
           default: health.alert_rule.deleted
-          x-stainless-const: true
         deleted:
           type: boolean
       type: object
