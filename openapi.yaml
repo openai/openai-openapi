@@ -91924,6 +91924,7 @@ components:
                     - vesper
                     - willow
                     - yaz
+                    - yomna
             - $ref: "#/components/schemas/LiveCustomVoiceParam"
       required: []
     LiveClientDelegationParam:
