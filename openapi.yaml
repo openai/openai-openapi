@@ -10654,8 +10654,42 @@ paths:
       tags:
         - Models
       summary: List models
-      description: Lists the currently available models, and provides basic
-        information about each one such as the owner and availability.
+      description: |
+        Lists the models available to your organization.
+
+        When pagination is enabled, the response includes `first_id`, `last_id`,
+        and `has_more`. When pagination is disabled, the full list is returned
+        with only `object` and `data`, and valid paging parameters are ignored.
+      parameters:
+        - name: limit
+          in: query
+          description: Maximum number of models to return. Defaults to 10,000.
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 10000
+            default: 10000
+        - name: order
+          in: query
+          description: Sort by creation time. Use `desc` for newest first (the default) or
+            `asc` for oldest first. Exact ties are ordered by model ID in the
+            same direction. Keep the same order when continuing.
+          schema:
+            type: string
+            enum:
+              - asc
+              - desc
+            default: desc
+        - name: after
+          in: query
+          description: >
+            Pass the previous page's last_id to continue when has_more is true.
+            Each request uses the current catalog and permissions. If the model
+            is no longer visible, the request returns a 400 error. Omit after to
+            restart from the beginning.
+          schema:
+            type: string
+            minLength: 1
       responses:
         "200":
           description: OK
@@ -10663,6 +10697,12 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/ListModelsResponse"
+        "400":
+          description: The model listing parameters are invalid.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
         "403":
           description: The API credential does not have permission to list models.
           content:
@@ -10680,7 +10720,8 @@ paths:
               from openai import OpenAI
               client = OpenAI()
 
-              client.models.list()
+              for model in client.models.list():
+                  print(model.id)
             javascript: |-
               import OpenAI from "openai";
 
@@ -10710,6 +10751,9 @@ paths:
           response: |
             {
               "object": "list",
+              "first_id": "gpt-6.3-astra",
+              "last_id": "gpt-6.3-astra",
+              "has_more": false,
               "data": [
                 {
                   "id": "gpt-6.3-astra",
@@ -60537,6 +60581,12 @@ components:
           type: array
           items:
             $ref: "#/components/schemas/Model"
+        first_id:
+          $ref: "#/components/schemas/first_id"
+        last_id:
+          $ref: "#/components/schemas/last_id"
+        has_more:
+          $ref: "#/components/schemas/has_more"
       required:
         - object
         - data
@@ -93726,6 +93776,16 @@ components:
         URI that should appear in the SIP Refer-To header. Supports values like
         `tel:+14155550123` or `sip:agent@example.com`.
       example: tel:+14155550123
+    first_id:
+      anyOf:
+        - type: string
+        - type: "null"
+    last_id:
+      anyOf:
+        - type: string
+        - type: "null"
+    has_more:
+      type: boolean
     CSAMCategoryFlags:
       additionalProperties: false
       properties:

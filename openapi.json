@@ -6935,7 +6935,42 @@
           "Models"
         ],
         "summary": "List models",
-        "description": "Lists the currently available models, and provides basic information about each one such as the owner and availability.",
+        "description": "Lists the models available to your organization.\n\nWhen pagination is enabled, the response includes `first_id`, `last_id`,\nand `has_more`. When pagination is disabled, the full list is returned\nwith only `object` and `data`, and valid paging parameters are ignored.\n",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "Maximum number of models to return. Defaults to 10,000.",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10000,
+              "default": 10000
+            }
+          },
+          {
+            "name": "order",
+            "in": "query",
+            "description": "Sort by creation time. Use `desc` for newest first (the default) or `asc` for oldest first. Exact ties are ordered by model ID in the same direction. Keep the same order when continuing.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "asc",
+                "desc"
+              ],
+              "default": "desc"
+            }
+          },
+          {
+            "name": "after",
+            "in": "query",
+            "description": "Pass the previous page's last_id to continue when has_more is true. Each request uses the current catalog and permissions. If the model is no longer visible, the request returns a 400 error. Omit after to restart from the beginning.\n",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ],
         "responses": {
           "200": {
             "description": "OK",
@@ -6943,6 +6978,16 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ListModelsResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The model listing parameters are invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
                 }
               }
             }
@@ -6963,11 +7008,11 @@
           "examples": {
             "request": {
               "curl": "curl https://api.openai.com/v1/models \\\n  -H \"Authorization: Bearer $OPENAI_API_KEY\"\n",
-              "python": "from openai import OpenAI\nclient = OpenAI()\n\nclient.models.list()\n",
+              "python": "from openai import OpenAI\nclient = OpenAI()\n\nfor model in client.models.list():\n    print(model.id)\n",
               "javascript": "import OpenAI from \"openai\";\n\nconst openai = new OpenAI();\n\nasync function main() {\n  const list = await openai.models.list();\n\n  for await (const model of list) {\n    console.log(model);\n  }\n}\nmain();",
               "csharp": "using System;\n\nusing OpenAI.Models;\n\nOpenAIModelClient client = new(\n    apiKey: Environment.GetEnvironmentVariable(\"OPENAI_API_KEY\")\n);\n\nforeach (var model in client.GetModels().Value)\n{\n    Console.WriteLine(model.Id);\n}\n"
             },
-            "response": "{\n  \"object\": \"list\",\n  \"data\": [\n    {\n      \"id\": \"gpt-6.3-astra\",\n      \"object\": \"model\",\n      \"created\": 1686935002,\n      \"owned_by\": \"openai\",\n      \"shutdown_date\": null\n    },\n    {\n      \"id\": \"gpt-6.2-sol\",\n      \"object\": \"model\",\n      \"created\": 1686935002,\n      \"owned_by\": \"openai\",\n      \"shutdown_date\": null\n    },\n    {\n      \"id\": \"gpt-6-luna\",\n      \"object\": \"model\",\n      \"created\": 1686935002,\n      \"owned_by\": \"openai\",\n      \"shutdown_date\": null\n    }\n  ]\n}\n"
+            "response": "{\n  \"object\": \"list\",\n  \"first_id\": \"gpt-6.3-astra\",\n  \"last_id\": \"gpt-6.3-astra\",\n  \"has_more\": false,\n  \"data\": [\n    {\n      \"id\": \"gpt-6.3-astra\",\n      \"object\": \"model\",\n      \"created\": 1686935002,\n      \"owned_by\": \"openai\",\n      \"shutdown_date\": null\n    },\n    {\n      \"id\": \"gpt-6.2-sol\",\n      \"object\": \"model\",\n      \"created\": 1686935002,\n      \"owned_by\": \"openai\",\n      \"shutdown_date\": null\n    },\n    {\n      \"id\": \"gpt-6-luna\",\n      \"object\": \"model\",\n      \"created\": 1686935002,\n      \"owned_by\": \"openai\",\n      \"shutdown_date\": null\n    }\n  ]\n}\n"
           }
         }
       }
@@ -57709,6 +57754,15 @@
             "items": {
               "$ref": "#/components/schemas/Model"
             }
+          },
+          "first_id": {
+            "$ref": "#/components/schemas/first_id"
+          },
+          "last_id": {
+            "$ref": "#/components/schemas/last_id"
+          },
+          "has_more": {
+            "$ref": "#/components/schemas/has_more"
           }
         },
         "required": [
@@ -93486,6 +93540,29 @@
         "type": "string",
         "description": "URI that should appear in the SIP Refer-To header. Supports values like\n`tel:+14155550123` or `sip:agent@example.com`.",
         "example": "tel:+14155550123"
+      },
+      "first_id": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "last_id": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "has_more": {
+        "type": "boolean"
       },
       "CSAMCategoryFlags": {
         "additionalProperties": false,
