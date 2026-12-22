@@ -126489,6 +126489,10 @@
             "description": "The cumulative billable duration in whole seconds. When present, the active and paused breakdown adds up to this total.",
             "type": "integer"
           },
+          "video_seconds": {
+            "description": "Cumulative billable video duration in whole seconds. Video overlaps `seconds` and is charged separately. Omitted when video metering does not apply.",
+            "type": "integer"
+          },
           "active_seconds": {
             "description": "The remaining billable seconds attributed to active audio and any unused prepaid duration.",
             "type": "integer"
@@ -126516,7 +126520,7 @@
         ]
       },
       "LiveSessionUsageUpdated": {
-        "description": "Reports cumulative Live audio usage and, when available, the most recent context-window usage. Delegated Responses token usage is reported separately in response.event events.",
+        "description": "Reports cumulative Live usage and, when available, the most recent context-window usage. Delegated Responses token usage is reported separately in response.event events.",
         "example": {
           "type": "session.usage.updated",
           "event_id": "evt_usage_001",
@@ -126544,7 +126548,7 @@
             "const": "session.usage.updated"
           },
           "usage": {
-            "description": "The cumulative Live audio usage so far.",
+            "description": "The cumulative Live usage so far.",
             "$ref": "#/components/schemas/LiveSessionUsage"
           },
           "context_window": {
@@ -126571,7 +126575,7 @@
         }
       },
       "LiveSessionClosed": {
-        "description": "Returned after the Live session finishes finalizing, with the close reason, final session snapshot, and cumulative audio usage. A connection closing without this event does not confirm successful finalization.",
+        "description": "Returned after the Live session finishes finalizing, with the close reason, final session snapshot, and cumulative Live usage. A connection closing without this event does not confirm successful finalization.",
         "example": {
           "type": "session.closed",
           "event_id": "evt_closed_001",
@@ -126652,7 +126656,7 @@
             "$ref": "#/components/schemas/LiveSessionResourceParam"
           },
           "usage": {
-            "description": "The final cumulative Live audio usage after session finalization.",
+            "description": "The final cumulative Live usage after session finalization.",
             "$ref": "#/components/schemas/LiveSessionUsage"
           }
         },

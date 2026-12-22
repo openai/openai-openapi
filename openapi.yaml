@@ -117948,6 +117948,11 @@ components:
           description: The cumulative billable duration in whole seconds. When present,
             the active and paused breakdown adds up to this total.
           type: integer
+        video_seconds:
+          description: Cumulative billable video duration in whole seconds. Video overlaps
+            `seconds` and is charged separately. Omitted when video metering
+            does not apply.
+          type: integer
         active_seconds:
           description: The remaining billable seconds attributed to active audio and any
             unused prepaid duration.
@@ -117971,8 +117976,8 @@ components:
       required:
         - usage_ratio
     LiveSessionUsageUpdated:
-      description: Reports cumulative Live audio usage and, when available, the most
-        recent context-window usage. Delegated Responses token usage is reported
+      description: Reports cumulative Live usage and, when available, the most recent
+        context-window usage. Delegated Responses token usage is reported
         separately in response.event events.
       example:
         type: session.usage.updated
@@ -117996,7 +118001,7 @@ components:
           type: string
           const: session.usage.updated
         usage:
-          description: The cumulative Live audio usage so far.
+          description: The cumulative Live usage so far.
           $ref: "#/components/schemas/LiveSessionUsage"
         context_window:
           description: The latest measured Live context-window usage. Omitted when the
@@ -118016,7 +118021,7 @@ components:
             usage_ratio: 0.12
     LiveSessionClosed:
       description: Returned after the Live session finishes finalizing, with the close
-        reason, final session snapshot, and cumulative audio usage. A connection
+        reason, final session snapshot, and cumulative Live usage. A connection
         closing without this event does not confirm successful finalization.
       example:
         type: session.closed
@@ -118081,7 +118086,7 @@ components:
         session:
           $ref: "#/components/schemas/LiveSessionResourceParam"
         usage:
-          description: The final cumulative Live audio usage after session finalization.
+          description: The final cumulative Live usage after session finalization.
           $ref: "#/components/schemas/LiveSessionUsage"
       required:
         - event_id
