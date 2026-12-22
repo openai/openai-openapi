@@ -1747,7 +1747,7 @@ paths:
         examples:
           request:
             curl: |
-              curl https://api.openai.com/v1/audio/voice_consents?limit=20 \
+              curl "https://api.openai.com/v1/audio/voice_consents?limit=20" \
                 -H "Authorization: Bearer $OPENAI_API_KEY"
   /audio/voice_consents/{consent_id}:
     get:
@@ -2179,7 +2179,7 @@ paths:
         examples:
           request:
             curl: |
-              curl https://api.openai.com/v1/batches?limit=2 \
+              curl "https://api.openai.com/v1/batches?limit=2" \
                 -H "Authorization: Bearer $OPENAI_API_KEY" \
                 -H "Content-Type: application/json"
             python: |
@@ -11276,7 +11276,7 @@ paths:
         examples:
           request:
             curl: |
-              curl https://api.openai.com/v1/organization/admin_api_keys?after=key_abc&limit=20 \
+              curl "https://api.openai.com/v1/organization/admin_api_keys?after=key_abc&limit=20" \
                 -H "Authorization: Bearer $OPENAI_ADMIN_KEY" \
                 -H "Content-Type: application/json"
           response: |
@@ -12711,7 +12711,8 @@ paths:
           request:
             curl: >
               curl
-              https://api.openai.com/v1/organization/groups?limit=20&order=asc \
+              "https://api.openai.com/v1/organization/groups?limit=20&order=asc"
+              \
                 -H "Authorization: Bearer $OPENAI_ADMIN_KEY" \
                 -H "Content-Type: application/json"
           response: |
@@ -13433,7 +13434,7 @@ paths:
         examples:
           request:
             curl: |
-              curl https://api.openai.com/v1/organization/groups/group_01J1F8ABCDXYZ/users?limit=20 \
+              curl "https://api.openai.com/v1/organization/groups/group_01J1F8ABCDXYZ/users?limit=20" \
                 -H "Authorization: Bearer $OPENAI_ADMIN_KEY" \
                 -H "Content-Type: application/json"
           response: |
@@ -13728,7 +13729,7 @@ paths:
         examples:
           request:
             curl: |
-              curl https://api.openai.com/v1/organization/invites?after=invite-abc&limit=20 \
+              curl "https://api.openai.com/v1/organization/invites?after=invite-abc&limit=20" \
                 -H "Authorization: Bearer $OPENAI_ADMIN_KEY" \
                 -H "Content-Type: application/json"
           response: |
@@ -14065,7 +14066,7 @@ paths:
         examples:
           request:
             curl: |
-              curl https://api.openai.com/v1/organization/projects?after=proj_abc&limit=20&include_archived=false \
+              curl "https://api.openai.com/v1/organization/projects?after=proj_abc&limit=20&include_archived=false" \
                 -H "Authorization: Bearer $OPENAI_ADMIN_KEY" \
                 -H "Content-Type: application/json"
           response: |
@@ -15390,7 +15391,7 @@ paths:
         examples:
           request:
             curl: |
-              curl https://api.openai.com/v1/organization/projects/proj_abc123/groups?limit=20 \
+              curl "https://api.openai.com/v1/organization/projects/proj_abc123/groups?limit=20" \
                 -H "Authorization: Bearer $OPENAI_ADMIN_KEY" \
                 -H "Content-Type: application/json"
           response: |
@@ -16080,7 +16081,7 @@ paths:
         examples:
           request:
             curl: |
-              curl https://api.openai.com/v1/organization/projects/proj_abc/rate_limits?after=rl_xxx&limit=20 \
+              curl "https://api.openai.com/v1/organization/projects/proj_abc/rate_limits?after=rl_xxx&limit=20" \
                 -H "Authorization: Bearer $OPENAI_ADMIN_KEY" \
                 -H "Content-Type: application/json"
           response: |
@@ -16252,7 +16253,7 @@ paths:
         examples:
           request:
             curl: |
-              curl https://api.openai.com/v1/organization/projects/proj_abc/service_accounts?after=custom_id&limit=20 \
+              curl "https://api.openai.com/v1/organization/projects/proj_abc/service_accounts?after=custom_id&limit=20" \
                 -H "Authorization: Bearer $OPENAI_ADMIN_KEY" \
                 -H "Content-Type: application/json"
           response: |
@@ -16664,7 +16665,7 @@ paths:
         examples:
           request:
             curl: |
-              curl https://api.openai.com/v1/organization/projects/proj_abc/spend_alerts?limit=20&order=asc \
+              curl "https://api.openai.com/v1/organization/projects/proj_abc/spend_alerts?limit=20&order=asc" \
                 -H "Authorization: Bearer $OPENAI_ADMIN_KEY" \
                 -H "Content-Type: application/json"
           response: |
@@ -17052,7 +17053,7 @@ paths:
         examples:
           request:
             curl: |
-              curl https://api.openai.com/v1/organization/projects/proj_abc/users?after=user_abc&limit=20 \
+              curl "https://api.openai.com/v1/organization/projects/proj_abc/users?after=user_abc&limit=20" \
                 -H "Authorization: Bearer $OPENAI_ADMIN_KEY" \
                 -H "Content-Type: application/json"
           response: |
@@ -17458,7 +17459,7 @@ paths:
         examples:
           request:
             curl: |
-              curl https://api.openai.com/v1/organization/roles?limit=20 \
+              curl "https://api.openai.com/v1/organization/roles?limit=20" \
                 -H "Authorization: Bearer $OPENAI_ADMIN_KEY" \
                 -H "Content-Type: application/json"
           response: |
@@ -17826,7 +17827,7 @@ paths:
         examples:
           request:
             curl: |
-              curl https://api.openai.com/v1/organization/spend_alerts?limit=20&order=asc \
+              curl "https://api.openai.com/v1/organization/spend_alerts?limit=20&order=asc" \
                 -H "Authorization: Bearer $OPENAI_ADMIN_KEY" \
                 -H "Content-Type: application/json"
           response: |
@@ -19708,7 +19709,7 @@ paths:
         examples:
           request:
             curl: |
-              curl https://api.openai.com/v1/organization/users?after=user_abc&limit=20 \
+              curl "https://api.openai.com/v1/organization/users?after=user_abc&limit=20" \
                 -H "Authorization: Bearer $OPENAI_ADMIN_KEY" \
                 -H "Content-Type: application/json"
           response: |
@@ -20703,8 +20704,8 @@ paths:
         examples:
           request:
             curl: >
-              curl https://api.openai.com/v1/projects/proj_abc123/roles?limit=20
-              \
+              curl
+              "https://api.openai.com/v1/projects/proj_abc123/roles?limit=20" \
                 -H "Authorization: Bearer $OPENAI_ADMIN_KEY" \
                 -H "Content-Type: application/json"
           response: >
