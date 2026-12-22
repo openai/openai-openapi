@@ -12708,7 +12708,7 @@
           }
         ],
         "summary": "Modify project rate limit",
-        "description": "Updates a project rate limit.",
+        "description": "Updates a project rate limit. Setting a limit to the current organization value saves a project override. A later increase in the organization limit leaves the override in place.\nSend `{\"source\": \"organization_default\"}` alone to check whether the project inherits its limits. This check never removes overrides. If the project has any stored rate-limit profile, even for another model, the API returns HTTP 400 with error code `rate_limit_reset_conflict`.",
         "operationId": "update-project-rate-limits",
         "tags": [
           "Projects"
@@ -12740,13 +12740,17 @@
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/ProjectRateLimitUpdateRequest"
+              },
+              "example": {
+                "source": "project_override",
+                "max_requests_per_1_minute": 500
               }
             }
           }
         },
         "responses": {
           "200": {
-            "description": "Project rate limit updated successfully.",
+            "description": "The current project rate limit.",
             "content": {
               "application/json": {
                 "schema": {
@@ -12756,7 +12760,7 @@
             }
           },
           "400": {
-            "description": "Error response for various conditions.",
+            "description": "The request is invalid. The error code `rate_limit_reset_conflict` means the project has a stored rate-limit profile.",
             "content": {
               "application/json": {
                 "schema": {
@@ -12776,7 +12780,7 @@
             }
           },
           "404": {
-            "description": "The project was not found.",
+            "description": "The project or rate limit was not found.",
             "content": {
               "application/json": {
                 "schema": {
@@ -62378,6 +62382,9 @@
           "batch_1_day_max_input_tokens": {
             "type": "integer",
             "description": "The maximum batch input tokens per day. Only present for relevant models."
+          },
+          "sources": {
+            "$ref": "#/components/schemas/sources"
           }
         },
         "required": [
@@ -62389,7 +62396,7 @@
         ],
         "x-oaiMeta": {
           "name": "The project rate limit object",
-          "example": "{\n    \"object\": \"project.rate_limit\",\n    \"id\": \"rl_abc123\",\n    \"model\": \"gpt-6-luna\",\n    \"max_requests_per_1_minute\": 600,\n    \"max_tokens_per_1_minute\": 150000,\n    \"max_images_per_1_minute\": 10\n}\n"
+          "example": "{\n    \"object\": \"project.rate_limit\",\n    \"id\": \"rl_abc123\",\n    \"model\": \"gpt-6-luna\",\n    \"max_requests_per_1_minute\": 600,\n    \"max_tokens_per_1_minute\": 150000,\n    \"max_images_per_1_minute\": 10,\n    \"sources\": {\n        \"max_requests_per_1_minute\": \"project_override\",\n        \"max_tokens_per_1_minute\": \"organization_default\",\n        \"max_images_per_1_minute\": \"organization_default\"\n    }\n}\n"
         }
       },
       "ProjectRateLimitListResponse": {
@@ -62461,6 +62468,10 @@
           "batch_1_day_max_input_tokens": {
             "type": "integer",
             "description": "The maximum batch input tokens per day. Only relevant for certain models."
+          },
+          "source": {
+            "$ref": "#/components/schemas/ProjectRateLimitSource",
+            "description": "Send `organization_default` alone to confirm inheritance. To save an override, send at least one supported limit and either omit `source` or set it to `project_override`. Zero is a valid limit."
           }
         }
       },
@@ -94287,6 +94298,21 @@
         },
         "type": "object",
         "required": []
+      },
+      "ProjectRateLimitSource": {
+        "type": "string",
+        "enum": [
+          "organization_default",
+          "project_override"
+        ]
+      },
+      "sources": {
+        "additionalProperties": {
+          "$ref": "#/components/schemas/ProjectRateLimitSource"
+        },
+        "type": "object",
+        "description": "The source of each returned limit, keyed by the limit field name.",
+        "x-oaiTypeLabel": "map"
       },
       "CreateSpendLimitParams": {
         "properties": {
