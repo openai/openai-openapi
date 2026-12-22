@@ -51158,7 +51158,8 @@ components:
             type: string
         expires_after:
           type: object
-          description: Container expiration time in seconds relative to the 'anchor' time.
+          description: The container expires after the specified number of minutes of
+            inactivity.
           properties:
             anchor:
               type: string
