@@ -6935,7 +6935,7 @@
           "Models"
         ],
         "summary": "List models",
-        "description": "Lists the models available to your organization.\n\nWhen pagination is enabled, the response includes `first_id`, `last_id`,\nand `has_more`. When pagination is disabled, the full list is returned\nwith only `object` and `data`, and valid paging parameters are ignored.\n",
+        "description": "Lists the models available to your organization.",
         "parameters": [
           {
             "name": "limit",
@@ -57771,7 +57771,10 @@
         },
         "required": [
           "object",
-          "data"
+          "data",
+          "first_id",
+          "last_id",
+          "has_more"
         ]
       },
       "ListPaginatedFineTuningJobsResponse": {
