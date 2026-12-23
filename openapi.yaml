@@ -21740,36 +21740,25 @@ paths:
   /realtime/client_secrets:
     post:
       summary: Create client secret
-      description: >
-        Create a Realtime client secret with an associated session
-        configuration.
+      description: |
+        Create a Realtime client secret with an associated session configuration.
 
+        Client secrets are short-lived tokens that can be passed to a client app,
+        such as a web frontend or mobile client, which grants access to the Realtime API without
+        leaking your main API key. You can configure a custom TTL for each client secret.
 
-        Client secrets are short-lived tokens that can be passed to a client
-        app,
-
-        such as a web frontend or mobile client, which grants access to the
-        Realtime API without
-
-        leaking your main API key. You can configure a custom TTL for each
-        client secret.
-
-
-        You can also attach session configuration options to the client secret,
-        which will be
-
-        applied to any sessions created using that client secret, but these can
-        also be overridden
-
+        You can also attach session configuration options to the client secret, which will be
+        applied to any sessions created using that client secret, but these can also be overridden
         by the client connection.
 
+        To associate a safety identifier with the client secret, send the optional
+        `OpenAI-Safety-Identifier` header from your server. Use a stable, privacy-preserving
+        value of 128 characters or fewer. The Realtime API binds the identifier to the
+        ephemeral token, so the client doesn't need to send the header when it connects.
 
-        [Learn more about authentication with client secrets over
-        WebRTC](https://developers.openai.com/api/docs/guides/realtime-webrtc).
+        [Learn more about using ephemeral tokens with WebRTC](https://developers.openai.com/api/docs/guides/voice-webrtc?api=realtime#creating-an-ephemeral-token).
 
-
-        Returns the created client secret and the effective session object. The
-        client secret is a string that looks like `ek_1234`.
+        Returns the created client secret and the effective session object. The client secret is a string that looks like `ek_1234`.
       operationId: create-realtime-client-secret
       tags:
         - Realtime
